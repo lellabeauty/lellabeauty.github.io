@@ -1,8 +1,8 @@
 name: Atualizar vitrine
 on:
   schedule:
-    - cron: "40 11-23/2 * * *"   # 30 min depois de cada busca do robô (8h40 às 20h40 de Brasília)
-    - cron: "40 1 * * *"
+    - cron: "50 11-23/2 * * *"   # 50 min depois de cada busca do robô (8h50 às 20h50 de Brasília)
+    - cron: "50 1 * * *"
   workflow_dispatch:
   push:
     paths: ["modelo.html", "atualizar.py"]
