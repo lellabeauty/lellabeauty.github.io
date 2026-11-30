@@ -80,7 +80,11 @@ def main():
 
     # 3) tira os velhos e os sem foto
     limite = (datetime.now(timezone.utc) - timedelta(days=DIAS)).date().isoformat()
-    lista = [p for p in prods.values() if str(p.get("data", "")) >= limite and (IMG / f"{p['id']}.jpg").exists()]
+    # Mercado Livre: o robô só consegue conferir o que aparece na vitrine da loja oficial;
+    # se o preço não foi conferido nos últimos 3 dias, sai do site (pra nunca mostrar preço velho)
+    limite_ml = (datetime.now(timezone.utc) - timedelta(days=3)).date().isoformat()
+    lista = [p for p in prods.values() if str(p.get("data", "")) >= limite and (IMG / f"{p['id']}.jpg").exists()
+             and not (p.get("loja") == "mercadolivre" and str(p.get("data", "")) < limite_ml)]
     lista.sort(key=lambda p: str(p.get("quando") or ""), reverse=True)
     lista = lista[:MAX]
     hoje = datetime.now(timezone.utc).date().isoformat()
