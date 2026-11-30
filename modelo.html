@@ -2237,7 +2237,7 @@ function renderLoja() {
   const cats = $("cats"); cats.replaceChildren();
   const nCup = (DADOS.cupons || []).filter(c => cupomAtivo(c)).length;
   if (catSel === "cupons" && !nCup) catSel = "todos";
-  for (const k of ["todos", "maisvendidos", ...(nCup ? ["cupons"] : []), ...Object.keys(VCATS)]) {
+  for (const k of ["todos", "maisvendidos", ...(nCup ? ["cupons"] : []), "natal", ...Object.keys(VCATS).filter(c => c !== "natal")]) {
     const b = el("button"); b.type = "button";
     b.setAttribute("aria-pressed", String(k === catSel));
     const bola = el("span", "bola"); bola.append(icone(k, 30));
