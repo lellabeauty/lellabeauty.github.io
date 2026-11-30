@@ -60,6 +60,7 @@ def main():
         de = p.get("preco_original") if p.get("preco_original") and p["preco_original"] > preco else None
         p.update(preco=preco, preco_original=de, desconto=round((1 - preco / de) * 100) if de else 0)
         if pr.get("desconto_api") is not None: p["desconto_api"] = int(pr["desconto_api"] or 0)
+        if not de and p.get("loja") == "shopee" and p.get("desconto_api"): p["desconto"] = p["desconto_api"]   # desconto que a Shopee mostra
         if pr.get("conferido_em"):
             p["quando"] = pr["conferido_em"]; p["data"] = pr["conferido_em"][:10]
 
@@ -68,7 +69,14 @@ def main():
         pid = n["id"]
         if pid in prods: continue
         desc = int(num(n.get("desconto")) or 0)
-        if not (n.get("oficial") and n.get("de_confirmado") and desc >= DESCONTO_MIN and n.get("link") and n.get("foto")):
+        desc_api = int(num(n.get("desconto_api")) or 0)
+        if n["loja"] == "shopee":
+            # Shopee: só loja oficial (Shopee Mall) com o desconto que a própria Shopee mostra
+            boa = (n.get("oficial") or n.get("selo") == "Shopee Mall") and desc_api >= DESCONTO_MIN and n.get("marca")
+            if boa and not desc: desc = desc_api
+        else:
+            boa = n.get("oficial") and n.get("de_confirmado") and desc >= DESCONTO_MIN
+        if not (boa and n.get("link") and n.get("foto")):
             continue
         if not salvar_foto(pid, n["foto"]): continue
         quando = n.get("preco_conferido_em") or n.get("criado_em")
@@ -77,7 +85,7 @@ def main():
             "desconto": desc, "loja": n["loja"], "selo": n.get("selo"), "oficial": True, "marca": n.get("marca"),
             "link": n["link"], "foto_id": pid, "cupom": None, "cupom_desc": "", "cupom_link": "",
             "cat": None, "categoria": n.get("categoria"), "vendas": int(num(n.get("vendas")) or 0),
-            "cupom_produto": n.get("cupom_produto"), "quando": quando, "data": str(quando)[:10], "origem": "robo"}
+            "cupom_produto": n.get("cupom_produto"), "desconto_api": desc_api, "quando": quando, "data": str(quando)[:10], "origem": "robo"}
 
     # 3) tira os velhos e os sem foto
     limite = (datetime.now(timezone.utc) - timedelta(days=DIAS)).date().isoformat()
