@@ -2764,28 +2764,6 @@
 "origem": "robo"
 },
 {
-"id": "shopee-58255657495",
-"nome": "Body Splash Afrodite Garden 200ml - AURA Beauty by. Jade Picon",
-"preco": 119.0,
-"preco_original": null,
-"desconto": 0,
-"loja": "shopee",
-"selo": "Shopee Mall",
-"oficial": false,
-"marca": null,
-"link": "https://s.shopee.com.br/6AmtLYi90t",
-"foto_id": "shopee-58255657495",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": "perfume",
-"vendas": 2242,
-"cupom_produto": null,
-"quando": "2026-11-30T12:06:45.518185+00:00",
-"data": "2026-11-30",
-"origem": "aprovado"
-},
-{
 "id": "shopee-23598844177",
 "nome": "GOKOCO Escova Secadora 7 Em 1 GD032 Conjunto De Secador De Cabelo Multifuncional De Alta Velocidade Para Alisar Enrolar",
 "preco": 585.0,
@@ -2805,7 +2783,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 55
 },
 {
 "id": "shopee-58212791053",
@@ -2827,7 +2806,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 31
 },
 {
 "id": "shopee-22392646521",
@@ -2849,7 +2829,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 36
 },
 {
 "id": "shopee-23393513882",
@@ -2871,7 +2852,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 40
 },
 {
 "id": "shopee-58271659156",
@@ -2893,7 +2875,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 60
 },
 {
 "id": "shopee-58201966639",
@@ -2915,7 +2898,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 30
 },
 {
 "id": "shopee-22395186441",
@@ -2937,7 +2921,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 64
 },
 {
 "id": "shopee-58208432235",
@@ -2959,7 +2944,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 35
 },
 {
 "id": "shopee-9319243207",
@@ -2981,7 +2967,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 25
 },
 {
 "id": "shopee-9350390417",
@@ -3003,7 +2990,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 38
 },
 {
 "id": "shopee-14551825444",
@@ -3025,7 +3013,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 24
 },
 {
 "id": "shopee-58208444702",
@@ -3047,7 +3036,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 35
 },
 {
 "id": "shopee-23298979814",
@@ -3069,7 +3059,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 30
 },
 {
 "id": "shopee-23194222157",
@@ -3091,7 +3082,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 43
 },
 {
 "id": "shopee-19299723902",
@@ -3113,7 +3105,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 28
 },
 {
 "id": "shopee-58254887123",
@@ -3135,29 +3128,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
-},
-{
-"id": "shopee-21332761607",
-"nome": "NIVEA Creme Facial Antissinais Cellular Lift Dia FPS 30 50ml",
-"preco": 83.9,
-"preco_original": null,
-"desconto": 0,
-"loja": "shopee",
-"selo": "Shopee Mall",
-"oficial": true,
-"marca": "Nivea",
-"link": "https://s.shopee.com.br/5AuMKiwZpy",
-"foto_id": "shopee-21332761607",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": "skincare",
-"vendas": 702,
-"cupom_produto": null,
-"quando": "2026-11-30T12:06:45.518185+00:00",
-"data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 36
 },
 {
 "id": "shopee-58269340387",
@@ -3179,7 +3151,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 70
 },
 {
 "id": "shopee-58209861551",
@@ -3201,7 +3174,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 69
 },
 {
 "id": "shopee-54114684881",
@@ -3223,7 +3197,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 40
 },
 {
 "id": "shopee-23397674710",
@@ -3245,7 +3220,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 56
 },
 {
 "id": "shopee-22494463252",
@@ -3267,7 +3243,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 52
 },
 {
 "id": "shopee-18599689764",
@@ -3289,7 +3266,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 57
 },
 {
 "id": "shopee-20298320431",
@@ -3311,7 +3289,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 35
 },
 {
 "id": "shopee-19899494381",
@@ -3333,7 +3312,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 60
 },
 {
 "id": "shopee-58212716393",
@@ -3355,7 +3335,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 18
 },
 {
 "id": "shopee-52311303643",
@@ -3377,7 +3358,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 34
 },
 {
 "id": "shopee-22794333667",
@@ -3399,7 +3381,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 54
 },
 {
 "id": "shopee-52364763614",
@@ -3421,7 +3404,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 48
 },
 {
 "id": "shopee-23694662157",
@@ -3443,7 +3427,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 56
 },
 {
 "id": "shopee-58267173095",
@@ -3465,7 +3450,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 42
 },
 {
 "id": "shopee-42826124438",
@@ -3487,7 +3473,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 78
 },
 {
 "id": "shopee-21098988899",
@@ -3509,29 +3496,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
-},
-{
-"id": "shopee-58262720205",
-"nome": "Sérum Elixir Antiporosidade, Protetor Térmico e Brilho, L'Oréal Paris Elseve Glycolic Gloss, 100ml",
-"preco": 45.29,
-"preco_original": null,
-"desconto": 0,
-"loja": "shopee",
-"selo": "Shopee Mall",
-"oficial": true,
-"marca": "L'Oréal",
-"link": "https://s.shopee.com.br/3Vm5DIe0En",
-"foto_id": "shopee-58262720205",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": "skincare",
-"vendas": 7842,
-"cupom_produto": null,
-"quando": "2026-11-30T12:06:45.518185+00:00",
-"data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 39
 },
 {
 "id": "shopee-22898980977",
@@ -3553,7 +3519,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 30
 },
 {
 "id": "shopee-23893966960",
@@ -3575,7 +3542,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 35
 },
 {
 "id": "shopee-58266743083",
@@ -3597,7 +3565,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 75
 },
 {
 "id": "shopee-22094238842",
@@ -3619,7 +3588,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 38
 },
 {
 "id": "shopee-23298543447",
@@ -3641,7 +3611,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 66
 },
 {
 "id": "shopee-19897499204",
@@ -3663,7 +3634,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 47
 },
 {
 "id": "shopee-50913339106",
@@ -3685,7 +3657,8 @@
 "cupom_produto": null,
 "quando": "2026-11-30T12:06:45.518185+00:00",
 "data": "2026-11-30",
-"origem": "aprovado"
+"origem": "aprovado",
+"desconto_api": 44
 },
 {
 "id": "mercadolivre-MLB5764971470",
@@ -4407,5 +4380,5 @@
 "link": "https://s.shopee.com.br/4qHVW5Bn0u"
 }
 ],
-"atualizado": "2026-11-30T12:49:26.533394+00:00"
+"atualizado": "2026-11-30T13:10:05.257990+00:00"
 }
