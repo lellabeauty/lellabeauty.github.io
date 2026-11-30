@@ -281,6 +281,13 @@ details.mais[open] summary { margin-bottom: 10px; }
 #loja .cats button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
 #loja .grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
 #loja .pag-topo #pag-total { white-space: nowrap; font-size: 0.74rem; }
+#loja .subf { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: -4px 0 18px; }
+#loja .subf[hidden], #loja .subf label[hidden] { display: none; }
+#loja .subf label { display: grid; gap: 4px; font: 600 0.62rem var(--f-body); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+#loja .subf select { appearance: none; -webkit-appearance: none; width: 100%; font: 500 0.92rem var(--f-body); color: var(--fg); letter-spacing: 0; text-transform: none;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8456a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 1px solid var(--line); border-radius: 12px; padding: 11px 32px 11px 12px; }
+#loja .subf select.ativo { border-color: var(--rosa); box-shadow: 0 0 0 1px var(--rosa); }
 #loja .pag-topo label { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 #loja .pag-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -6px 0 16px; font-size: 0.78rem; color: var(--muted); }
 #loja .pag-topo select { font: 600 0.78rem var(--f-body); color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
@@ -376,6 +383,10 @@ details.mais[open] summary { margin-bottom: 10px; }
     <div class="lbusca"><input id="l-busca" type="search" placeholder="Buscar produto ou marca" aria-label="Buscar produto ou marca" autocomplete="off"></div>
     <div class="lojas-f" id="l-lojas" role="group" aria-label="Filtrar por loja"></div>
     <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+    <div class="subf" id="l-sub">
+      <label id="l-tipo-w">Tipo de produto<select id="l-tipo"></select></label>
+      <label>Marca<select id="l-marca"></select></label>
+    </div>
     <div id="l-cup-box" hidden>
       <div class="lojas-f" id="l-cuplojas" role="group" aria-label="Cupons por loja"></div>
       <div class="lcupons" id="l-cupons"></div>
@@ -2141,7 +2152,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-11-30-1000";
+const VERSAO_CODIGO = "2026-11-30-1400";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2215,6 +2226,30 @@ function precoAtual(p) {
 /* ---------- O que a cliente vê ---------- */
 let catSel = "todos", lojaVit = "todas", cupLojaVit = "todas";
 let pagVit = 1, porPag = 30;
+let tipoSel = "todos", marcaSel = "todas";
+/* tipos de produto dentro de cada categoria (pela descrição do produto) */
+const TIPOS = {
+  cabelo: [["aparelhos", "Secadores, chapinhas e escovas", /secador|chapinha|prancha|escova (secadora|rotativa|alisadora|modeladora)|modelador|babyliss|difusor|air ?wrap|cacheador|alisador/],
+           ["kits", "Kits", /\bkit\b|combo|\bcom \d|\d ?(un|unid|itens)/], ["shampoo", "Shampoo", /shampoo|xampu/], ["condicionador", "Condicionador", /condicionador/],
+           ["mascara", "Máscara e creme", /mascara|máscara|creme|hidrata|tratamento|reconstru|nutri/], ["finalizador", "Finalizador, óleo e sérum", /oleo|óleo|finaliz|serum|sérum|leave|spray|protetor term|termoativ|ampola|tônico|tonico/]],
+  perfume: [["kits", "Kits", /\bkit\b|combo|estojo/], ["splash", "Body splash e colônia", /body splash|splash|colonia|colônia|body mist/],
+            ["perfume", "Perfume", /eau de parfum|eau de toilette|parfum|\bedp\b|\bedt\b|perfume|deo parfum/]],
+  maquiagem: [["kits", "Kits", /\bkit\b|combo|paleta|palette/], ["base", "Base e corretivo", /\bbase\b|corretivo|primer|bb cream|cc cream/],
+              ["po", "Pó", /\bpó\b|\bpo\b|compacto|translucido|translúcido/], ["boca", "Batom e gloss", /batom|gloss|lip|labial|lábio|labio|tint/],
+              ["olhos", "Olhos (máscara, delineador, sombra)", /cílio|cilio|rimel|rímel|delineador|sombra|lapis|lápis|sobrancelha|mascara para|máscara de|volum/],
+              ["rosto", "Blush, bronzer e iluminador", /blush|bronze|iluminador|contorno|highlight|esfum/], ["acessorios", "Pincéis e acessórios", /pincel|esponja|pinça/]],
+  skincare: [["kits", "Kits", /\bkit\b|combo/], ["solar", "Protetor solar", /protetor solar|fps|fotoprot|solar|episol|anthelios|fusion water/],
+             ["serum", "Sérum e tratamento", /serum|sérum|vitamina c|retinol|niacinamida|acido|ácido|antiidade|anti-idade|clareador|firmador/],
+             ["limpeza", "Limpeza e demaquilante", /limpeza|sabonete|micelar|demaquil|esfoliante|tônico|tonico/], ["hidratante", "Hidratante facial", /hidratante|creme|gel creme|moistur/],
+             ["olhos", "Área dos olhos", /olhos|olheira|eye/]],
+  corpo: [["kits", "Kits", /\bkit\b|combo/], ["hidratante", "Hidratante corporal", /hidratante|loção|locao|creme|manteiga|óleo|oleo/],
+          ["banho", "Sabonete e banho", /sabonete|banho|gel de banho/], ["desodorante", "Desodorante", /desodorante|antitranspirante/]],
+};
+const tipoDe = p => { const lista = TIPOS[p.cat]; if (!lista) return null; const n = semAcento(p.nome || "").toLowerCase() + " " + (p.nome || "").toLowerCase();
+  for (const [k, , re] of lista) if (re.test(n)) return k; return "outros"; };
+const MARCA_NORM = { "o boticário": "Boticário", "boticario": "Boticário", "quem disse": "Quem Disse, Berenice?", "quem disse, berenice?": "Quem Disse, Berenice?",
+  "l'oréal": "L'Oréal Paris", "loreal": "L'Oréal Paris", "l'oreal": "L'Oréal Paris", "l'oréal paris": "L'Oréal Paris", "elseve": "L'Oréal Paris", "mq": "MQ Professional", "lola": "Lola Cosmetics" };
+const marcaVit = p => { let m = (p.marca || "").trim(); if (!m || /época|beleza na web/i.test(m)) m = marcaDe(p.nome || ""); if (!m) return null; return MARCA_NORM[m.toLowerCase()] || m; };
 try { const q = Number(localStorage.getItem("lella_porpag")); if ([20, 30, 50].includes(q)) porPag = q; } catch {}
 function irPagina(n) { pagVit = n; renderLoja(); const g = $("t-vitrine"); if (g) g.scrollIntoView({ behavior: "smooth", block: "start" }); }
 function tempoAtras(iso) {
@@ -2243,7 +2278,7 @@ function renderLoja() {
     const bola = el("span", "bola"); bola.append(icone(k, 30));
     if (k === "cupons") bola.append(el("span", "qtd", String(nCup)));
     b.append(bola, el("span", null, k === "todos" ? "Todos" : k === "maisvendidos" ? "Mais vendidos" : k === "cupons" ? "Cupons" : VCATS[k]));
-    b.addEventListener("click", () => { catSel = k; pagVit = 1; renderLoja(); });
+    b.addEventListener("click", () => { catSel = k; pagVit = 1; tipoSel = "todos"; marcaSel = "todas"; renderLoja(); });
     cats.append(b);
   }
   const grade = $("grade"); grade.replaceChildren();
@@ -2262,9 +2297,34 @@ function renderLoja() {
   }
   const termo = semAcento($("l-busca").value.trim());
   const base = prods.filter(p => (lojaVit === "todas" || p.loja === lojaVit) && (!termo || semAcento(p.nome + " " + (p.marca || "")).includes(termo)));
-  const vis = catSel === "maisvendidos"
+  let vis = catSel === "maisvendidos"
     ? [...base].filter(p => p.vendas).sort((a, b) => (b.vendas || 0) - (a.vendas || 0)).slice(0, 12)
     : base.filter(p => catSel === "todos" || p.cat === catSel);
+  /* sub-filtros: tipo de produto e marca, com quantidade */
+  const sub = $("l-sub"); sub.hidden = vendoCupons || catSel === "maisvendidos";
+  const temTipos = !!TIPOS[catSel]; $("l-tipo-w").hidden = !temTipos;
+  const doTipo = vis.filter(p => !temTipos || tipoSel === "todos" || tipoDe(p) === tipoSel);
+  const daMarca = vis.filter(p => marcaSel === "todas" || marcaVit(p) === marcaSel);
+  if (temTipos) {
+    const ct = {}; daMarca.forEach(p => { const t = tipoDe(p); ct[t] = (ct[t] || 0) + 1; });
+    if (tipoSel !== "todos" && !ct[tipoSel]) tipoSel = "todos";
+    const st = $("l-tipo"); st.replaceChildren();
+    const opT = (v, t) => { const o = el("option", null, t); o.value = v; o.selected = v === tipoSel; st.append(o); };
+    opT("todos", `Todos os tipos (${daMarca.length})`);
+    for (const [k, nome] of TIPOS[catSel]) if (ct[k]) opT(k, `${nome} (${ct[k]})`);
+    if (ct.outros) opT("outros", `Outros (${ct.outros})`);
+    st.classList.toggle("ativo", tipoSel !== "todos");
+    st.onchange = () => { tipoSel = st.value; pagVit = 1; renderLoja(); };
+  }
+  const cm = {}; doTipo.forEach(p => { const m = marcaVit(p); if (m) cm[m] = (cm[m] || 0) + 1; });
+  if (marcaSel !== "todas" && !cm[marcaSel]) marcaSel = "todas";
+  const sm = $("l-marca"); sm.replaceChildren();
+  const opM = (v, t) => { const o = el("option", null, t); o.value = v; o.selected = v === marcaSel; sm.append(o); };
+  opM("todas", `Todas as marcas (${Object.keys(cm).length})`);
+  Object.keys(cm).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(m => opM(m, `${m} (${cm[m]})`));
+  sm.classList.toggle("ativo", marcaSel !== "todas");
+  sm.onchange = () => { marcaSel = sm.value; pagVit = 1; renderLoja(); };
+  vis = vis.filter(p => (!temTipos || tipoSel === "todos" || tipoDe(p) === tipoSel) && (marcaSel === "todas" || marcaVit(p) === marcaSel));
   if (!vis.length && !vendoCupons) {
     const v = el("div", "lvazio");
     v.append(el("strong", null, catSel === "todos" || !prods.length ? "Novidades chegando" : catSel === "maisvendidos" ? "Mais vendidos chegando" : `Ainda sem ${VCATS[catSel].toLowerCase()} esta semana`),
