@@ -59,6 +59,7 @@ def main():
         if not preco: continue
         de = p.get("preco_original") if p.get("preco_original") and p["preco_original"] > preco else None
         p.update(preco=preco, preco_original=de, desconto=round((1 - preco / de) * 100) if de else 0)
+        if pr.get("desconto_api") is not None: p["desconto_api"] = int(pr["desconto_api"] or 0)
         if pr.get("conferido_em"):
             p["quando"] = pr["conferido_em"]; p["data"] = pr["conferido_em"][:10]
 
@@ -85,6 +86,12 @@ def main():
     limite_ml = (datetime.now(timezone.utc) - timedelta(days=3)).date().isoformat()
     lista = [p for p in prods.values() if str(p.get("data", "")) >= limite and (IMG / f"{p['id']}.jpg").exists()
              and not (p.get("loja") == "mercadolivre" and str(p.get("data", "")) < limite_ml)]
+    # só fica o que ainda está em promoção (desconto de verdade, desconto da loja ou cupom do produto)
+    def em_promo(p):
+        return (p.get("desconto") or 0) >= 5 or (p.get("desconto_api") or 0) >= 5 or bool(p.get("cupom_produto"))
+    fora = [p["nome"][:40] for p in lista if not em_promo(p)]
+    lista = [p for p in lista if em_promo(p)]
+    if fora: print(f"saíram {len(fora)} que não estão mais em promoção")
     lista.sort(key=lambda p: str(p.get("quando") or ""), reverse=True)
     lista = lista[:MAX]
     hoje = datetime.now(timezone.utc).date().isoformat()
