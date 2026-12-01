@@ -652,8 +652,11 @@ if (uiSalvo.filtro) filtro = uiSalvo.filtro;
 if (uiSalvo.catAdmin) catAdmin = uiSalvo.catAdmin;
 if (uiSalvo.lojaAdmin) lojaAdmin = uiSalvo.lojaAdmin;
 if (uiSalvo.redeAdmin) redeAdmin = uiSalvo.redeAdmin;
+if (uiSalvo.tipoAdmin) tipoAdmin = uiSalvo.tipoAdmin;
+if (uiSalvo.marcaAdmin) marcaAdmin = uiSalvo.marcaAdmin;
+let listaPronta = false;   /* só mexe nos filtros salvos depois que as ofertas carregaram de verdade */
 function salvarUI(extra = {}) {
-  uiSalvo = { ...uiSalvo, filtro, catAdmin, lojaAdmin, redeAdmin, ...extra, quando: Date.now() };
+  uiSalvo = { ...uiSalvo, filtro, catAdmin, lojaAdmin, redeAdmin, tipoAdmin, marcaAdmin, ...extra, quando: Date.now() };
   try { localStorage.setItem(UI_KEY, JSON.stringify(uiSalvo)); } catch {}
 }
 let posicaoRestaurada = false;
@@ -1468,7 +1471,7 @@ function card(o) {
 }
 
 function render() {
-  salvarUI();
+  if (listaPronta) salvarUI();
   for (const s of ["pendente", "enviado", "descartado"]) {
     const n = ofertas.filter(o => o.status === s).length;
     document.getElementById("n-" + s).textContent = n ? n : "";
@@ -1487,7 +1490,7 @@ function render() {
   /* filtros em lista suspensa: cada contador respeita os outros filtros */
   const abaToda = ofertas.filter(o => o.status === filtro);
   const comRede = filtro === "enviado";
-  if (!comRede) redeAdmin = "todas";
+  if (!comRede && listaPronta) redeAdmin = "todas";
   $("aredes").hidden = !comRede;
   const okCat = o => catAdmin === "todos" || catVitrine(o) === catAdmin;
   const okLoja = o => lojaAdmin === "todas" || o.loja === lojaAdmin;
@@ -1506,12 +1509,12 @@ function render() {
   }
   const baseCat = abaToda.filter(o => okLoja(o) && okRede(o));
   const contCat = {}; baseCat.forEach(o => { const k = catVitrine(o); contCat[k] = (contCat[k] || 0) + 1; });
-  if (catAdmin !== "todos" && !contCat[catAdmin]) catAdmin = "todos";
+  if (listaPronta && catAdmin !== "todos" && !contCat[catAdmin]) catAdmin = "todos";
   preencher($("sel-cat"), ["todos", ...Object.keys(VCATS)], catAdmin, k => k === "todos" ? "Todas" : VCATS[k],
     k => k === "todos" ? baseCat.length : (contCat[k] || 0), "todos", v => { catAdmin = v; tipoAdmin = "todos"; marcaAdmin = "todas"; });
   const baseLoja = abaToda.filter(o => okCat(o) && okRede(o));
   const contLoja = {}; baseLoja.forEach(o => { contLoja[o.loja] = (contLoja[o.loja] || 0) + 1; });
-  if (lojaAdmin !== "todas" && !contLoja[lojaAdmin]) lojaAdmin = "todas";
+  if (listaPronta && lojaAdmin !== "todas" && !contLoja[lojaAdmin]) lojaAdmin = "todas";
   const outras = Object.keys(contLoja).filter(k => !["shopee", "mercadolivre", "amazon"].includes(k));
   preencher($("sel-loja"), ["todas", "shopee", "mercadolivre", "amazon", ...outras], lojaAdmin, nomeLoja,
     k => k === "todas" ? baseLoja.length : (contLoja[k] || 0), "todas", v => { lojaAdmin = v; });
@@ -1523,19 +1526,19 @@ function render() {
   /* tipo de produto e marca (dentro da categoria escolhida) */
   const comCat = o => ({ ...o, cat: catVitrine(o) });
   const temTipos = !!TIPOS[catAdmin]; $("atipos").hidden = !temTipos;
-  if (!temTipos) tipoAdmin = "todos";
+  if (!temTipos && listaPronta) tipoAdmin = "todos";
   const okTipo = o => tipoAdmin === "todos" || tipoDe(comCat(o)) === tipoAdmin;
   const okMarca = o => marcaAdmin === "todas" || marcaVit(o) === marcaAdmin;
   const baseFiltro = abaToda.filter(o => okCat(o) && okLoja(o) && okRede(o));
   if (temTipos) {
     const bt = baseFiltro.filter(okMarca); const ct = {}; bt.forEach(o => { const t = tipoDe(comCat(o)); ct[t] = (ct[t] || 0) + 1; });
-    if (tipoAdmin !== "todos" && !ct[tipoAdmin]) tipoAdmin = "todos";
+    if (listaPronta && tipoAdmin !== "todos" && !ct[tipoAdmin]) tipoAdmin = "todos";
     const nomes = Object.fromEntries(TIPOS[catAdmin].map(([k, n]) => [k, n]));
     preencher($("sel-tipo"), ["todos", ...TIPOS[catAdmin].map(t => t[0]), "outros"], tipoAdmin, k => k === "todos" ? "Todos os tipos" : k === "outros" ? "Outros" : nomes[k],
       k => k === "todos" ? bt.length : (ct[k] || 0), "todos", v => { tipoAdmin = v; });
   }
   const bm = baseFiltro.filter(okTipo); const cmA = {}; bm.forEach(o => { const m = marcaVit(o); if (m) cmA[m] = (cmA[m] || 0) + 1; });
-  if (marcaAdmin !== "todas" && !cmA[marcaAdmin]) marcaAdmin = "todas";
+  if (listaPronta && marcaAdmin !== "todas" && !cmA[marcaAdmin]) marcaAdmin = "todas";
   preencher($("sel-marca"), ["todas", ...Object.keys(cmA).sort((x, y) => x.localeCompare(y, "pt-BR"))], marcaAdmin, k => k === "todas" ? "Todas as marcas" : k,
     k => k === "todas" ? bm.length : (cmA[k] || 0), "todas", v => { marcaAdmin = v; });
   const daAba = abaToda;
@@ -2242,7 +2245,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-02-0930";
+const VERSAO_CODIGO = "2026-12-02-1000";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2560,7 +2563,7 @@ if (!/lellabeauty\.github\.io$/.test(location.hostname)) $("mudou").hidden = fal
   db.collection("ofertas").orderBy("criado_em", "desc").limit(1000).onSnapshot(snap => {
     if (!snap.metadata.fromCache) { clearTimeout(timer); aviso.hidden = true; }
     ofertas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (!snap.metadata.fromCache && ofertas.length) ofertasCarregadas = true;
+    if (!snap.metadata.fromCache && ofertas.length) { ofertasCarregadas = true; listaPronta = true; }
     render();
     if (!snap.metadata.fromCache) restaurarPosicao();
     atualizarBarra();
