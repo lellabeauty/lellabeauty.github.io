@@ -601,30 +601,6 @@
 "origem": "robo"
 },
 {
-"id": "shopee-58262782056",
-"nome": "Sérum Leave-in com Tecnologia Ativada por Calor para Efeito Liso, Antifrizz, L'Oréal Paris Elseve Liso dos Sonhos 100ml",
-"preco": 37.9,
-"preco_original": 61.79,
-"desconto": 39,
-"loja": "shopee",
-"selo": "Shopee Mall",
-"oficial": true,
-"marca": "L'Oréal",
-"link": "https://s.shopee.com.br/3g5dILYQgj",
-"foto_id": "shopee-58262782056",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": null,
-"categoria": "cabelo",
-"vendas": 10055,
-"cupom_produto": null,
-"desconto_api": 39,
-"quando": "2026-12-01T17:19:52.708155+00:00",
-"data": "2026-12-01",
-"origem": "robo"
-},
-{
 "id": "mercadolivre-MLB4379668511",
 "nome": "Keune Eau De Toilette Perfume Masculino 100ml",
 "preco": 358.92,
@@ -4850,6 +4826,30 @@
 "origem": "aprovado"
 },
 {
+"id": "shopee-58262782056",
+"nome": "Sérum Leave-in com Tecnologia Ativada por Calor para Efeito Liso, Antifrizz, L'Oréal Paris Elseve Liso dos Sonhos 100ml",
+"preco": 37.9,
+"preco_original": 61.79,
+"desconto": 39,
+"loja": "shopee",
+"selo": "Shopee Mall",
+"oficial": true,
+"marca": "L'Oréal",
+"link": "https://s.shopee.com.br/3g5dILYQgj",
+"foto_id": "shopee-58262782056",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "cabelo",
+"vendas": 10055,
+"cupom_produto": null,
+"desconto_api": 39,
+"quando": "2026-12-01T16:58:54.017399+00:00",
+"data": "2026-12-01",
+"origem": "robo"
+},
+{
 "id": "shopee-22595034874",
 "nome": "Shampoo Gloss, Limpeza Profunda e Combate a Porosidade, com Ácido Glicólico, Glycolic Gloss L'Oréal Paris Elseve, 400ml",
 "preco": 26.9,
@@ -7017,5 +7017,5 @@
 "link": "https://www.mercadolivre.com.br/cupons"
 }
 ],
-"atualizado": "2026-12-01T18:13:49.186955+00:00"
+"atualizado": "2026-12-01T18:24:13.115996+00:00"
 }
