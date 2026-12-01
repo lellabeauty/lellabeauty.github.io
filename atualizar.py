@@ -30,7 +30,7 @@ def salvar_foto(pid, data_uri):
     try:
         from PIL import Image
         im = Image.open(io.BytesIO(base64.b64decode(data_uri.split(",", 1)[1]))).convert("RGB")
-        im.thumbnail((600, 600)); im.save(IMG / f"{pid}.jpg", quality=82)
+        im.thumbnail((720, 720)); im.save(IMG / f"{pid}.jpg", quality=86, optimize=True)
         return True
     except Exception as e:
         print("foto", pid, e); return False
