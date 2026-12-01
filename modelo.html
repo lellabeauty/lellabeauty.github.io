@@ -356,6 +356,21 @@ details.mais[open] summary { margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) { #loja .pimg img { transition: none; } }
 .voltar { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20;
   background: var(--rosa); color: var(--rosa-fg); border: 0; border-radius: 999px; padding: 12px 18px; font: 600 0.9rem var(--f-body); cursor: pointer; }
+
+/* lista de opções própria (o menu do iPhone dentro do app cortava a lista e não rolava até o fim) */
+.filtros-sel select, #loja .subf select { pointer-events: none; }
+.filtros-sel label, #loja .subf label { cursor: pointer; }
+.folha-fundo { position: fixed; inset: 0; z-index: 9999; background: rgba(40, 10, 20, .45); display: flex; align-items: flex-end; justify-content: center; }
+.folha { background: #fdf7f4; color: #2e1219; width: 100%; max-width: 560px; max-height: 78vh; border-radius: 22px 22px 0 0; display: flex; flex-direction: column;
+  padding: 14px 0 calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 40px rgba(0,0,0,.25); font-family: Inter, system-ui, sans-serif; }
+.folha-tit { display: flex; justify-content: space-between; align-items: center; padding: 0 18px 10px; font: 700 1.05rem Inter, system-ui, sans-serif; }
+.folha-tit button { border: 0; background: #f2a0b0; color: #3b1220; font: 700 0.9rem Inter, system-ui, sans-serif; border-radius: 999px; padding: 8px 14px; }
+.folha input { box-sizing: border-box; width: calc(100% - 36px); margin: 0 18px 10px; padding: 12px 14px; border: 1px solid #ead8d2; border-radius: 12px; font: 16px Inter, system-ui, sans-serif; background: #fff; color: #2e1219; }
+.folha-lista { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 8px; }
+.folha-lista button { box-sizing: border-box; display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 10px; border: 0; background: none; text-align: left;
+  padding: 14px 12px; font: 500 1rem Inter, system-ui, sans-serif; color: #2e1219; border-bottom: 1px solid #f1e3de; }
+.folha-lista button[aria-selected="true"] { color: #b8456a; font-weight: 700; }
+.folha-lista button[aria-selected="true"]::after { content: "✓"; }
 </style>
 
 <div id="app">
@@ -2245,7 +2260,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-02-1000";
+const VERSAO_CODIGO = "2026-12-02-1500";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2486,6 +2501,40 @@ function mostrar(modo) {
 }
 
 if (!/lellabeauty\.github\.io$/.test(location.hostname)) $("mudou").hidden = false;
+
+/* ---------- lista de opções em folha (rola até o fim, com busca nas listas grandes) ---------- */
+function abrirFolha(sel, titulo) {
+  const fundo = el("div", "folha-fundo"), f = el("div", "folha");
+  const topo = el("div", "folha-tit"); topo.append(el("span", null, titulo));
+  const fechar = el("button", null, "Fechar"); fechar.type = "button"; topo.append(fechar); f.append(topo);
+  const opcoes = [...sel.options];
+  let busca = null;
+  if (opcoes.length > 8) { busca = el("input"); busca.type = "search"; busca.placeholder = "Buscar…"; f.append(busca); }
+  const lista = el("div", "folha-lista"); f.append(lista);
+  const desenhar = () => {
+    const t = busca ? semAcento(busca.value.trim()) : "";
+    lista.replaceChildren();
+    for (const o of opcoes) {
+      if (t && !semAcento(o.textContent).includes(t)) continue;
+      const b = el("button"); b.type = "button"; b.setAttribute("aria-selected", String(o.value === sel.value));
+      b.append(el("span", null, o.textContent));
+      b.addEventListener("click", () => { sel.value = o.value; fundo.remove(); sel.dispatchEvent(new Event("change")); });
+      lista.append(b);
+    }
+  };
+  desenhar(); if (busca) busca.addEventListener("input", desenhar);
+  fundo.append(f); document.body.append(fundo);
+  fundo.addEventListener("click", e => { if (e.target === fundo) fundo.remove(); });
+  fechar.addEventListener("click", () => fundo.remove());
+  const atual = lista.querySelector('[aria-selected="true"]'); if (atual) atual.scrollIntoView({ block: "center" });
+}
+document.addEventListener("click", e => {
+  const lab = e.target.closest(".filtros-sel label, #loja .subf label");
+  if (!lab) return;
+  const sel = lab.querySelector("select"); if (!sel) return;
+  e.preventDefault();
+  abrirFolha(sel, lab.firstChild && lab.firstChild.textContent ? lab.firstChild.textContent.trim() : "Escolha");
+});
 /* ---------- Quem está vendo? ---------- */
 (async () => {
   const cl = window.claude;
