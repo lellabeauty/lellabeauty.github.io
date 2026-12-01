@@ -64,6 +64,10 @@ def main():
         if pr.get("conferido_em"):
             p["quando"] = pr["conferido_em"]; p["data"] = pr["conferido_em"][:10]
 
+    # 1b) fotos melhores pros produtos que já estão no site
+    for pid, uri in (feed.get("fotos_hd") or {}).items():
+        if pid in prods: salvar_foto(pid, uri)
+
     # 2) ofertas novas boas do robô
     for n in feed.get("novas", []):
         pid = n["id"]
