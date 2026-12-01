@@ -894,6 +894,47 @@ function retArred(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, 
 
 let fotoZoom = 1, fotoX = 0, fotoY = 0;
 const FOTO = { x: 108, y: 386, w: 864, h: 590 };
+/* ---------- enfeites de Natal do story ---------- */
+function estrela(ctx, x, y, r, cor) {
+  ctx.save(); ctx.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? r * 0.32 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fillStyle = cor; ctx.shadowColor = "rgba(255,230,170,.8)"; ctx.shadowBlur = r; ctx.fill(); ctx.restore();
+}
+function floco(ctx, x, y, r, cor, lw) {
+  ctx.save(); ctx.strokeStyle = cor; ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.translate(x, y);
+  for (let i = 0; i < 6; i++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -r);
+    ctx.moveTo(0, -r * 0.55); ctx.lineTo(r * 0.22, -r * 0.75); ctx.moveTo(0, -r * 0.55); ctx.lineTo(-r * 0.22, -r * 0.75); ctx.stroke(); }
+  ctx.restore();
+}
+function bola(ctx, x, y, r, cor, fio) {
+  ctx.save(); ctx.strokeStyle = "#C9A25E"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y - fio); ctx.lineTo(x, y - r); ctx.stroke();
+  ctx.fillStyle = "#D4AF6A"; ctx.fillRect(x - r * 0.28, y - r - 8, r * 0.56, 10);
+  const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r); g.addColorStop(0, "#fff"); g.addColorStop(0.18, cor); g.addColorStop(1, "rgba(60,0,10,1)");
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.globalAlpha = 0.96; ctx.fill(); ctx.restore();
+}
+function natalFundo(ctx) {
+  /* flocos de neve e estrelinhas nas laterais (fora do cartão) */
+  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 26; i++) { const lado = i % 2, x = lado ? 1010 + rnd() * 60 : 10 + rnd() * 55, y = 230 + rnd() * 880;
+    floco(ctx, x, y, 10 + rnd() * 12, i % 3 ? "rgba(214,140,160,.75)" : "rgba(201,162,94,.85)", 2.4); }
+  /* guirlanda de pinheiro no alto, com bolinhas penduradas */
+  ctx.save(); ctx.lineCap = "round";
+  for (let x = -20; x < 1100; x += 7) { const y = 22 + Math.sin(x / 90) * 8;
+    for (let j = 0; j < 3; j++) { const a = (j - 1) * 0.9 + Math.sin(x) * 0.3; ctx.strokeStyle = j === 1 ? "#2E6B45" : "#245A39"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a + 1.2) * 26, y + Math.sin(a + 1.2) * 22); ctx.stroke(); } }
+  ctx.restore();
+  [[36, 60, "#C21E3A"], [260, 52, "#D4AF6A"], [470, 58, "#C21E3A"], [610, 50, "#D4AF6A"], [820, 58, "#C21E3A"], [1046, 62, "#D4AF6A"]]
+    .forEach(([x, y, c]) => bola(ctx, x, y, 14, c, 30));
+}
+function natalOnda(ctx) {
+  /* neve e estrelinhas douradas na onda vermelha */
+  let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 40; i++) { const x = rnd() * 1080, y = 1330 + rnd() * 560;
+    if (y > 1360 && y < 1470 && x > 120 && x < 960) continue;   /* não cobre o preço */
+    if (y > 1500 && y < 1760 && x > 220 && x < 860) continue;   /* nem o espaço do link */
+    if (rnd() < 0.7) { ctx.beginPath(); ctx.arc(x, y, 2 + rnd() * 3, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fill(); }
+    else estrela(ctx, x, y, 6 + rnd() * 6, "#E8C77E"); }
+}
 async function desenharStory() {
   /* Visual do "Gerador de Story" da Lella: fundo rosé (preto na Oferta de Black), onda vinho com fio dourado,
      cartão com a foto grande, preço grande embaixo e caixa tracejada pro adesivo do link */
@@ -903,6 +944,7 @@ async function desenharStory() {
   await Promise.all(['600 46px "Cormorant Garamond"', '700 54px "Cormorant Garamond"', '112px "Great Vibes"', '700 136px "Playfair Display"', '800 30px "Nunito Sans"', '700 24px "Nunito Sans"']
     .map(f => document.fonts.load(f).catch(() => {})));
   const preta = $("st-titulo").value === "Oferta de Black";
+  const natal = $("st-titulo").value === "Achadinho de Natal";
   /* rosa Lella nas letras; rosa clarinho atrás da foto */
   const ROSA = "#F2B8C4", ROSA_ESC = "#B8456A";
   const C = { bg: preta ? "#0d0a0b" : "#F7D9D7", wine: "#9E3A52", deep: preta ? ROSA : ROSA_ESC, titulo: preta ? ROSA : ROSA_ESC,
@@ -911,15 +953,17 @@ async function desenharStory() {
   const esp = (t, x, y, sp, al) => espacado(ctx, t, x, y, sp, al === "center" ? "centro" : undefined);
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
   ctx.clearRect(0, 0, 1080, 1920); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 1080, 1920);
+  if (natal) { C.wine = "#9B1B30"; const g = ctx.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, "#FCEBE8"); g.addColorStop(1, "#F4D2D2"); ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920); natalFundo(ctx); }
   // onda vinho com fio dourado
   ctx.save(); ctx.translate(0, 1100);
   const onda = () => { ctx.moveTo(0, 190); ctx.bezierCurveTo(220, 40, 470, 60, 660, 120); ctx.bezierCurveTo(840, 175, 960, 130, 1080, 20); };
   ctx.beginPath(); onda(); ctx.lineTo(1080, 820); ctx.lineTo(0, 820); ctx.closePath(); ctx.fillStyle = C.wine; ctx.fill();
   ctx.beginPath(); onda(); ctx.strokeStyle = C.gold; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
+  if (natal) natalOnda(ctx);
   // topo
   const logo = document.querySelector("#loja .logo");
   ctx.save(); ctx.beginPath(); ctx.arc(132, 144, 60, 0, Math.PI * 2); ctx.clip();
-  if (logo && logo.complete) ctx.drawImage(logo, 120, 45, 245, 245, 72, 84, 120, 120);
+  if (logo && logo.complete) ctx.drawImage(logo, 0, 0, logo.naturalWidth, logo.naturalHeight, 72, 84, 120, 120);
   ctx.restore(); ctx.beginPath(); ctx.arc(132, 144, 60, 0, Math.PI * 2); ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.stroke();
   ctx.fillStyle = C.deep; ctx.font = '600 46px "Cormorant Garamond"'; esp("LELLABEAUTY", 216, 142, 10);
   ctx.fillStyle = C.sub; ctx.font = '700 22px "Nunito Sans"'; esp("ACHADINHOS DE BELEZA", 216, 178, 6);
@@ -927,7 +971,8 @@ async function desenharStory() {
   rr(1008 - pw, 122, pw, 44, 22); ctx.strokeStyle = C.deep; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = C.deep; esp("PUBLICIDADE", 1008 - pw / 2, 152, 4, "center");
   // título
-  ctx.fillStyle = C.titulo; ctx.font = '112px "Great Vibes"'; ctx.textAlign = "center"; ctx.fillText($("st-titulo").value, 540, 312); ctx.textAlign = "left";
+  ctx.fillStyle = natal ? "#9B1B30" : C.titulo; ctx.font = '112px "Great Vibes"'; ctx.textAlign = "center"; ctx.fillText($("st-titulo").value, 540, 312); ctx.textAlign = "left";
+  if (natal) { const tw = ctx.measureText($("st-titulo").value).width; estrela(ctx, 540 - tw / 2 - 40, 262, 18, "#D4AF6A"); estrela(ctx, 540 + tw / 2 + 40, 262, 18, "#D4AF6A"); estrela(ctx, 540 + tw / 2 + 72, 228, 10, "#D4AF6A"); }
   // cartão
   const cx = 72, cy = 350, cw = 936, ch = 870;
   ctx.save(); ctx.shadowColor = "rgba(94,15,34,.18)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
@@ -1007,7 +1052,7 @@ async function desenharAviso() {
   // logo + marca
   const logo = document.querySelector("#loja .logo");
   ctx.save(); ctx.beginPath(); ctx.arc(540, (220), 95, 0, Math.PI * 2); ctx.clip();
-  if (logo && logo.complete) ctx.drawImage(logo, 120, 45, 245, 245, 445, (220) - 95, 190, 190);
+  if (logo && logo.complete) ctx.drawImage(logo, 0, 0, logo.naturalWidth, logo.naturalHeight, 445, (220) - 95, 190, 190);
   ctx.restore(); ctx.beginPath(); ctx.arc(540, (220), 95, 0, Math.PI * 2); ctx.strokeStyle = OU; ctx.lineWidth = 5; ctx.stroke();
   ctx.textAlign = "left";
   ctx.fillStyle = ROSA; ctx.font = '600 50px "Cormorant Garamond"'; espacado(ctx, "LELLABEAUTY", 540, (390), 12, "centro");
@@ -1052,7 +1097,7 @@ async function desenharFeed() {
   ctx.beginPath(); ctx.moveTo(0, 1110); ctx.quadraticCurveTo(560, 1030, W, 1010); ctx.strokeStyle = OURO; ctx.lineWidth = 5; ctx.stroke();
   const logo = document.querySelector("#loja .logo");
   ctx.save(); ctx.beginPath(); ctx.arc(110, 105, 60, 0, Math.PI * 2); ctx.clip();
-  if (logo && logo.complete) ctx.drawImage(logo, 120, 45, 245, 245, 50, 45, 120, 120);
+  if (logo && logo.complete) ctx.drawImage(logo, 0, 0, logo.naturalWidth, logo.naturalHeight, 50, 45, 120, 120);
   ctx.restore(); ctx.beginPath(); ctx.arc(110, 105, 60, 0, Math.PI * 2); ctx.strokeStyle = OURO; ctx.lineWidth = 4; ctx.stroke();
   ctx.fillStyle = VINHO; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
   ctx.font = '700 46px "Cormorant Garamond", serif'; espacado(ctx, "LELLABEAUTY", 192, 102, 10);
@@ -2152,7 +2197,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-11-30-1400";
+const VERSAO_CODIGO = "2026-12-01-1000";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
