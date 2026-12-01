@@ -675,17 +675,31 @@ function salvarUI(extra = {}) {
   try { localStorage.setItem(UI_KEY, JSON.stringify(uiSalvo)); } catch {}
 }
 let posicaoRestaurada = false;
+/* âncora: o card que está no alto da tela e a distância dele até o topo — é isso que guardo e devolvo */
+function cardNoTopo() {
+  for (const c of lista.querySelectorAll("article.card[data-id]")) { const r = c.getBoundingClientRect(); if (r.bottom > 90) return { id: c.dataset.id, top: r.top }; }
+  return null;
+}
+function irPraAncora(id, top) {
+  const c = id && lista.querySelector(`article.card[data-id="${CSS.escape(id)}"]`);
+  if (!c) return false;
+  window.scrollBy(0, c.getBoundingClientRect().top - top);
+  return true;
+}
+let mexeu = false;
+["touchstart", "wheel"].forEach(ev => window.addEventListener(ev, () => { mexeu = true; }, { passive: true }));
 function restaurarPosicao() {
   if (posicaoRestaurada) return;
   posicaoRestaurada = true;
   if (!uiSalvo.quando || Date.now() - uiSalvo.quando > 6 * 3600e3) return;   /* só se for da mesma sessão de postagem */
-  requestAnimationFrame(() => {
-    const alvo = uiSalvo.ultima && document.querySelector(`article.card[data-id="${CSS.escape(uiSalvo.ultima)}"]`);
-    if (alvo) alvo.scrollIntoView({ block: "center" });
-    else if (uiSalvo.y) window.scrollTo(0, uiSalvo.y);
-  });
+  const id = uiSalvo.ancora || uiSalvo.ultima, top = uiSalvo.ancora ? (uiSalvo.ancoraTop ?? 100) : 120;
+  mexeu = false;
+  /* repete algumas vezes enquanto as fotos e as atualizações do robô terminam de carregar (para se você mexer na tela) */
+  [0, 250, 700, 1500, 3000].forEach(ms => setTimeout(() => { if (!mexeu) { if (!irPraAncora(id, top) && uiSalvo.y) window.scrollTo(0, uiSalvo.y); } }, ms));
 }
-{ let ts; window.addEventListener("scroll", () => { clearTimeout(ts); ts = setTimeout(() => { if (posicaoRestaurada && !$("admin").hidden) salvarUI({ y: window.scrollY }); }, 300); }, { passive: true }); }
+{ let ts; window.addEventListener("scroll", () => { clearTimeout(ts); ts = setTimeout(() => {
+  if (posicaoRestaurada && !$("admin").hidden && listaPronta) { const a = cardNoTopo(); salvarUI({ y: window.scrollY, ancora: a ? a.id : null, ancoraTop: a ? a.top : null }); }
+}, 250); }, { passive: true }); }
 let ofertas = [];
 let cupons = [];
 let db = null;
@@ -868,7 +882,7 @@ const AVISO_REDE = { whatsapp: "Escolha o seu grupo no WhatsApp", telegram: "Esc
   instagram: "Legenda copiada. Cole no post do Instagram", tiktok: "Legenda copiada. Cole no vídeo do TikTok" };
 
 async function postarEm(o, rede) {
-  if (o && o.id) salvarUI({ ultima: o.id });
+  if (o && o.id) { const c = lista.querySelector(`article.card[data-id="${CSS.escape(o.id)}"]`); salvarUI({ ultima: o.id, ...(c ? { ancora: o.id, ancoraTop: c.getBoundingClientRect().top } : {}) }); }
   if (!db) return;
   const agora = new Date().toISOString();
   const campos = { postado: { [rede]: agora } };
@@ -1182,7 +1196,7 @@ const desenhar = async () => {
 };
 
 async function abrirStory(o, modo = "story") {
-  if (o && o.id) salvarUI({ ultima: o.id });
+  if (o && o.id) { const c = lista.querySelector(`article.card[data-id="${CSS.escape(o.id)}"]`); salvarUI({ ultima: o.id, ...(c ? { ancora: o.id, ancoraTop: c.getBoundingClientRect().top } : {}) }); }
   modoPost = modo;
   const feed = modo === "feed";
   $("st-canvas").height = feed ? 1350 : 1920;
@@ -1559,6 +1573,7 @@ function render() {
   const daAba = abaToda;
   const vis = daAba.filter(o => okCat(o) && okLoja(o) && okRede(o) && okTipo(o) && okMarca(o))
     .sort((a, b) => filtro === "pendente" ? (b.pontos || 0) - (a.pontos || 0) : String(b.atualizado_em || "").localeCompare(String(a.atualizado_em || "")));
+  const ancoraAntes = !$("admin").hidden && lista.children.length ? cardNoTopo() : null;
   lista.replaceChildren();
   if (!vis.length) {
     const v = el("div", "vazio");
@@ -1568,6 +1583,7 @@ function render() {
     return;
   }
   vis.forEach(o => lista.append(card(o)));
+  if (ancoraAntes) irPraAncora(ancoraAntes.id, ancoraAntes.top);   /* a lista se refez: o card que você via fica no mesmo lugar */
 }
 
 /* ---------- Criar post com um link ---------- */
@@ -2269,7 +2285,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-02-1700";
+const VERSAO_CODIGO = "2026-12-02-1800";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
