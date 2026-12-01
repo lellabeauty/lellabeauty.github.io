@@ -1411,7 +1411,7 @@ function card(o) {
       const f = fi.files[0]; if (!f) return;
       toast("Enviando foto…");
       const id = await enviarFoto(f);
-      if (id) { await atualizarOferta(o, { foto_id: id }); toast("Foto salva"); }
+      if (id) { await atualizarOferta(o, { foto_id: id, foto_manual: true }); toast("Foto salva"); }
     });
     c.append(fb);
   }
@@ -2188,6 +2188,15 @@ async function importarFeed() {
       for (const k of Object.keys(campos)) if (campos[k] === undefined) delete campos[k];
       try { await db.doc("ofertas/" + id).update(campos); } catch {}
     }
+    /* fotos melhores (grandes e nítidas) pras ofertas que já estavam no painel */
+    let fotosNovas = 0;
+    for (const [id, foto] of Object.entries(f.fotos_hd || {})) {
+      if (!assets) break;
+      const o = ofertas.find(x => x.id === id);
+      if (!o || o.foto_manual) continue;   /* foto que você trocou à mão fica */
+      try { const fid = (await assets.upload(dataUriBlob(foto), { type: "image/jpeg" })).id; await db.doc("ofertas/" + id).update({ foto_id: fid, foto_hd: true }); fotosNovas++; } catch {}
+    }
+    if (fotosNovas) toast(`Robô: ${fotosNovas} fotos ficaram mais nítidas`);
     await db.doc("config/feed").set({ gerado_em: f.gerado_em, importado_em: new Date().toISOString(), novas, mudou });
     feedMsg = `${novas} ofertas novas, ${mudou} preços mudaram`;
     if (novas || mudou) toast(`Robô: ${novas} ofertas novas · ${mudou} preços atualizados`);
@@ -2260,7 +2269,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-02-1500";
+const VERSAO_CODIGO = "2026-12-02-1700";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
