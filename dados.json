@@ -289,30 +289,6 @@
 "origem": "robo"
 },
 {
-"id": "shopee-21499499348",
-"nome": "Kit Wella Professionals Invigo Nutri-Enrich Shampoo Condicionador e Válvula (4 produtos)",
-"preco": 233.0,
-"preco_original": 328.0,
-"desconto": 29,
-"loja": "shopee",
-"selo": "Shopee Mall",
-"oficial": true,
-"marca": "Wella",
-"link": "https://s.shopee.com.br/80EcSAhhjv",
-"foto_id": "shopee-21499499348",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": null,
-"categoria": "cabelo",
-"vendas": 8811,
-"cupom_produto": null,
-"desconto_api": 74,
-"quando": "2026-12-02T03:35:16.167263+00:00",
-"data": "2026-12-02",
-"origem": "robo"
-},
-{
 "id": "shopee-21199205245",
 "nome": "Secador De Cabelo Taiff Style Profissional Original 2000W",
 "preco": 220.52,
@@ -6537,6 +6513,30 @@
 "origem": "robo"
 },
 {
+"id": "shopee-21499499348",
+"nome": "Kit Wella Professionals Invigo Nutri-Enrich Shampoo Condicionador e Válvula (4 produtos)",
+"preco": 233.0,
+"preco_original": 328.0,
+"desconto": 29,
+"loja": "shopee",
+"selo": "Shopee Mall",
+"oficial": true,
+"marca": "Wella",
+"link": "https://s.shopee.com.br/80EcSAhhjv",
+"foto_id": "shopee-21499499348",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "cabelo",
+"vendas": 8811,
+"cupom_produto": null,
+"desconto_api": 74,
+"quando": "2026-12-02T03:20:08.390485+00:00",
+"data": "2026-12-02",
+"origem": "robo"
+},
+{
 "id": "shopee-23598044477",
 "nome": "Hidratante Facial Neutrogena Hydro Boost Water Gel 50g",
 "preco": 59.99,
@@ -7055,5 +7055,5 @@
 }
 ],
 "cupons": [],
-"atualizado": "2026-12-02T03:58:42.957223+00:00"
+"atualizado": "2026-12-02T13:38:50.170241+00:00"
 }
