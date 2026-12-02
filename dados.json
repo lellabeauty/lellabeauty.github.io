@@ -337,30 +337,6 @@
 "origem": "robo"
 },
 {
-"id": "shopee-23524387565",
-"nome": "[OFFICIAL] SKIN1004 madagascar tone brightening capsule ampoule 30ml,50ml,100ml",
-"preco": 49.97,
-"preco_original": null,
-"desconto": 61,
-"loja": "shopee",
-"selo": "Shopee Mall",
-"oficial": true,
-"marca": "Skin1004",
-"link": "https://s.shopee.com.br/BVq7NemmS",
-"foto_id": "shopee-23524387565",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": null,
-"categoria": "geral",
-"vendas": 1515,
-"cupom_produto": null,
-"desconto_api": 61,
-"quando": "2026-12-02T21:37:57.021258+00:00",
-"data": "2026-12-02",
-"origem": "robo"
-},
-{
 "id": "shopee-11544611230",
 "nome": "Máscara Cauterização Capilar 500g Forever Liss",
 "preco": 39.9,
@@ -6928,6 +6904,30 @@
 "origem": "robo"
 },
 {
+"id": "shopee-23524387565",
+"nome": "[OFFICIAL] SKIN1004 madagascar tone brightening capsule ampoule 30ml,50ml,100ml",
+"preco": 49.97,
+"preco_original": null,
+"desconto": 61,
+"loja": "shopee",
+"selo": "Shopee Mall",
+"oficial": true,
+"marca": "Skin1004",
+"link": "https://s.shopee.com.br/BVq7NemmS",
+"foto_id": "shopee-23524387565",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "geral",
+"vendas": 1515,
+"cupom_produto": null,
+"desconto_api": 61,
+"quando": "2026-12-02T21:12:47.818389+00:00",
+"data": "2026-12-02",
+"origem": "robo"
+},
+{
 "id": "shopee-22792524071",
 "nome": "Kit 3 Óleo Capilar Elseve L'Oréal Paris Óleo Extraordinário 100ml - 3 unidades",
 "preco": 89.9,
@@ -7073,5 +7073,5 @@
 }
 ],
 "cupons": [],
-"atualizado": "2026-12-02T21:44:05.730357+00:00"
+"atualizado": "2026-12-02T23:38:38.027444+00:00"
 }
