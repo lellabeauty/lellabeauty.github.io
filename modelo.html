@@ -800,7 +800,7 @@ async function carregarTelegram() {
 function legendaTelegram(o) {
   /* texto do WhatsApp convertido pro Telegram (negrito e riscado) */
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  let t = esc(comVitrine(semMallEstrela(o.texto || textoPost(o))).replace(/\n{3,}/g, "\n\n"));
+  let t = esc(comVitrine(convite(semMallEstrela(o.texto || textoPost(o)))).replace(/\n{3,}/g, "\n\n"));
   t = t.replace(/\*([^*\n]+)\*/g, "<b>$1</b>").replace(/~([^~\n]+)~/g, "<s>$1</s>");
   return t.length > 1000 ? t.slice(0, 990) + "…" : t;
 }
@@ -884,8 +884,10 @@ function comVitrine(t) {
   if (i >= 0) linhas.splice(i, 0, linha); else linhas.push("", linha);
   return linhas.join("\n");
 }
+/* posts antigos: "Entre no grupo" vira "Convide suas amigas para o Grupo VIP" (quem lê já está no grupo) */
+const convite = t => String(t || "").replace(/💖 \*?Entre no grupo\*?:/g, "💖 Convide suas amigas para o Grupo VIP:");
 function textosRedes(o) {
-  const base = comVitrine(semMallEstrela(o.texto || textoPost(o))).replace(/\n{3,}/g, "\n\n");   /* nunca duas linhas em branco seguidas */
+  const base = comVitrine(convite(semMallEstrela(o.texto || textoPost(o)))).replace(/\n{3,}/g, "\n\n");   /* nunca duas linhas em branco seguidas */
   const plano = String(base).replace(/[*_~]/g, "");
   const linhas = plano.split("\n");
   const semLink = linhas.filter(l => !l.startsWith("🛒") && !/^Preço sujeito/.test(l) && !l.startsWith("⚠️") && !l.startsWith("💖 Convide") && !l.startsWith("💖 Entre no grupo") && !l.startsWith("🛍️ Todas as ofertas")).join("\n").replace(/\n{3,}/g, "\n\n").trim();
@@ -1520,7 +1522,7 @@ function card(o) {
   }
 
   const d = el("details");
-  d.append(el("summary", null, "Ver texto do post"), el("pre", null, comVitrine(semMallEstrela(o.texto))));
+  d.append(el("summary", null, "Ver texto do post"), el("pre", null, comVitrine(convite(semMallEstrela(o.texto)))));
   c.append(d);
 
   if (o.status === "pendente") {
@@ -1971,7 +1973,7 @@ function textoPost(o) {
   if (o.instrucao) l.push(`↪️ _${o.instrucao.replace(/[_*]/g, "")}_`);
   if (extra.length) l.push("", ...extra);
   l.push("", `🛒 *Compre aqui:* ${o.link || "(link)"}`, "", "⚠️ *Promoção sujeita a alteração a qualquer momento!!*", "",
-    `💖 Convide suas amigas para o grupo: ${GRUPO}`);
+    `💖 Convide suas amigas para o Grupo VIP: ${GRUPO}`);
   if (o.anuncio) l.push("", "#Anúncio");
   return l.join("\n");
 }
@@ -2348,7 +2350,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-03-2330";
+const VERSAO_CODIGO = "2026-12-04-0900";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
