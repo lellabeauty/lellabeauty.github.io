@@ -920,14 +920,33 @@ async function postarEm(o, rede) {
   try { await db.doc("ofertas/" + o.id).update(campos); } catch { toast("Não deu pra salvar. Tente de novo."); }
 }
 
-/* toda foto que vai pro WhatsApp sai quadrada (1080 × 1080), com o produto centralizado no fundo branco */
+/* toda foto que vai pro WhatsApp sai quadrada (1080 × 1080), com o produto centralizado no fundo branco.
+   Tira as bordas brancas e a faixa de aviso da loja no rodapé ("Imagem meramente ilustrativa…") */
+function recorteProduto(bmp) {
+  const W = bmp.width, H = bmp.height, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(bmp, 0, 0);
+  const d = x.getImageData(0, 0, W, H).data, tinta = new Array(H).fill(0), col0 = [], col1 = [];
+  for (let y = 0; y < H; y++) { let n = 0, a = -1, b = -1;
+    for (let i = 0; i < W; i++) { const k = (y * W + i) * 4; if (d[k] < 232 || d[k + 1] < 232 || d[k + 2] < 232) { n++; if (a < 0) a = i; b = i; } }
+    tinta[y] = n; col0[y] = a; col1[y] = b; }
+  const tem = y => tinta[y] > Math.max(2, W * 0.004);
+  let fim = H - 1; while (fim > 0 && !tem(fim)) fim--;
+  /* bloco de baixo: se é baixinho e separado do produto por uma faixa branca, é a frase da loja → corta */
+  let y = fim; while (y > 0 && tem(y)) y--;
+  const altBloco = fim - y; let vazio = 0, yy = y; while (yy > 0 && !tem(yy)) { vazio++; yy--; }
+  if (altBloco > 0 && altBloco < H * 0.07 && vazio >= H * 0.012 && yy > H * 0.4) fim = yy;
+  let ini = 0; while (ini < fim && !tem(ini)) ini++;
+  let esq = W, dir = 0; for (let k = ini; k <= fim; k++) if (col0[k] >= 0) { esq = Math.min(esq, col0[k]); dir = Math.max(dir, col1[k]); }
+  if (dir <= esq) return { x: 0, y: 0, w: W, h: H };
+  return { x: esq, y: ini, w: dir - esq + 1, h: fim - ini + 1 };
+}
 async function fotoQuadrada(blob) {
   try {
-    const bmp = await createImageBitmap(blob);
-    const N = 1080, m = 70, c = document.createElement("canvas"); c.width = c.height = N;
+    const bmp = await createImageBitmap(blob), r = recorteProduto(bmp);
+    const N = 1080, m = 80, c = document.createElement("canvas"); c.width = c.height = N;
     const x = c.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, N, N);
-    const k = Math.min((N - 2 * m) / bmp.width, (N - 2 * m) / bmp.height), w = bmp.width * k, h = bmp.height * k;
-    x.imageSmoothingQuality = "high"; x.drawImage(bmp, (N - w) / 2, (N - h) / 2, w, h);
+    const k = Math.min((N - 2 * m) / r.w, (N - 2 * m) / r.h), w = r.w * k, h = r.h * k;
+    x.imageSmoothingQuality = "high"; x.drawImage(bmp, r.x, r.y, r.w, r.h, (N - w) / 2, (N - h) / 2, w, h);
     return await new Promise(ok => c.toBlob(b => ok(b || blob), "image/jpeg", 0.9));
   } catch { return blob; }
 }
@@ -2329,7 +2348,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-03-2300";
+const VERSAO_CODIGO = "2026-12-03-2330";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
