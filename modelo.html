@@ -505,6 +505,8 @@ details.mais[open] summary { margin-bottom: 10px; }
       <div class="campo">
         <label for="f-colar">Cole o link ou o texto de compartilhar da loja</label>
         <textarea id="f-colar" rows="3" placeholder="Ex: Confira Perfume Lattafa Yara 100ml por R$ 189,90! https://s.shopee.com.br/..."></textarea>
+        <button type="button" class="btn" id="f-colar-bt" style="margin-top:6px">📋 Colar link copiado</button>
+        <p class="ajuda" id="f-aviso-link"></p>
         <p class="ajuda">Use o seu link de afiliada. Os campos abaixo se preenchem sozinhos quando dá. Confira e complete.</p>
       </div>
       <div class="campos">
@@ -1765,8 +1767,14 @@ function lerColado() {
   const t = $("f-colar").value;
   const link = (t.match(/https?:\/\/\S+/) || [])[0];
   if (link) {
-    $("f-link").value = link.replace(/[)\].,!]+$/, "");
-    const lj = lojaDoLink(link); if (lj) $("f-loja").value = lj;
+    let l = link.replace(/[)\].,!]+$/, "");
+    const lj = lojaDoLink(l); if (lj) $("f-loja").value = lj;
+    /* Mercado Livre: vira link curto já com a sua marcação de afiliada */
+    const mlb = lj === "mercadolivre" && (l.match(/item_id(?:%3A|:)MLB-?(\d+)/i) || l.match(/wid=MLB-?(\d+)/i) || l.match(/MLB-?(\d{6,})/i));
+    if (mlb) l = "https://produto.mercadolivre.com.br/MLB-" + mlb[1] + "?matt_word=lellabeauty&matt_tool=16443474";
+    $("f-link").value = l;
+    $("f-aviso-link").textContent = lj === "shopee" && !/s\.shopee\.com\.br|shope\.ee/i.test(l)
+      ? "⚠️ Esse link da Shopee não parece de afiliada. Copie pelo app Shopee Afiliados (Obter link)." : mlb ? "✅ Link do Mercado Livre já com a sua marcação de afiliada." : "";
   }
   const precos = [...t.matchAll(/R\$\s?([\d.]+(?:,\d{1,2})?)/g)].map(m => m[1]);
   if (precos[0] && !$("f-preco").value) $("f-preco").value = precos[0];
@@ -2035,6 +2043,10 @@ $("abrir-criar").addEventListener("click", () => {
   if (!form.hidden) $("f-colar").focus();
 });
 $("f-colar").addEventListener("input", () => { lerColado(); atualizarPrevia(); });
+$("f-colar-bt").addEventListener("click", async () => {
+  try { const t = await navigator.clipboard.readText(); if (!t) throw 0; $("f-colar").value = t; lerColado(); atualizarPrevia(); toast("Link colado"); }
+  catch { $("f-colar").focus(); toast("Toque e segure no campo acima e escolha Colar"); }
+});
 $("f-nome").addEventListener("change", () => { sugerirMarca(); atualizarPrevia(); });
 $("f-selo").addEventListener("change", () => { if ($("f-selo").value === "Loja Oficial") $("f-oficial").checked = true; atualizarPrevia(); });
 $("marcas-lista").replaceChildren(...MARCAS.map(m => { const o = document.createElement("option"); o.value = m; return o; }));
@@ -2350,7 +2362,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-0900";
+const VERSAO_CODIGO = "2026-12-04-1000";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
