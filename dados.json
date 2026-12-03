@@ -409,30 +409,6 @@
 "origem": "robo"
 },
 {
-"id": "shopee-22591584429",
-"nome": "[OFFICIAL] SKIN1004 Madagascar Centella Probio-Cica Intensive Ampoule 30ml,50ml,95ml",
-"preco": 56.41,
-"preco_original": null,
-"desconto": 54,
-"loja": "shopee",
-"selo": "Shopee Mall",
-"oficial": true,
-"marca": "Skin1004",
-"link": "https://s.shopee.com.br/6q2kkcuU4J",
-"foto_id": "shopee-22591584429",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": null,
-"categoria": "geral",
-"vendas": 656,
-"cupom_produto": null,
-"desconto_api": 54,
-"quando": "2026-12-03T03:49:39.688901+00:00",
-"data": "2026-12-03",
-"origem": "robo"
-},
-{
 "id": "mercadolivre-MLB5151217151",
 "nome": "Kit 3 Body Splashes Vibez Da Vez! Choco Cherry",
 "preco": 107.86,
@@ -7072,8 +7048,32 @@
 "quando": "2026-12-03T03:42:09.688901+00:00",
 "data": "2026-12-03",
 "origem": "robo"
+},
+{
+"id": "shopee-22591584429",
+"nome": "[OFFICIAL] SKIN1004 Madagascar Centella Probio-Cica Intensive Ampoule 30ml,50ml,95ml",
+"preco": 56.41,
+"preco_original": null,
+"desconto": 54,
+"loja": "shopee",
+"selo": "Shopee Mall",
+"oficial": true,
+"marca": "Skin1004",
+"link": "https://s.shopee.com.br/6q2kkcuU4J",
+"foto_id": "shopee-22591584429",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "geral",
+"vendas": 656,
+"cupom_produto": null,
+"desconto_api": 54,
+"quando": "2026-12-03T03:34:45.227023+00:00",
+"data": "2026-12-03",
+"origem": "robo"
 }
 ],
 "cupons": [],
-"atualizado": "2026-12-03T04:18:57.036434+00:00"
+"atualizado": "2026-12-03T12:51:57.992742+00:00"
 }
