@@ -920,6 +920,17 @@ async function postarEm(o, rede) {
   try { await db.doc("ofertas/" + o.id).update(campos); } catch { toast("Não deu pra salvar. Tente de novo."); }
 }
 
+/* toda foto que vai pro WhatsApp sai quadrada (1080 × 1080), com o produto centralizado no fundo branco */
+async function fotoQuadrada(blob) {
+  try {
+    const bmp = await createImageBitmap(blob);
+    const N = 1080, m = 70, c = document.createElement("canvas"); c.width = c.height = N;
+    const x = c.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, N, N);
+    const k = Math.min((N - 2 * m) / bmp.width, (N - 2 * m) / bmp.height), w = bmp.width * k, h = bmp.height * k;
+    x.imageSmoothingQuality = "high"; x.drawImage(bmp, (N - w) / 2, (N - h) / 2, w, h);
+    return await new Promise(ok => c.toBlob(b => ok(b || blob), "image/jpeg", 0.9));
+  } catch { return blob; }
+}
 function linhaRedes(o) {
   const box = el("div", "redes");
   box.append(el("span", "redes-tit", "Postar em"));
@@ -931,7 +942,7 @@ function linhaRedes(o) {
       copiar(textosRedes(o).whatsapp);
       if (!downloads) { toast("Abra o painel logada no claude.ai"); return; }
       try {
-        const r = await fetch(urlFoto(o.foto_id)); const blob = await r.blob();
+        const r = await fetch(urlFoto(o.foto_id)); const blob = await fotoQuadrada(await r.blob());
         await downloads.save({ filename: "achadinho-lella.jpg", data: blob });
         postarEm(o, "whatsapp");
         toast("Texto copiado: escolha WhatsApp, o grupo e cole na legenda");
@@ -2318,7 +2329,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-03-1500";
+const VERSAO_CODIGO = "2026-12-03-2300";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
