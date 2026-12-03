@@ -954,6 +954,9 @@ function linhaRedes(o) {
     box.append(a);
   }
 
+  const rr = el("button", "rede", "🎬 Roteiro de Reels"); rr.type = "button";
+  rr.addEventListener("click", () => abrirRoteiro(o));
+  box.append(rr);
   return box;
 }
 
@@ -2312,7 +2315,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-03-1000";
+const VERSAO_CODIGO = "2026-12-03-1200";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2565,6 +2568,56 @@ function mostrar(modo) {
 
 if (!/lellabeauty\.github\.io$/.test(location.hostname)) $("mudou").hidden = false;
 
+
+/* ---------- Roteiro de Reels / TikTok pra cada oferta ---------- */
+const GANCHOS = {
+  perfume: ["Achei o perfume que todo mundo pergunta o nome… e tá em promoção 😱", "Para tudo: esse perfume baixou de preço!", "Perfume de loja oficial com esse preço? Corre!"],
+  maquiagem: ["A make que viralizou tá com desconto absurdo 💄", "Achei esse achadinho de make e precisava te mostrar", "Para de pagar caro em maquiagem!"],
+  skincare: ["Sua pele vai te agradecer por esse achadinho 🧴", "O skincare que as dermatos amam tá em promoção", "Esse preço não vai durar!"],
+  cabelo: ["Cabelo de salão gastando pouco 💇‍♀️", "Achei o queridinho do cabelo com desconto", "Se seu cabelo é rebelde, você precisa disso"],
+  corpo: ["Autocuidado sem gastar muito 🛁", "Esse hidratante tá com preço de achadinho", "Pele macia o dia todo com esse achadinho"],
+  natal: ["Presente de Natal lindo gastando pouco 🎄", "Ainda não comprou o presente? Olha isso!", "Achadinho perfeito pra presentear"],
+  outros: ["Olha o achadinho que eu encontrei hoje 😍", "Para tudo e olha esse preço!", "Achadinho do dia que vale a pena"],
+};
+function roteiroReels(o) {
+  const cat = catVitrine(o), nome = limparNome(o.nome || ""), marca = marcaVit(o) || "";
+  const g = GANCHOS[cat] || GANCHOS.outros, gancho = g[Math.abs([...String(o.id || nome)].reduce((a, c) => a + c.charCodeAt(0), 0)) % g.length];
+  const de = o.preco_original && o.preco_original > o.preco ? brl(o.preco_original) : null;
+  const desc = o.desconto ? `${o.desconto}% OFF` : "";
+  const curto = nome.length > 48 ? nome.slice(0, 46).replace(/\s+\S*$/, "") + "…" : nome;
+  const cenas = [
+    `0–2s · GANCHO (texto grande na tela): "${gancho}"\n   Mostre o produto de perto ou um print da foto.`,
+    `2–5s · PRODUTO: "${curto}"${marca ? ` — ${marca}` : ""}\n   Texto na tela: "${marca ? marca.toUpperCase() + " · " : ""}LOJA OFICIAL ✅"`,
+    `5–8s · PREÇO: ${de ? `"De ${de}" riscado → ` : ""}"Por ${brl(o.preco)}"${desc ? ` · ${desc}` : ""}${o.cupom_produto ? `\n   + "Cupom de ${o.cupom_produto} na página"` : ""}`,
+    `8–12s · CHAMADA: "Link no meu Grupo VIP 💖 (link na bio)"\n   Aponte pra cima ou mostre o print do grupo.`,
+  ];
+  const tags = `#achadinhos #achadinhosdebeleza ${HASHTAGS[cat] || ""} ${marca ? "#" + semAcento(marca).replace(/[^a-z0-9]/gi, "").toLowerCase() : ""} #lellabeauty #promocao`.replace(/\s+/g, " ").trim();
+  const legenda = [`${gancho}`, "", `🛍️ ${nome}`, de ? `De ~${de}~ por *${brl(o.preco)}*${desc ? ` (${desc})` : ""}` : `Por *${brl(o.preco)}*`,
+    "", "💖 O link tá no meu Grupo VIP do WhatsApp: link na bio!", "Comenta EU QUERO que eu te mando 👇", "", tags].join("\n").replace(/[*~]/g, "");
+  return { cenas, legenda, audio: "Áudio em alta do Reels (aba Reels → ícone de música → Em alta) ou um áudio de 'achadinho'." };
+}
+function abrirRoteiro(o) {
+  if (o && o.id) salvarUI({ ultima: o.id });
+  const r = roteiroReels(o);
+  const fundo = el("div", "folha-fundo"), f = el("div", "folha");
+  const topo = el("div", "folha-tit"); topo.append(el("span", null, "🎬 Roteiro de Reels / TikTok"));
+  const fechar = el("button", null, "Fechar"); fechar.type = "button"; topo.append(fechar); f.append(topo);
+  const corpo = el("div", "folha-lista"); corpo.style.padding = "0 18px";
+  const bloco = (tit, txt, btn) => {
+    const h = el("p", null, tit); h.style.cssText = "font:700 .8rem Inter,system-ui;letter-spacing:.08em;text-transform:uppercase;color:#b8456a;margin:14px 0 6px";
+    const pre = el("pre", null, txt); pre.style.cssText = "white-space:pre-wrap;font:15px/1.45 Inter,system-ui;margin:0;background:#fff;border:1px solid #ead8d2;border-radius:12px;padding:12px";
+    corpo.append(h, pre);
+    if (btn) { const b = el("button", null, btn); b.type = "button"; b.style.cssText = "margin:8px 0 0;width:100%;justify-content:center;background:#f2a0b0;color:#3b1220;font-weight:700;border-radius:12px;border:0;padding:12px";
+      b.addEventListener("click", async () => toast(await copiar(txt) ? "Copiado!" : "Não deu pra copiar")); corpo.append(b); }
+  };
+  bloco("Cenas (7 a 12 segundos)", r.cenas.join("\n\n"));
+  bloco("Legenda", r.legenda, "📋 Copiar legenda");
+  bloco("Áudio", r.audio);
+  bloco("Dica", "Grave a tela do produto no app da loja ou use a foto do story. Poste no Reels, TikTok e Kwai com a mesma legenda. Responda os comentários 'EU QUERO' com o link do grupo.");
+  f.append(corpo); fundo.append(f); document.body.append(fundo);
+  fundo.addEventListener("click", e => { if (e.target === fundo) fundo.remove(); });
+  fechar.addEventListener("click", () => fundo.remove());
+}
 /* ---------- lista de opções em folha (rola até o fim, com busca nas listas grandes) ---------- */
 function abrirFolha(sel, titulo) {
   const fundo = el("div", "folha-fundo"), f = el("div", "folha");
