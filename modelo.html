@@ -1499,9 +1499,17 @@ function card(o) {
 
   const pr = el("div", "preco");
   if (o.preco_original) pr.append(el("span", "de", brl(o.preco_original)));
-  pr.append(el("span", "por", brl(o.preco)));
+  pr.append(el("span", "por", o.preco ? brl(o.preco) : "Sem preço"));
   if (o.desconto) pr.append(el("span", "off", `-${o.desconto}%`));
   c.append(pr);
+  if (!o.preco) {   /* produto compartilhado sem preço (o Mercado Livre não deixa o robô ver): você digita */
+    const bx = el("div", "de-box"); bx.append(el("span", null, "Qual o preço na loja agora?"));
+    const inp = el("input"); inp.inputMode = "decimal"; inp.placeholder = "Ex: 89,90";
+    const sv = el("button", "btn", "Salvar"); sv.type = "button";
+    sv.addEventListener("click", async () => { const v = numBR(inp.value); if (!v) { toast("Digite o preço"); return; }
+      await atualizarOferta(o, { preco: v }); toast("Preço salvo"); });
+    bx.append(inp, sv); c.append(bx);
+  }
   const db_ = blocoDe(o); if (db_) c.append(db_);
   const ml_ = blocoMeli(o); if (ml_) c.append(ml_);
   const meta = [];
@@ -2362,7 +2370,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-1000";
+const VERSAO_CODIGO = "2026-12-04-1100";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2616,6 +2624,37 @@ function mostrar(modo) {
 if (!/lellabeauty\.github\.io$/.test(location.hostname)) $("mudou").hidden = false;
 
 
+
+/* ---------- produtos compartilhados pelo celular (Atalho "Lella Beauty" no Compartilhar das lojas) ---------- */
+let buscandoPedidos = false;
+async function buscarPedidos() {
+  if (buscandoPedidos || !db || !listaPronta) return;
+  buscandoPedidos = true;
+  try {
+    let n = Number(localStorage.getItem("lella_pedido") || 0) || 0, achou = 0, falhas = 0;
+    while (falhas < 3) {
+      window.LELLA_PEDIDOS = null;
+      const ok = await carregarScript(`https://cdn.jsdelivr.net/npm/lella-pedidos@1.0.${n + 1}/pedidos.js`);
+      if (ok && window.LELLA_PEDIDOS && window.LELLA_PEDIDOS.rodada === n + 1) { n++; achou = n; falhas = 0; } else falhas++;
+    }
+    if (!achou) return;
+    try { localStorage.setItem("lella_pedido", String(achou)); } catch {}
+    await carregarScript(`https://cdn.jsdelivr.net/npm/lella-pedidos@1.0.${achou}/pedidos.js`);
+    const lista = (window.LELLA_PEDIDOS && window.LELLA_PEDIDOS.pedidos) || [];
+    let novos = 0;
+    for (const pd of lista) {
+      try { const ja = await db.doc("ofertas/" + pd.id).get(); if (ja.exists) continue; } catch { continue; }
+      const { foto, ...resto } = pd;
+      let foto_id = null;
+      if (foto && assets) { try { foto_id = (await assets.upload(dataUriBlob(foto), { type: "image/jpeg" })).id; } catch {} }
+      const doc = Object.fromEntries(Object.entries({ ...resto, status: "pendente", categoria: categoriaDe(resto.nome || ""), ...(foto_id ? { foto_id } : {}) }).filter(([, v]) => v !== undefined && v !== null));
+      try { await db.collection("ofertas").doc(pd.id).set(doc); novos++; } catch {}
+    }
+    if (novos) toast(`📲 ${novos === 1 ? "Chegou o produto que você compartilhou" : novos + " produtos compartilhados chegaram"}: está no topo de Revisar`);
+  } finally { buscandoPedidos = false; }
+}
+setInterval(() => { if (!document.hidden) buscarPedidos(); }, 45000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(buscarPedidos, 800); });
 /* ---------- Roteiro de Reels / TikTok pra cada oferta ---------- */
 const GANCHOS = {
   perfume: ["Achei o perfume que todo mundo pergunta o nome… e tá em promoção 😱", "Para tudo: esse perfume baixou de preço!", "Perfume de loja oficial com esse preço? Corre!"],
@@ -2786,7 +2825,7 @@ document.addEventListener("click", e => { if (Date.now() < travaToque) { e.preve
   db.collection("ofertas").orderBy("criado_em", "desc").limit(1000).onSnapshot(snap => {
     if (!snap.metadata.fromCache) { clearTimeout(timer); aviso.hidden = true; }
     ofertas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (!snap.metadata.fromCache && ofertas.length) { ofertasCarregadas = true; listaPronta = true; }
+    if (!snap.metadata.fromCache && ofertas.length) { ofertasCarregadas = true; if (!listaPronta) { listaPronta = true; setTimeout(buscarPedidos, 2500); } }
     render();
     if (!snap.metadata.fromCache) restaurarPosicao();
     atualizarBarra();
