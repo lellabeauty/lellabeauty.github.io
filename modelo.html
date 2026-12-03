@@ -224,6 +224,23 @@ details.mais[open] summary { margin-bottom: 10px; }
 /* ---------- Loja (o que as clientes veem): boutique de beleza ---------- */
 #loja { --rosa: #f2a0b0; --rosa-fg: #3b1220; --accent: #b8456a; --rosa-soft: #f8d3da; --f-serif: "Cormorant Garamond", "Didot", Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--fg); }
 #loja a { color: inherit; }
+#loja .vip-barra { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 50; display: flex; align-items: center; gap: 12px;
+  background: #2e1219; color: #fff; border-radius: 18px; padding: 10px 10px 10px 16px; text-decoration: none; box-shadow: 0 12px 30px -10px rgba(46,18,25,.55); max-width: 560px; margin: 0 auto; }
+#loja .vip-barra .vb-txt { display: grid; flex: 1; line-height: 1.25; }
+#loja .vip-barra strong { font: 700 0.92rem var(--f-body); }
+#loja .vip-barra .vb-txt span { font-size: 0.74rem; opacity: .8; }
+#loja .vip-barra .vb-bt { background: var(--rosa); color: var(--rosa-fg); font: 800 0.85rem var(--f-body); padding: 11px 18px; border-radius: 12px; }
+#loja .lfoot { padding-bottom: 90px; }
+#loja .vip-pop { position: fixed; inset: 0; z-index: 60; background: rgba(46,18,25,.5); display: flex; align-items: center; justify-content: center; padding: 20px; }
+#loja .vip-pop[hidden] { display: none; }
+#loja .vp-caixa { position: relative; background: var(--card); border-radius: 24px; padding: 30px 24px 18px; max-width: 360px; width: 100%; text-align: center; border: 2px solid var(--rosa); }
+#loja .vp-x { position: absolute; top: 8px; right: 12px; border: 0; background: none; font-size: 1.8rem; color: var(--muted); cursor: pointer; }
+#loja .vp-eyebrow { margin: 0; font: 700 0.66rem var(--f-body); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+#loja .vp-caixa h3 { font: 600 1.7rem/1.1 var(--f-serif); margin: 8px 0 14px; }
+#loja .vp-caixa h3 em { color: var(--accent); }
+#loja .vp-caixa ul { list-style: none; padding: 0; margin: 0 0 18px; text-align: left; display: grid; gap: 8px; font-size: 0.92rem; }
+#loja .vp-bt { display: block; background: var(--rosa); color: var(--rosa-fg); font: 800 1rem var(--f-body); padding: 15px; border-radius: 14px; text-decoration: none; }
+#loja .vp-depois { margin-top: 10px; border: 0; background: none; color: var(--muted); font: 500 0.85rem var(--f-body); cursor: pointer; }
 #loja .mudou { display: block; background: #cc6888; color: #fff; text-align: center; font: 700 0.95rem var(--f-body); padding: 16px 14px; text-decoration: none; }
 #loja .mudou[hidden] { display: none; }
 #loja .anuncio { background: var(--rosa); color: var(--rosa-fg); text-align: center; font: 600 0.64rem var(--f-body); letter-spacing: 0.2em; text-transform: uppercase;
@@ -429,6 +446,16 @@ details.mais[open] summary { margin-bottom: 10px; }
     <a class="cta" href="https://chat.whatsapp.com/DwKB59rVjCLC4VCVBtgmst" target="_blank" rel="noopener">Quero entrar no grupo</a>
   </div></section>
 
+  <a class="vip-barra" id="vip-barra" href="https://chat.whatsapp.com/DwKB59rVjCLC4VCVBtgmst" target="_blank" rel="noopener">
+    <span class="vb-txt"><strong>Grupo VIP no WhatsApp</strong><span>Cupons e achadinhos primeiro, de graça</span></span><span class="vb-bt">Entrar</span></a>
+  <div class="vip-pop" id="vip-pop" hidden><div class="vp-caixa">
+    <button type="button" class="vp-x" id="vp-x" aria-label="Fechar">×</button>
+    <p class="vp-eyebrow">Grupo VIP · grátis</p>
+    <h3>Receba os achadinhos <em>antes de todo mundo</em></h3>
+    <ul><li>🎟️ Cupons que só saem no grupo</li><li>🔥 Promoções relâmpago na hora</li><li>✅ Só lojas oficiais, preço conferido</li></ul>
+    <a class="vp-bt" href="https://chat.whatsapp.com/DwKB59rVjCLC4VCVBtgmst" target="_blank" rel="noopener">Quero entrar no grupo 💖</a>
+    <button type="button" class="vp-depois" id="vp-depois">Agora não</button>
+  </div></div>
   <footer class="lfoot"><div class="sec-in">
     <a class="marca-txt" href="#topo"><span class="mt1">LELLA BEAUTY</span><span class="mt2">Achadinhos de beleza</span></a>
     <nav class="redes-loja" id="redes-foot" aria-label="Redes da Lella Beauty"></nav>
@@ -2285,7 +2312,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-02-1800";
+const VERSAO_CODIGO = "2026-12-03-1000";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2511,6 +2538,17 @@ function renderLoja() {
   }
 }
 renderLoja();
+/* convite do Grupo VIP: aparece uma vez por dia, 15 s depois de a cliente abrir a vitrine (nunca no painel) */
+(function convite() {
+  const pop = $("vip-pop"); if (!pop) return;
+  const fechar = () => { pop.hidden = true; try { localStorage.setItem("lella_vip_pop", String(Date.now())); } catch {} };
+  $("vp-x").addEventListener("click", fechar); $("vp-depois").addEventListener("click", fechar);
+  pop.addEventListener("click", e => { if (e.target === pop) fechar(); });
+  pop.querySelector(".vp-bt").addEventListener("click", fechar);
+  let ultimo = 0; try { ultimo = Number(localStorage.getItem("lella_vip_pop") || 0); } catch {}
+  if (Date.now() - ultimo < 864e5) return;
+  setTimeout(() => { if (!$("loja").hidden) pop.hidden = false; }, 15000);
+})();
 { let tb; $("l-busca").addEventListener("input", () => { clearTimeout(tb); tb = setTimeout(() => { pagVit = 1; renderLoja(); }, 200); }); }
 $("pag-qtd").addEventListener("change", () => { porPag = Number($("pag-qtd").value) || 30; try { localStorage.setItem("lella_porpag", String(porPag)); } catch {} irPagina(1); });
 /* quando o pacote do robô terminar de carregar, redesenha a vitrine com os preços dele */
