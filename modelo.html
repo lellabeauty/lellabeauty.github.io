@@ -380,6 +380,7 @@ details.mais[open] summary { margin-bottom: 10px; }
   background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8456a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
   border: 1px solid var(--line); border-radius: 12px; padding: 11px 32px 11px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 44px; touch-action: manipulation; }
 .sel-bt.ativo { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.aviso-compart { margin: 4px 2px 10px; font: 700 0.8rem var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
 .card.recem { box-shadow: 0 0 0 3px var(--rosa), 0 12px 30px -12px rgba(184,69,106,.5); }
 .folha-fundo { position: fixed; inset: 0; z-index: 9999; background: rgba(40, 10, 20, .45); display: flex; align-items: flex-end; justify-content: center; }
 .folha { background: #fdf7f4; color: #2e1219; width: 100%; max-width: 560px; max-height: 78vh; border-radius: 22px 22px 0 0; display: flex; flex-direction: column;
@@ -1517,6 +1518,7 @@ function card(o) {
   if (o.vendas) meta.push(o.loja === "mercadolivre" ? mil(o.vendas).replace("vendidos", "avaliações") : mil(o.vendas).replace("vendidos", "vendas recentes"));
   if (o.loja_nome) meta.push(o.loja_nome);
   if (o.origem === "manual") meta.push("criado por você");
+  if (o.origem === "compartilhado") meta.push("📲 compartilhado do celular");
   if (meta.length) c.append(el("div", "meta", meta.join(" · ")));
   if (o.preco_conferido_em) {
     const s = String(o.preco_conferido_em);
@@ -1657,6 +1659,13 @@ function render() {
       document.createTextNode(filtro === "pendente" ? "Quando o robô achar ofertas novas, elas aparecem aqui." : filtro === "enviado" ? "As ofertas que você aprovar aparecem aqui, prontas pra postar nas redes." : "As ofertas que você descartar aparecem aqui."));
     lista.append(v);
     return;
+  }
+  /* o que você compartilhou do celular (últimas 48h) fica sempre no topo de Revisar, mesmo com filtro ligado */
+  const compart = filtro === "pendente" ? daAba.filter(o => o.origem === "compartilhado" && (Date.now() - Date.parse(o.criado_em)) < 2 * 864e5 && !vis.includes(o)) : [];
+  if (compart.length) {
+    const h = el("p", "aviso-compart", `📲 Você compartilhou do celular (${compart.length})`); lista.append(h);
+    compart.forEach(o => lista.append(card(o)));
+    lista.append(el("p", "aviso-compart", "Demais ofertas"));
   }
   vis.forEach(o => lista.append(card(o)));
   if (ancoraAntes) irPraAncora(ancoraAntes.id, ancoraAntes.top);   /* a lista se refez: o card que você via fica no mesmo lugar */
@@ -2371,7 +2380,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-1500";
+const VERSAO_CODIGO = "2026-12-04-1530";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
