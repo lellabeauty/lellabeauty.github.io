@@ -979,10 +979,20 @@ function linhaRedes(o) {
     zf.addEventListener("click", async () => {
       copiar(textosRedes(o).whatsapp);
       if (!downloads) { toast("Abra o painel logada no claude.ai"); return; }
+      const pronta = FOTO_PRONTA.get(o.foto_id);
+      if (!pronta || !pronta.blob) {
+        /* a foto ainda não estava pronta: prepara agora e pede um segundo toque (o iPhone só abre o menu logo após o toque) */
+        zf.textContent = "⏳ Preparando a foto…";
+        const reg = pronta || {}; FOTO_PRONTA.set(o.foto_id, reg);
+        try { reg.blob = await fotoQuadrada(await (await fetch(urlFoto(o.foto_id))).blob()); } catch { FOTO_PRONTA.delete(o.foto_id); }
+        zf.textContent = reg.blob ? "📷 Foto pronta! Toque de novo" : "📷 WhatsApp (foto grande)";
+        toast(reg.blob ? "Foto pronta: toque de novo pra abrir o WhatsApp" : "Não deu pra carregar a foto. Tente de novo.");
+        return;
+      }
       try {
-        const pronta = FOTO_PRONTA.get(o.foto_id);
-        const blob = pronta && pronta.blob ? pronta.blob : await (await fetch(urlFoto(o.foto_id))).blob();
+        const blob = pronta.blob;
         await downloads.save({ filename: "achadinho-lella.jpg", data: blob });
+        zf.textContent = "📷 WhatsApp (foto grande)";
         postarEm(o, "whatsapp");
         toast("Texto copiado: escolha WhatsApp, o grupo e cole na legenda");
       } catch (e) { if (!(e && e.code === "declined")) toast("Não deu pra abrir a foto. Tente de novo."); }
@@ -2392,7 +2402,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-1900";
+const VERSAO_CODIGO = "2026-12-04-2000";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
