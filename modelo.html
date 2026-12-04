@@ -1695,7 +1695,7 @@ const CHAMADAS = {
 const TERMOS = {   /* a ordem importa: cabelo e make antes de skincare */
   perfume: ["perfume", "parfum", "eau de", "body splash", "colonia", "colônia", "fragr"],
   cabelo: ["shampoo", "condicionador", "capilar", "cabelo", "secador", "chapinha", "prancha", "leave-in", "finalizador", "elseve", "antifrizz", "antiporosidade", "térmico", "termico"],
-  make: ["base ", "corretivo", "batom", "labial", "lip oil", "óleo labial", "oleo labial", "lip tint", "primer", "pó compacto", "po compacto", "iluminador", "bronzer", "lip ", "cílios", "cilios", "rimel", "rímel", "paleta", "sombra", "blush", "gloss", "delineador", "maquiagem"],
+  make: ["pó solto", "po solto", "pó facial", "po facial", "pó translúcido", "po translucido", "pó matificante", "pó compacto", "po compacto", " pó ", "pó banana", "pó iluminador", "bruma", "fixador de maquiagem", "paleta de sombra", "máscara de cílios", "mascara de cilios", "rímel", "pincel", "esponja de maquiagem", "base ", "corretivo", "batom", "labial", "lip oil", "óleo labial", "oleo labial", "lip tint", "primer", "pó compacto", "po compacto", "iluminador", "bronzer", "lip ", "cílios", "cilios", "rimel", "rímel", "paleta", "sombra", "blush", "gloss", "delineador", "maquiagem"],
   corpo: ["corporal", "corpo", "esfoliante", "desodorante", "loção", "locao", "manteiga", "creme para as mãos", "creme para os pés"],
   skin: ["serum", "sérum", "hidratante", "protetor solar", "facial", "vitamina c", "acido", "ácido", "limpeza", "tonico", "tônico", "skincare"],
   natal: ["pisca pisca", "pisca-pisca", "papai noel", "árvore de natal", "arvore de natal", "guirlanda", "bola de natal", "bolas de natal", "presépio", "presepio", "enfeite de natal", "enfeites de natal", "decoração de natal", "decoracao de natal", "boneco de natal", "bonequinho", "rena", "boneco de neve", "festão", "festao", "cordão de luz", "fio de fada", "cortina de luz", "estrela de natal", "meia de natal", "mesa de natal", "natalino", "natalina"],
@@ -2392,7 +2392,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-1830";
+const VERSAO_CODIGO = "2026-12-04-1900";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
