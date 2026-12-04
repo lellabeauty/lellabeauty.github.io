@@ -1601,6 +1601,10 @@ function card(o) {
   return c;
 }
 
+/* a lista mostra 30 cards por vez (com 900 ofertas o iPhone ficava lento a cada filtro) e carrega mais ao rolar */
+let limiteLista = 30, renderAgendado = 0;
+function agendarRender() { clearTimeout(renderAgendado); renderAgendado = setTimeout(render, 120); }
+const obsMais = "IntersectionObserver" in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { limiteLista += 30; render(); } }, { rootMargin: "600px" }) : null;
 function render() {
   if (listaPronta) salvarUI();
   for (const s of ["pendente", "enviado", "descartado"]) {
@@ -1636,7 +1640,7 @@ function render() {
       sel.append(op);
     }
     sel.classList.toggle("ativo", atual !== padrao);
-    sel.onchange = () => { mudar(sel.value); render(); };
+    sel.onchange = () => { mudar(sel.value); limiteLista = 30; render(); window.scrollTo({ top: $("afiltros").getBoundingClientRect().top + window.scrollY - 70 }); };
   }
   const baseCat = abaToda.filter(o => okLoja(o) && okRede(o));
   const contCat = {}; baseCat.forEach(o => { const k = catVitrine(o); contCat[k] = (contCat[k] || 0) + 1; });
@@ -1688,7 +1692,16 @@ function render() {
     return;
   }
   /* compartilhados do celular aparecem só quando combinam com os filtros (e ficam no topo, pela pontuação) */
-  vis.forEach(o => lista.append(card(o)));
+  /* garante que o card em que você estava (ao voltar das redes) esteja dentro do pedaço mostrado */
+  const alvoId = !posicaoRestaurada ? (uiSalvo.ancora || uiSalvo.ultima) : null;
+  if (alvoId) { const i = vis.findIndex(o => o.id === alvoId); if (i >= limiteLista) limiteLista = i + 10; }
+  vis.slice(0, limiteLista).forEach(o => lista.append(card(o)));
+  if (vis.length > limiteLista) {
+    const mais = el("button", "btn", `Mostrar mais (${vis.length - limiteLista} restantes)`); mais.type = "button";
+    mais.style.cssText = "width:100%;margin:6px 0 20px;padding:14px";
+    mais.addEventListener("click", () => { limiteLista += 30; render(); });
+    lista.append(mais); if (obsMais) { obsMais.disconnect(); obsMais.observe(mais); }
+  }
   if (ancoraAntes) irPraAncora(ancoraAntes.id, ancoraAntes.top);   /* a lista se refez: o card que você via fica no mesmo lugar */
 }
 
@@ -2122,7 +2135,7 @@ form.addEventListener("submit", async e => {
 });
 atualizarPrevia();
 
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { filtro = t.dataset.f; render(); }));
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { filtro = t.dataset.f; limiteLista = 30; render(); }));
 
 /* ---------- Cupons nos próprios produtos ---------- */
 const jaTentouCupom = new Set();
@@ -2402,7 +2415,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-2000";
+const VERSAO_CODIGO = "2026-12-04-2100";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2863,7 +2876,7 @@ document.addEventListener("click", e => { if (Date.now() < travaToque) { e.preve
     if (!snap.metadata.fromCache) { clearTimeout(timer); aviso.hidden = true; }
     ofertas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     if (!snap.metadata.fromCache && ofertas.length) { ofertasCarregadas = true; if (!listaPronta) { listaPronta = true; setTimeout(buscarPedidos, 2500); } }
-    render();
+    agendarRender();
     if (!snap.metadata.fromCache) restaurarPosicao();
     atualizarBarra();
     if (!snap.metadata.fromCache) setTimeout(aplicarCuponsNosProdutos, 2000);
@@ -2877,7 +2890,7 @@ document.addEventListener("click", e => { if (Date.now() < travaToque) { e.preve
   }, () => { clearTimeout(timer); aviso.textContent = "Não foi possível carregar as ofertas agora."; aviso.hidden = false; });
   db.collection("cupons").limit(300).onSnapshot(snap => {
     cupons = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    render();
+    agendarRender();
     atualizarPrevia();
     if (!snap.metadata.fromCache) setTimeout(aplicarCuponsNosProdutos, 1500);
     atualizarBarra();
