@@ -959,6 +959,13 @@ async function fotoQuadrada(blob) {
     return await new Promise(ok => c.toBlob(b => ok(b || blob), "image/jpeg", 0.9));
   } catch { return blob; }
 }
+const FOTO_PRONTA = new Map();
+const obsFoto = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; obsFoto.unobserve(e.target); const id = e.target.dataset.fotoId; if (!id || FOTO_PRONTA.has(id)) return;
+  const reg = {}; FOTO_PRONTA.set(id, reg);
+  fetch(urlFoto(id)).then(r => r.blob()).then(fotoQuadrada).then(b => { reg.blob = b; }).catch(() => FOTO_PRONTA.delete(id));
+}), { rootMargin: "400px" }) : null;
+function prepararFoto(id, botao) { if (!id) return; botao.dataset.fotoId = id; if (obsFoto) obsFoto.observe(botao); }
 function linhaRedes(o) {
   const box = el("div", "redes");
   box.append(el("span", "redes-tit", "Postar em"));
@@ -966,11 +973,15 @@ function linhaRedes(o) {
   /* WhatsApp com a FOTO grande: abre o menu do iPhone com a foto do produto; escolha WhatsApp → grupo e cole o texto (já copiado) */
   if (o.foto_id) {
     const zf = el("button", "rede zap-foto", "📷 WhatsApp (foto grande)"); zf.type = "button";
+    /* a foto quadrada é preparada ANTES do toque (quando o card aparece na tela): o iPhone só abre o
+       menu de compartilhar se ele vier logo depois do toque; preparar na hora fazia o botão "não funcionar" */
+    prepararFoto(o.foto_id, zf);
     zf.addEventListener("click", async () => {
       copiar(textosRedes(o).whatsapp);
       if (!downloads) { toast("Abra o painel logada no claude.ai"); return; }
       try {
-        const r = await fetch(urlFoto(o.foto_id)); const blob = await fotoQuadrada(await r.blob());
+        const pronta = FOTO_PRONTA.get(o.foto_id);
+        const blob = pronta && pronta.blob ? pronta.blob : await (await fetch(urlFoto(o.foto_id))).blob();
         await downloads.save({ filename: "achadinho-lella.jpg", data: blob });
         postarEm(o, "whatsapp");
         toast("Texto copiado: escolha WhatsApp, o grupo e cole na legenda");
@@ -2387,7 +2398,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-1700";
+const VERSAO_CODIGO = "2026-12-04-1800";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
