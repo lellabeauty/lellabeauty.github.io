@@ -1528,14 +1528,7 @@ function card(o) {
   pr.append(el("span", "por", o.preco ? brl(o.preco) : "Sem preço"));
   if (o.desconto) pr.append(el("span", "off", `-${o.desconto}%`));
   c.append(pr);
-  if (!o.preco) {   /* produto compartilhado sem preço (o Mercado Livre não deixa o robô ver): você digita */
-    const bx = el("div", "de-box"); bx.append(el("span", null, "Qual o preço na loja agora?"));
-    const inp = el("input"); inp.inputMode = "decimal"; inp.placeholder = "Ex: 89,90";
-    const sv = el("button", "btn", "Salvar"); sv.type = "button";
-    sv.addEventListener("click", async () => { const v = numBR(inp.value); if (!v) { toast("Digite o preço"); return; }
-      await atualizarOferta(o, { preco: v }); toast("Preço salvo"); });
-    bx.append(inp, sv); c.append(bx);
-  }
+
   const db_ = blocoDe(o); if (db_) c.append(db_);
   const ml_ = blocoMeli(o); if (ml_) c.append(ml_);
   const meta = [];
@@ -1608,7 +1601,7 @@ const obsMais = "IntersectionObserver" in window ? new IntersectionObserver(es =
 function render() {
   if (listaPronta) salvarUI();
   for (const s of ["pendente", "enviado", "descartado"]) {
-    const n = ofertas.filter(o => o.status === s).length;
+    const n = ofertas.filter(o => o.status === s && (o.preco || s !== "pendente")).length;
     document.getElementById("n-" + s).textContent = n ? n : "";
   }
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.f === filtro)));
@@ -1623,7 +1616,7 @@ function render() {
   if (filtro === "cupons") { renderCupons(); return; }
   if (filtro === "alta") { renderAlta(); return; }
   /* filtros em lista suspensa: cada contador respeita os outros filtros */
-  const abaToda = ofertas.filter(o => o.status === filtro);
+  const abaToda = ofertas.filter(o => o.status === filtro && (o.preco || o.status !== "pendente"));   /* oferta sem preço não aparece */
   const comRede = filtro === "enviado";
   if (!comRede && listaPronta) redeAdmin = "todas";
   $("aredes").hidden = !comRede;
@@ -2415,7 +2408,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-2100";
+const VERSAO_CODIGO = "2026-12-04-2200";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2684,6 +2677,7 @@ async function buscarPedidos() {
     const lista = (window.LELLA_PEDIDOS && window.LELLA_PEDIDOS.pedidos) || [];
     let novos = 0;
     for (const pd of lista) {
+      if (!pd.preco) continue;   /* sem preço não entra no painel */
       try { const ja = await db.doc("ofertas/" + pd.id).get(); if (ja.exists) continue; } catch { continue; }
       const { foto, ...resto } = pd;
       let foto_id = null;
