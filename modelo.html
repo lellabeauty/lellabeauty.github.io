@@ -479,7 +479,6 @@ details.mais[open] summary { margin-bottom: 10px; }
 
   <section class="vbar" id="vbar">
     <div><strong>Vitrine pública</strong><span id="v-info">Carregando…</span><span id="v-feed" class="v-feed">Canal do robô: verificando…</span></div>
-    
     <div class="vbar-bts">
       <button type="button" class="btn" id="v-ver">Ver como cliente</button>
       <button type="button" class="btn zap" id="v-pub">Atualizar vitrine</button>
@@ -2229,24 +2228,25 @@ function carregarScript(src) {
     document.head.append(sc);
   });
 }
+/* testa várias versões de uma vez (rápido); devolve a maior que existe */
+function sondar(pacote, arquivo, variavel, de, quantas) {
+  return Promise.all(Array.from({ length: quantas }, (_, i) => de + i).map(n => new Promise(ok => {
+    const sc = document.createElement("script");
+    sc.src = `https://cdn.jsdelivr.net/npm/${pacote}${n}/${arquivo}`;
+    sc.onload = () => { const v = window[variavel]; const r = (v && (v.rodada ?? v)) === n ? n : 0; sc.remove(); ok(r); };
+    sc.onerror = () => { sc.remove(); ok(0); };
+    document.head.append(sc);
+  }))).then(rs => Math.max(0, ...rs));
+}
 async function recarregarFeed() {
   /* Procura as rodadas novas do robô pelo número exato (2.0.<rodada>): endereço exato nunca vem velho do cache.
      Começa da última rodada conhecida e vai subindo até não achar mais. */
   const antes = window.LELLA_FEED;
   let n = Math.max(RODADA_BASE, (antes && antes.rodada) || 0, Number(localStorage.getItem("lella_rodada") || 0) || 0);
-  let achou = false, falhas = 0, melhor = 0;
-  const BASES = ["https://cdn.jsdelivr.net/npm/", "https://unpkg.com/"];
-  /* 1) acha a rodada mais nova pelo arquivinho rodada.js (1 linha); rodadas antigas sem ele: abre o feed */
-  while (falhas < 12) {
-    n++;
-    let ok = false;
-    for (const base of BASES) {
-      window.LELLA_RODADA = null;
-      if (await carregarScript(`${base}lella-ofertas@2.0.${n}/rodada.js`) && window.LELLA_RODADA === n) { ok = true; break; }
-      if (n < 46 && await carregarScript(`${base}lella-ofertas@2.0.${n}/feed.js`) && window.LELLA_FEED && window.LELLA_FEED.rodada === n) { ok = true; break; }
-    }
-    if (ok) { melhor = n; falhas = 0; } else falhas++;
-  }
+  let achou = false, melhor = 0;
+  const BASES = ["https://cdn.jsdelivr.net/npm/"];
+  /* 1) acha a rodada mais nova pelos arquivinhos rodada.js, 30 de cada vez */
+  for (let de = n + 1; ; de += 30) { const m = await sondar("lella-ofertas@2.0.", "rodada.js", "LELLA_RODADA", de, 30); if (!m) break; melhor = m; }
   /* 2) baixa só o feed da rodada mais nova (ele já traz as ofertas das últimas 48h) */
   if (melhor && !(window.LELLA_FEED && window.LELLA_FEED.rodada === melhor)) {
     for (const base of BASES) {
@@ -2387,7 +2387,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-1600";
+const VERSAO_CODIGO = "2026-12-04-1700";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2648,12 +2648,8 @@ async function buscarPedidos() {
   if (buscandoPedidos || !db || !listaPronta) return;
   buscandoPedidos = true;
   try {
-    let n = Number(localStorage.getItem("lella_pedido") || 0) || 0, achou = 0, falhas = 0;
-    while (falhas < 3) {
-      window.LELLA_PEDIDOS = null;
-      const ok = await carregarScript(`https://cdn.jsdelivr.net/npm/lella-pedidos@1.0.${n + 1}/pedidos.js`);
-      if (ok && window.LELLA_PEDIDOS && window.LELLA_PEDIDOS.rodada === n + 1) { n++; achou = n; falhas = 0; } else falhas++;
-    }
+    let n = Number(localStorage.getItem("lella_pedido") || 0) || 0, achou = 0;
+    for (let de = n + 1; ; de += 20) { const m = await sondar("lella-pedidos@1.0.", "pedidos.js", "LELLA_PEDIDOS", de, 20); if (!m) break; achou = m; }
     if (!achou) return;
     try { localStorage.setItem("lella_pedido", String(achou)); } catch {}
     await carregarScript(`https://cdn.jsdelivr.net/npm/lella-pedidos@1.0.${achou}/pedidos.js`);
@@ -2675,7 +2671,11 @@ async function buscarPedidos() {
     }
   } finally { buscandoPedidos = false; }
 }
-setInterval(() => { if (!document.hidden) buscarPedidos(); }, 20000);
+/* logo depois de abrir o app (vindo do Compartilhar): confere a cada 8 s por 4 minutos; depois a cada 30 s */
+let abriuEm = Date.now();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) abriuEm = Date.now(); });
+setInterval(() => { if (!document.hidden && Date.now() - abriuEm < 240000) buscarPedidos(); }, 8000);
+setInterval(() => { if (!document.hidden && Date.now() - abriuEm >= 240000) buscarPedidos(); }, 30000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(buscarPedidos, 800); });
 /* ---------- Roteiro de Reels / TikTok pra cada oferta ---------- */
 const GANCHOS = {
