@@ -575,6 +575,7 @@ details.mais[open] summary { margin-bottom: 10px; }
     <label id="acats">Categoria<select id="sel-cat"></select></label>
     <label id="alojas">Loja<select id="sel-loja"></select></label>
     <label id="aredes">Postado em<select id="sel-rede"></select></label>
+    <label id="aorigens">Origem<select id="sel-origem"></select></label>
     <label id="atipos">Tipo de produto<select id="sel-tipo"></select></label>
     <label id="amarcas">Marca<select id="sel-marca"></select></label>
   </div>
@@ -683,7 +684,9 @@ const tipoDe = p => { const lista = TIPOS[p.cat]; if (!lista) return null; const
 const MARCA_NORM = { "o boticário": "Boticário", "boticario": "Boticário", "quem disse": "Quem Disse, Berenice?", "quem disse, berenice?": "Quem Disse, Berenice?",
   "l'oréal": "L'Oréal Paris", "loreal": "L'Oréal Paris", "l'oreal": "L'Oréal Paris", "l'oréal paris": "L'Oréal Paris", "elseve": "L'Oréal Paris", "mq": "MQ Professional", "lola": "Lola Cosmetics" };
 const marcaVit = p => { let m = (p.marca || "").trim(); if (!m || /época|beleza na web/i.test(m)) m = marcaDe(p.nome || ""); if (!m) return null; return MARCA_NORM[m.toLowerCase()] || m; };
-let tipoAdmin = "todos", marcaAdmin = "todas";
+let tipoAdmin = "todos", marcaAdmin = "todas", origemAdmin = "todas";
+const ORIGENS = { todas: "Todas", compartilhado: "📲 Compartilhados do celular", robo: "🤖 Achados pelo robô", manual: "✍️ Criados por mim" };
+const origemDe = o => o.origem === "compartilhado" ? "compartilhado" : o.origem === "manual" ? "manual" : "robo";
 const REDE_FILTRO = { todas: "Todas as redes", instagram: "📸 Instagram", whatsapp: "💬 WhatsApp", telegram: "✈️ Telegram", nenhuma: "⏳ Ainda não postado" };
 function postadoEm(o, r) {
   const p = o.postado || {};
@@ -703,9 +706,10 @@ if (uiSalvo.lojaAdmin) lojaAdmin = uiSalvo.lojaAdmin;
 if (uiSalvo.redeAdmin) redeAdmin = uiSalvo.redeAdmin;
 if (uiSalvo.tipoAdmin) tipoAdmin = uiSalvo.tipoAdmin;
 if (uiSalvo.marcaAdmin) marcaAdmin = uiSalvo.marcaAdmin;
+if (uiSalvo.origemAdmin) origemAdmin = uiSalvo.origemAdmin;
 let listaPronta = false;   /* só mexe nos filtros salvos depois que as ofertas carregaram de verdade */
 function salvarUI(extra = {}) {
-  uiSalvo = { ...uiSalvo, filtro, catAdmin, lojaAdmin, redeAdmin, tipoAdmin, marcaAdmin, ...extra, quando: Date.now() };
+  uiSalvo = { ...uiSalvo, filtro, catAdmin, lojaAdmin, redeAdmin, tipoAdmin, marcaAdmin, origemAdmin, ...extra, quando: Date.now() };
   try { localStorage.setItem(UI_KEY, JSON.stringify(uiSalvo)); } catch {}
 }
 let posicaoRestaurada = false;
@@ -1601,7 +1605,7 @@ function render() {
   $("aredes").hidden = !comRede;
   const okCat = o => catAdmin === "todos" || catVitrine(o) === catAdmin;
   const okLoja = o => lojaAdmin === "todas" || o.loja === lojaAdmin;
-  const okRede = o => postadoEm(o, redeAdmin);
+  const okRede = o => postadoEm(o, redeAdmin) && (origemAdmin === "todas" || origemDe(o) === origemAdmin);
   const nomeLoja = k => k === "todas" ? "Todas as lojas" : (LOJAS[k] || (k === "outra" ? "Outras" : k));
   function preencher(sel, chaves, atual, nome, conta, padrao, mudar) {
     sel.replaceChildren();
@@ -1630,6 +1634,9 @@ function render() {
     preencher($("sel-rede"), Object.keys(REDE_FILTRO), redeAdmin, k => REDE_FILTRO[k],
       k => baseRede.filter(o => postadoEm(o, k)).length, "todas", v => { redeAdmin = v; });
   }
+  { const bo = abaToda.filter(o => okCat(o) && okLoja(o) && postadoEm(o, redeAdmin)); const co = {}; bo.forEach(o => { const k = origemDe(o); co[k] = (co[k] || 0) + 1; });
+    if (listaPronta && origemAdmin !== "todas" && !co[origemAdmin]) origemAdmin = "todas";
+    preencher($("sel-origem"), Object.keys(ORIGENS), origemAdmin, k => ORIGENS[k], k => k === "todas" ? bo.length : (co[k] || 0), "todas", v => { origemAdmin = v; }); }
   /* tipo de produto e marca (dentro da categoria escolhida) */
   const comCat = o => ({ ...o, cat: catVitrine(o) });
   const temTipos = !!TIPOS[catAdmin]; $("atipos").hidden = !temTipos;
@@ -2380,7 +2387,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-1530";
+const VERSAO_CODIGO = "2026-12-04-1600";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2663,7 +2670,7 @@ async function buscarPedidos() {
     if (novos) {
       toast(`📲 ${novos === 1 ? "Chegou o produto que você compartilhou" : novos + " produtos compartilhados chegaram"}! Já está aqui em cima`);
       /* vai direto pro produto: aba Revisar, sem filtros, no topo da lista */
-      filtro = "pendente"; catAdmin = "todos"; lojaAdmin = "todas"; tipoAdmin = "todos"; marcaAdmin = "todas"; redeAdmin = "todas";
+      filtro = "pendente"; catAdmin = "todos"; lojaAdmin = "todas"; tipoAdmin = "todos"; marcaAdmin = "todas"; redeAdmin = "todas"; origemAdmin = "todas";
       setTimeout(() => { render(); const c = lista.querySelector("article.card"); if (c) { c.scrollIntoView({ block: "start", behavior: "smooth" }); c.classList.add("recem"); } }, 1200);
     }
   } finally { buscandoPedidos = false; }
