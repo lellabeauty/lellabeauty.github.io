@@ -1677,13 +1677,7 @@ function render() {
     lista.append(v);
     return;
   }
-  /* o que você compartilhou do celular (últimas 48h) fica sempre no topo de Revisar, mesmo com filtro ligado */
-  const compart = filtro === "pendente" ? daAba.filter(o => o.origem === "compartilhado" && (Date.now() - Date.parse(o.criado_em)) < 2 * 864e5 && !vis.includes(o)) : [];
-  if (compart.length) {
-    const h = el("p", "aviso-compart", `📲 Você compartilhou do celular (${compart.length})`); lista.append(h);
-    compart.forEach(o => lista.append(card(o)));
-    lista.append(el("p", "aviso-compart", "Demais ofertas"));
-  }
+  /* compartilhados do celular aparecem só quando combinam com os filtros (e ficam no topo, pela pontuação) */
   vis.forEach(o => lista.append(card(o)));
   if (ancoraAntes) irPraAncora(ancoraAntes.id, ancoraAntes.top);   /* a lista se refez: o card que você via fica no mesmo lugar */
 }
@@ -2398,7 +2392,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-1800";
+const VERSAO_CODIGO = "2026-12-04-1830";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
