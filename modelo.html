@@ -380,6 +380,7 @@ details.mais[open] summary { margin-bottom: 10px; }
   background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8456a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
   border: 1px solid var(--line); border-radius: 12px; padding: 11px 32px 11px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 44px; touch-action: manipulation; }
 .sel-bt.ativo { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.card.recem { box-shadow: 0 0 0 3px var(--rosa), 0 12px 30px -12px rgba(184,69,106,.5); }
 .folha-fundo { position: fixed; inset: 0; z-index: 9999; background: rgba(40, 10, 20, .45); display: flex; align-items: flex-end; justify-content: center; }
 .folha { background: #fdf7f4; color: #2e1219; width: 100%; max-width: 560px; max-height: 78vh; border-radius: 22px 22px 0 0; display: flex; flex-direction: column;
   padding: 14px 0 calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 40px rgba(0,0,0,.25); font-family: Inter, system-ui, sans-serif; }
@@ -2370,7 +2371,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-1100";
+const VERSAO_CODIGO = "2026-12-04-1500";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2650,10 +2651,15 @@ async function buscarPedidos() {
       const doc = Object.fromEntries(Object.entries({ ...resto, status: "pendente", categoria: categoriaDe(resto.nome || ""), ...(foto_id ? { foto_id } : {}) }).filter(([, v]) => v !== undefined && v !== null));
       try { await db.collection("ofertas").doc(pd.id).set(doc); novos++; } catch {}
     }
-    if (novos) toast(`📲 ${novos === 1 ? "Chegou o produto que você compartilhou" : novos + " produtos compartilhados chegaram"}: está no topo de Revisar`);
+    if (novos) {
+      toast(`📲 ${novos === 1 ? "Chegou o produto que você compartilhou" : novos + " produtos compartilhados chegaram"}! Já está aqui em cima`);
+      /* vai direto pro produto: aba Revisar, sem filtros, no topo da lista */
+      filtro = "pendente"; catAdmin = "todos"; lojaAdmin = "todas"; tipoAdmin = "todos"; marcaAdmin = "todas"; redeAdmin = "todas";
+      setTimeout(() => { render(); const c = lista.querySelector("article.card"); if (c) { c.scrollIntoView({ block: "start", behavior: "smooth" }); c.classList.add("recem"); } }, 1200);
+    }
   } finally { buscandoPedidos = false; }
 }
-setInterval(() => { if (!document.hidden) buscarPedidos(); }, 45000);
+setInterval(() => { if (!document.hidden) buscarPedidos(); }, 20000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(buscarPedidos, 800); });
 /* ---------- Roteiro de Reels / TikTok pra cada oferta ---------- */
 const GANCHOS = {
