@@ -2361,7 +2361,7 @@ async function importarFeed() {
     for (const [id, foto] of Object.entries(f.fotos_hd || {})) {
       if (!assets) break;
       const o = ofertas.find(x => x.id === id);
-      if (!o || o.foto_manual) continue;   /* foto que você trocou à mão fica */
+      if (!o || o.foto_manual || o.foto_hd) continue;   /* foto trocada à mão fica; e não refaz a que já melhorou */
       try { const fid = (await assets.upload(dataUriBlob(foto), { type: "image/jpeg" })).id; await db.doc("ofertas/" + id).update({ foto_id: fid, foto_hd: true }); fotosNovas++; } catch {}
     }
     if (fotosNovas) toast(`Robô: ${fotosNovas} fotos ficaram mais nítidas`);
@@ -2437,7 +2437,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-06-1100";
+const VERSAO_CODIGO = "2026-12-06-1200";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
