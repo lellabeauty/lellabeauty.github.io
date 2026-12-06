@@ -807,7 +807,7 @@ async function carregarTelegram() {
 function legendaTelegram(o) {
   /* texto do WhatsApp convertido pro Telegram (negrito e riscado) */
   const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  let t = esc(comVitrine(convite(semMallEstrela(o.texto || textoPost(o)))).replace(/\n{3,}/g, "\n\n"));
+  let t = esc(comVitrine(comCoreano(convite(semMallEstrela(o.texto || textoPost(o))), o)).replace(/\n{3,}/g, "\n\n"));
   t = t.replace(/\*([^*\n]+)\*/g, "<b>$1</b>").replace(/~([^~\n]+)~/g, "<s>$1</s>");
   return t.length > 1000 ? t.slice(0, 990) + "…" : t;
 }
@@ -893,8 +893,18 @@ function comVitrine(t) {
 }
 /* posts antigos: "Entre no grupo" vira "Convide suas amigas para o Grupo VIP" (quem lê já está no grupo) */
 const convite = t => String(t || "").replace(/💖 \*?Entre no grupo\*?:/g, "💖 Convide suas amigas para o Grupo VIP:");
+/* produto coreano (em alta): ganha uma linha no post */
+const COREANAS = ["cosrx", "skin1004", "skin 1004", "anua", "laneige", "some by mi", "beauty of joseon", "isntree", "torriden", "innisfree",            "etude", "missha", "klairs", "round lab", "medicube", "numbuzin", "mixsoon", "dr.jart", "dr. jart", "sulwhasoo", "banila co",            "purito", "neogen", "tirtir", "rom&nd", "romand", "peripera", "clio", "holika", "nature republic", "the face shop", "biodance",            "axis-y", "haruharu", "heimish", "goodal", "abib", "vt cosmetics", "ma:nyo", "manyo", "cos de baha", "benton", "illiyoon",            "aestura", "celimax", "d'alba", "dalba", "skinfood", "jumiso", "by wishtrend", "isoi", "ample:n", "coreano", "coreana", "korean", "k-beauty"];
+const LINHA_COREANA = "🇰🇷 Produto coreano, o queridinho do momento";
+const ehCoreano = o => { const t = " " + String(o.nome || "").toLowerCase() + " " + String(o.marca || "").toLowerCase() + " ";
+  return COREANAS.some(k => new RegExp("(^|[^a-z])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z]|$)").test(t)); };
+function comCoreano(t, o) {
+  if (!ehCoreano(o) || String(t).includes("🇰🇷")) return t;
+  const ls = String(t).split("\n"); let i = ls.findIndex(l => l.startsWith("✅")); if (i < 0) i = ls.findIndex(l => l.startsWith("🛍️ *"));
+  if (i < 0) return t; ls.splice(i + 1, 0, LINHA_COREANA); return ls.join("\n");
+}
 function textosRedes(o) {
-  const base = comVitrine(convite(semMallEstrela(o.texto || textoPost(o)))).replace(/\n{3,}/g, "\n\n");   /* nunca duas linhas em branco seguidas */
+  const base = comVitrine(comCoreano(convite(semMallEstrela(o.texto || textoPost(o))), o)).replace(/\n{3,}/g, "\n\n");   /* nunca duas linhas em branco seguidas */
   const plano = String(base).replace(/[*_~]/g, "");
   const linhas = plano.split("\n");
   const semLink = linhas.filter(l => !l.startsWith("🛒") && !/^Preço sujeito/.test(l) && !l.startsWith("⚠️") && !l.startsWith("💖 Convide") && !l.startsWith("💖 Entre no grupo") && !l.startsWith("🛍️ Todas as ofertas")).join("\n").replace(/\n{3,}/g, "\n\n").trim();
@@ -2427,7 +2437,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-06-1000";
+const VERSAO_CODIGO = "2026-12-06-1100";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
