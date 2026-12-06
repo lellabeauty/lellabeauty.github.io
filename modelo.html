@@ -630,7 +630,7 @@ details.mais[open] summary { margin-bottom: 10px; }
       <summary>Ajustes (título, foto, feed)</summary>
       <div class="campos">
         <div class="campo"><label for="st-titulo">Título</label>
-          <select id="st-titulo"><option>Achadinho do dia</option><option>Oferta de Black</option><option>Achadinho de Natal</option><option>Preço imperdível</option></select></div>
+          <select id="st-titulo"><option>Achadinho do dia</option><option>Oferta de Black</option><option>Achadinho de Natal</option><option>Achadinho de Réveillon</option><option>Preço imperdível</option></select></div>
         <div class="campo"><label for="st-foto">Trocar foto</label><input type="file" id="st-foto" accept="image/*"></div>
       </div>
       <div class="story-acoes">
@@ -1105,7 +1105,8 @@ async function desenharStory() {
   const cv = $("st-canvas"), ctx = cv.getContext("2d");
   await Promise.all(['600 46px "Cormorant Garamond"', '700 54px "Cormorant Garamond"', '112px "Great Vibes"', '700 136px "Playfair Display"', '800 30px "Nunito Sans"', '700 24px "Nunito Sans"']
     .map(f => document.fonts.load(f).catch(() => {})));
-  const preta = $("st-titulo").value === "Oferta de Black";
+  const reveillon = $("st-titulo").value === "Achadinho de Réveillon";
+  const preta = $("st-titulo").value === "Oferta de Black" || reveillon;
   const natal = $("st-titulo").value === "Achadinho de Natal";
   /* rosa Lella nas letras; rosa clarinho atrás da foto */
   const ROSA = "#F2B8C4", ROSA_ESC = "#B8456A";
@@ -1121,7 +1122,7 @@ async function desenharStory() {
   const onda = () => { ctx.moveTo(0, 190); ctx.bezierCurveTo(220, 40, 470, 60, 660, 120); ctx.bezierCurveTo(840, 175, 960, 130, 1080, 20); };
   ctx.beginPath(); onda(); ctx.lineTo(1080, 820); ctx.lineTo(0, 820); ctx.closePath(); ctx.fillStyle = C.wine; ctx.fill();
   ctx.beginPath(); onda(); ctx.strokeStyle = C.gold; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
-  if (natal) natalOnda(ctx);
+  if (natal || reveillon) natalOnda(ctx);
   // topo
   const logo = document.querySelector("#loja .logo");
   ctx.save(); ctx.beginPath(); ctx.arc(132, 144, 60, 0, Math.PI * 2); ctx.clip();
@@ -1134,7 +1135,7 @@ async function desenharStory() {
   ctx.fillStyle = C.deep; esp("PUBLICIDADE", 1008 - pw / 2, 152, 4, "center");
   // título
   ctx.fillStyle = natal ? "#9B1B30" : C.titulo; ctx.font = '112px "Great Vibes"'; ctx.textAlign = "center"; ctx.fillText($("st-titulo").value, 540, 312); ctx.textAlign = "left";
-  if (natal) { const tw = ctx.measureText($("st-titulo").value).width; estrela(ctx, 540 - tw / 2 - 40, 262, 18, "#D4AF6A"); estrela(ctx, 540 + tw / 2 + 40, 262, 18, "#D4AF6A"); estrela(ctx, 540 + tw / 2 + 72, 228, 10, "#D4AF6A"); }
+  if (natal || reveillon) { const tw = ctx.measureText($("st-titulo").value).width; estrela(ctx, 540 - tw / 2 - 40, 262, 18, "#D4AF6A"); estrela(ctx, 540 + tw / 2 + 40, 262, 18, "#D4AF6A"); estrela(ctx, 540 + tw / 2 + 72, 228, 10, "#D4AF6A"); }
   // cartão
   const cx = 72, cy = 350, cw = 936, ch = 870;
   ctx.save(); ctx.shadowColor = "rgba(94,15,34,.18)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
@@ -1187,8 +1188,35 @@ async function desenharStory() {
 
 /* Aviso da Black: fundo preto, rosa e dourado da Lella (story 1080 × 1920 ou post 1080 × 1350) */
 const GRUPO_VIP = "https://chat.whatsapp.com/DwKB59rVjCLC4VCVBtgmst";
+/* temporada do ano: muda o aviso, o título dos stories e as frases */
+function temporada(d = new Date()) {
+  const m = d.getMonth(), dia = d.getDate();
+  if (m === 10) return "black";
+  if (m === 11 && dia <= 25) return "natal";
+  if ((m === 11 && dia >= 26) || (m === 0 && dia <= 1)) return "reveillon";
+  return "normal";
+}
+const AVISO_NATAL = {
+  aviso: true, tema: "natal", nome: "Natal Lella Beauty", link: GRUPO_VIP, loja: "outra",
+  texto: ["🎄✨ *NATAL DE ACHADINHOS LELLA BEAUTY* ✨🎄", "",
+    "Ainda não comprou os presentes? Hoje eu vou postar aqui os *melhores achadinhos de beleza pra presentear*:", "",
+    "🎁 Kits e presentes", "✨ Perfumes", "💄 Maquiagem", "🧴 Skincare", "",
+    "✅ Só loja oficial", "💸 Desconto de verdade, com preço conferido", "🚚 Fique de olho no prazo de entrega antes do Natal!", "",
+    "🔔 *Ative as notificações do grupo* pra não perder nada!", "",
+    "💖 Convide suas amigas para o Grupo VIP: " + GRUPO_VIP].join("\n"),
+};
+const AVISO_REVEILLON = {
+  aviso: true, tema: "reveillon", nome: "Réveillon Lella Beauty", link: GRUPO_VIP, loja: "outra",
+  texto: ["🥂✨ *RÉVEILLON LELLA BEAUTY* ✨🥂", "",
+    "Pra brilhar na virada! Hoje eu vou postar aqui os *achadinhos de beleza pra arrasar no Ano Novo*:", "",
+    "💄 Make de festa", "✨ Iluminador e glitter", "🌸 Perfumes marcantes", "💇‍♀️ Cabelo pronto pra noite", "",
+    "✅ Só loja oficial", "💸 Desconto de verdade, com preço conferido", "",
+    "🔔 *Ative as notificações do grupo* pra não perder nada!", "",
+    "💖 Convide suas amigas para o Grupo VIP: " + GRUPO_VIP].join("\n"),
+};
+const avisoDaTemporada = () => ({ natal: AVISO_NATAL, reveillon: AVISO_REVEILLON }[temporada()] || AVISO_BLACK);
 const AVISO_BLACK = {
-  aviso: true, nome: "Black Friday Lella Beauty", link: GRUPO_VIP, loja: "outra",
+  aviso: true, tema: "black", nome: "Black Friday Lella Beauty", link: GRUPO_VIP, loja: "outra",
   texto: ["🖤🔥 *BLACK FRIDAY LELLA BEAUTY* 🔥🖤", "",
     "Preparada? Hoje eu vou postar aqui os *melhores achadinhos de beleza da Black*:", "",
     "✨ Perfumes", "💄 Maquiagem", "🧴 Skincare", "💇‍♀️ Cabelo", "",
@@ -1197,13 +1225,16 @@ const AVISO_BLACK = {
     "💖 Chama as amigas pro grupo: " + GRUPO_VIP].join("\n"),
 };
 async function desenharAviso() {
+  const tema = (storyOferta && storyOferta.tema) || "black";
   const cv = $("st-canvas"), ctx = cv.getContext("2d"), W = 1080, H = 1920, k = cv.height / 1920;
   await Promise.all(['600 46px "Cormorant Garamond"', '700 120px "Playfair Display"', '120px "Great Vibes"', '800 30px "Nunito Sans"'].map(f => document.fonts.load(f).catch(() => {})));
   const ROSA = "#F2B8C4", OU = "#D4AF6A", CREME = "#FFF6F0";
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
   /* desenha no tamanho do story; no post (1350 de altura) encolhe tudo por igual, centralizado no fundo preto */
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  let g = ctx.createLinearGradient(0, 0, 0, cv.height); g.addColorStop(0, "#14100f"); g.addColorStop(1, "#000000");
+  let g = ctx.createLinearGradient(0, 0, 0, cv.height);
+  if (tema === "natal") { g.addColorStop(0, "#5a0d1c"); g.addColorStop(1, "#24050b"); }
+  else { g.addColorStop(0, "#14100f"); g.addColorStop(1, "#000000"); }
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, cv.height);
   if (k < 1) ctx.setTransform(k, 0, 0, k, (W - W * k) / 2, 0);
   // brilho vinho no centro
@@ -1219,15 +1250,21 @@ async function desenharAviso() {
   ctx.textAlign = "left";
   ctx.fillStyle = ROSA; ctx.font = '600 50px "Cormorant Garamond"'; espacado(ctx, "LELLABEAUTY", 540, (390), 12, "centro");
   ctx.font = '800 22px "Nunito Sans"'; espacado(ctx, "ACHADINHOS DE BELEZA", 540, (432), 7, "centro");
-  // BLACK FRIDAY
-  ctx.textAlign = "center"; ctx.fillStyle = CREME; ctx.font = '700 150px "Playfair Display"'; ctx.fillText("BLACK", 540, (650));
-  ctx.fillStyle = ROSA; ctx.font = '700 150px "Playfair Display"'; ctx.fillText("FRIDAY", 540, (800));
+  // título da temporada
+  const T = { black: ["BLACK", "FRIDAY", 150], natal: ["NATAL", "DE OFERTAS", 150], reveillon: ["RÉVEILLON", String(new Date().getFullYear() + (new Date().getMonth() === 11 ? 1 : 0)), 128] }[tema];
+  if (tema !== "black") {   /* estrelinhas e flocos */
+    let sd = 5; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 30; i++) { const lado = i % 2, x = lado ? 925 + rnd() * 95 : 60 + rnd() * 95, y = 470 + rnd() * 1050;
+      if (tema === "natal" && i % 2) floco(ctx, x, y, 10 + rnd() * 14, "rgba(255,246,240,.55)", 2.2); else estrela(ctx, x, y, 6 + rnd() * 10, OU); }
+  }
+  ctx.textAlign = "center"; ctx.fillStyle = CREME; ctx.font = `700 ${T[2]}px "Playfair Display"`; ctx.fillText(T[0], 540, (650));
+  ctx.fillStyle = tema === "reveillon" ? OU : ROSA; ctx.font = `700 ${tema === "natal" ? 104 : T[2]}px "Playfair Display"`; ctx.fillText(T[1], 540, (790));
   ctx.fillStyle = OU; ctx.font = '120px "Great Vibes"'; ctx.fillText("da Lella Beauty", 540, (930));
   // chamada
   ctx.fillStyle = CREME; ctx.font = '800 40px "Nunito Sans"';
-  ["OS MELHORES ACHADINHOS", "DE BELEZA COM DESCONTO", "DE VERDADE"].forEach((l, i) => ctx.fillText(l, 540, 1050 + i * 54));
+  (tema === "natal" ? ["PRESENTES DE BELEZA", "COM DESCONTO DE VERDADE", "PRA TODO MUNDO"] : tema === "reveillon" ? ["ACHADINHOS PRA BRILHAR", "NA VIRADA DO ANO", "COM DESCONTO DE VERDADE"] : ["OS MELHORES ACHADINHOS", "DE BELEZA COM DESCONTO", "DE VERDADE"]).forEach((l, i) => ctx.fillText(l, 540, 1050 + i * 54));
   // categorias
-  const cats = ["PERFUMES", "MAKE", "SKINCARE", "CABELO"];
+  const cats = tema === "natal" ? ["KITS", "PERFUMES", "MAKE", "SKINCARE"] : tema === "reveillon" ? ["MAKE", "GLITTER", "PERFUMES", "CABELO"] : ["PERFUMES", "MAKE", "SKINCARE", "CABELO"];
   ctx.font = '800 30px "Nunito Sans"';
   let x = 540 - (cats.reduce((w, c) => w + ctx.measureText(c).width + 60, -60)) / 2;
   ctx.textAlign = "left";
@@ -1329,7 +1366,7 @@ async function abrirStory(o, modo = "story") {
   $("st-dica").hidden = !!storyFoto || !!o.aviso;
   fotoZoom = 1; fotoX = 0; fotoY = 0;
   const m = new Date().getMonth();
-  $("st-titulo").value = m === 10 ? "Oferta de Black" : m === 11 ? "Achadinho de Natal" : "Achadinho do dia";
+  $("st-titulo").value = { black: "Oferta de Black", natal: "Achadinho de Natal", reveillon: "Achadinho de Réveillon" }[temporada()] || "Achadinho do dia";
   $("story").hidden = false;
   await desenhar();
 }
@@ -1748,11 +1785,11 @@ const TERMOS = {   /* a ordem importa: cabelo e make antes de skincare */
 const PROIBIDAS = ["réplica", "replica", "inspiração", "inspirado", "contratipo", "similar", "1ª linha", "primeira linha", "decant", "tester", "amostra"];
 const GRUPO = "https://chat.whatsapp.com/DwKB59rVjCLC4VCVBtgmst";
 const FRASES = [
-  "Mais ACHADINHOS para vocês 🤩", "OFERTA DE BLACK 🔥🔥🔥 CORREEE 🏃‍♀️", "O preço ta MARAVILHOSO 🤩",
+  "Mais ACHADINHOS para vocês 🤩", "🎁 Presente de Natal com desconto 🎄", "🥂 Pra brilhar no Réveillon ✨", "O preço ta MARAVILHOSO 🤩",
   "IMPERDÍVEL 😱💥", "É POR POUCO TEMPO ⏰", "⏰ *OFERTA DO DIA*", "✅ *Loja oficial*", "🏆 *MAIS VENDIDO*",
   "📲 *MAIS COMPARTILHADO*", "🔎 *MAIS BUSCADO*", "🎄✨ ACHADINHO DE NATAL ✨🎄",
   "Corre que tá baratinho 🏃‍♀️💨", "Achadinho do dia 💖", "Olha esse preço 👀🔥", "Baixou demais 📉😱",
-  "Preço de Black Friday 🖤🔥", "Desconto absurdo 🤯", "Vocês pediram 💕", "Só hoje ⏳", "Vale cada centavo 💸",
+  "Desconto absurdo 🤯", "Vocês pediram 💕", "Só hoje ⏳", "Vale cada centavo 💸",
   "🎁 *Ideia de presente*", "🎟️ *Tem cupom*", "💅 *Autocuidado em promoção*", "✨ *Original e com desconto*",
   "🛍️ Oferta boa demais pra deixar passar!", "💖 Achadinho que vale a pena",
 ];
@@ -1792,7 +1829,8 @@ function frasesPara(o) {
   if (desc >= 40) f.push("Desconto absurdo 🤯", "Baixou demais 📉😱");
   else if (desc >= 20) f.push("Baixou demais 📉😱", "Olha esse preço 👀🔥");
   else if (desc > 0) f.push("Olha esse preço 👀🔥");
-  if (desc > 0 && ((mes === 11 && dia >= 20) || (mes === 12 && dia <= 2))) f.push("Preço de Black Friday 🖤🔥");
+  if (mes === 12 && dia <= 24) f.push("🎁 Presente de Natal com desconto 🎄");
+  if ((mes === 12 && dia >= 26) || (mes === 1 && dia <= 1)) f.push("🥂 Pra brilhar no Réveillon ✨");
   if (o.cupom) f.push("🎟️ *Tem cupom*");
   /* loja oficial / Shopee Mall já aparecem no corpo do post: não repetir na abertura */
   if ((o.vendas || 0) >= 10000) f.push("🏆 *Um dos mais vendidos da Shopee*");
@@ -2437,7 +2475,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-06-1200";
+const VERSAO_CODIGO = "2026-12-06-1300";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2523,7 +2561,7 @@ function tempoAtras(iso) {
 function renderLoja() {
   const h = new Date(); h.setHours(0, 0, 0, 0);
   const avisos = [];
-  for (const [nome, d] of [["Black Friday", new Date(h.getFullYear(), 10, 27)], ["Natal", new Date(h.getFullYear(), 11, 25)]]) {
+  for (const [nome, d] of [["Black Friday", new Date(h.getFullYear(), 10, 27)], ["Natal", new Date(h.getFullYear(), 11, 25)], ["Réveillon", new Date(h.getFullYear(), 11, 31)]]) {
     const dias = Math.round((d - h) / 864e5);
     if (dias >= 0) avisos.push(`${nome} ${dias === 0 ? "é hoje" : dias === 1 ? "amanhã" : `em ${dias} dias`}`);
   }
@@ -2856,7 +2894,8 @@ document.addEventListener("click", e => { if (Date.now() < travaToque) { e.preve
     $("v-top").href = "https://wa.me/?text=" + encodeURIComponent(txt);
     toast("Lista dos mais vendidos copiada");
   });
-  $("v-aviso").addEventListener("click", () => abrirStory({ ...AVISO_BLACK }, "story"));
+  $("v-aviso").textContent = { natal: "🎄 Aviso de Natal", reveillon: "🥂 Aviso de Réveillon" }[temporada()] || "📣 Aviso da Black";
+  $("v-aviso").addEventListener("click", () => abrirStory({ ...avisoDaTemporada() }, "story"));
   /* link curto com o nome da Lella, que leva pra vitrine (reserva: https://is.gd/lellabeauty) */
   $("v-link").addEventListener("click", async () => toast(await copiar(LINK_VITRINE) ? "Link da vitrine copiado: lellabeauty.github.io" : "Não deu pra copiar"));
   $("v-robo").addEventListener("click", async () => {
