@@ -1596,8 +1596,31 @@ function card(o) {
 
 /* a lista mostra 30 cards por vez (com 900 ofertas o iPhone ficava lento a cada filtro) e carrega mais ao rolar */
 let limiteLista = 30, renderAgendado = 0;
-function agendarRender() { clearTimeout(renderAgendado); renderAgendado = setTimeout(render, 120); }
-const obsMais = "IntersectionObserver" in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { limiteLista += 30; render(); } }, { rootMargin: "600px" }) : null;
+/* enquanto o dedo está na tela (e logo depois), a lista NÃO é redesenhada: redesenhar trocava o botão
+   debaixo do dedo e o toque se perdia (era preciso tocar várias vezes pra encaminhar) */
+let dedoAte = 0, dedoNaTela = false;
+window.addEventListener("touchstart", () => { dedoNaTela = true; }, { passive: true, capture: true });
+window.addEventListener("touchend", () => { dedoNaTela = false; dedoAte = Date.now() + 2500; }, { passive: true, capture: true });
+window.addEventListener("touchcancel", () => { dedoNaTela = false; dedoAte = Date.now() + 1500; }, { passive: true, capture: true });
+function agendarRender(ms = 150) {
+  clearTimeout(renderAgendado);
+  renderAgendado = setTimeout(() => { if (dedoNaTela || Date.now() < dedoAte || document.querySelector(".folha-fundo")) agendarRender(700); else render(); }, ms);
+}
+let ultimaVis = [];
+function mostrarMais() {
+  const ini = limiteLista; limiteLista += 30;
+  const bt = lista.querySelector(".mais-lista"); if (bt) bt.remove();
+  ultimaVis.slice(ini, limiteLista).forEach(o => lista.append(card(o)));   /* acrescenta, sem redesenhar o que já está na tela */
+  botaoMais();
+}
+function botaoMais() {
+  if (ultimaVis.length <= limiteLista) return;
+  const mais = el("button", "btn mais-lista", `Mostrar mais (${ultimaVis.length - limiteLista} restantes)`); mais.type = "button";
+  mais.style.cssText = "width:100%;margin:6px 0 20px;padding:14px";
+  mais.addEventListener("click", mostrarMais);
+  lista.append(mais); if (obsMais) { obsMais.disconnect(); obsMais.observe(mais); }
+}
+const obsMais = "IntersectionObserver" in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) mostrarMais(); }, { rootMargin: "600px" }) : null;
 function render() {
   if (listaPronta) salvarUI();
   for (const s of ["pendente", "enviado", "descartado"]) {
@@ -1688,13 +1711,9 @@ function render() {
   /* garante que o card em que você estava (ao voltar das redes) esteja dentro do pedaço mostrado */
   const alvoId = !posicaoRestaurada ? (uiSalvo.ancora || uiSalvo.ultima) : null;
   if (alvoId) { const i = vis.findIndex(o => o.id === alvoId); if (i >= limiteLista) limiteLista = i + 10; }
+  ultimaVis = vis;
   vis.slice(0, limiteLista).forEach(o => lista.append(card(o)));
-  if (vis.length > limiteLista) {
-    const mais = el("button", "btn", `Mostrar mais (${vis.length - limiteLista} restantes)`); mais.type = "button";
-    mais.style.cssText = "width:100%;margin:6px 0 20px;padding:14px";
-    mais.addEventListener("click", () => { limiteLista += 30; render(); });
-    lista.append(mais); if (obsMais) { obsMais.disconnect(); obsMais.observe(mais); }
-  }
+  botaoMais();
   if (ancoraAntes) irPraAncora(ancoraAntes.id, ancoraAntes.top);   /* a lista se refez: o card que você via fica no mesmo lugar */
 }
 
@@ -2408,7 +2427,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-04-2200";
+const VERSAO_CODIGO = "2026-12-06-1000";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
