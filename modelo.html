@@ -728,7 +728,8 @@ const TIPOS = {
   unhas: [["kits", "Kits", /\bkit\b|combo|\d ?(un|unid|cores)\b/], ["acessorios", "Alicate, lixa e cabine", /alicate|lixa|cabine|removedor|acetona|pincel|adesiv|tips|postiç|unha (de )?gel|kit manicure/],
           ["tratamento", "Base, fortalecedor e cutícula", /base|fortalec|cut[ií]cula|oleo|óleo|tratamento|top coat|extra brilho|secante/], ["esmalte", "Esmalte", /esmalte/]],
   biju: [["kits", "Kits e conjuntos", /\bkit\b|conjunto|combo|\d ?(pares|pe[cç]as)\b/], ["brincos", "Brincos", /brinco|argola|ear cuff|piercing/],
-         ["colares", "Colares", /colar|choker|gargantilha|pingente/], ["pulseiras", "Pulseiras", /pulseira|bracelete|tornozeleira/], ["aneis", "Anéis", /\banel\b|an[eé]is/]],
+         ["colares", "Colares", /colar|choker|gargantilha|pingente/], ["pulseiras", "Pulseiras", /pulseira|bracelete|tornozeleira/], ["aneis", "Anéis", /\banel\b|an[eé]is/],
+         ["cabelo", "Presilhas e tiaras", /presilha|piranha|tiara|scrunchie|xuxinha|la[cç]o de cabelo/], ["relogios", "Relógios e óculos", /rel[oó]gio|[oó]culos/], ["bolsas", "Bolsas e carteiras", /bolsa|carteira/]],
   corpo: [["kits", "Kits", /\bkit\b|combo/], ["hidratante", "Hidratante corporal", /hidratante|loção|locao|creme|manteiga|óleo|oleo/],
           ["banho", "Sabonete e banho", /sabonete|banho|gel de banho/], ["desodorante", "Desodorante", /desodorante|antitranspirante/]],
 };
@@ -801,8 +802,8 @@ const dataBR = s => s ? s.slice(8, 10) + "/" + s.slice(5, 7) : "";
 const brl = v => "R$ " + Number(v).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const mil = n => n >= 1000 ? `${Math.floor(n / 1000)} mil vendidos` : `${n} vendidos`;
 const LOJAS = { shopee: "Shopee", mercadolivre: "Mercado Livre", amazon: "Amazon", tiktok: "TikTok Shop" };
-const CAT = { perfume: "Perfume", skin: "Skin", make: "Make", cabelo: "Cabelo", corpo: "Corpo", unhas: "Unhas", biju: "Bijuteria", geral: "Beleza" };
-const VCATS = { skincare: "Skincare", cabelo: "Cabelo", maquiagem: "Maquiagem", unhas: "Unhas", biju: "Bijuterias", corpo: "Corpo", perfume: "Perfumes", natal: "Natal", outros: "Outros" };
+const CAT = { perfume: "Perfume", skin: "Skin", make: "Make", cabelo: "Cabelo", corpo: "Corpo", unhas: "Unhas", biju: "Acessórios", geral: "Beleza" };
+const VCATS = { skincare: "Skincare", cabelo: "Cabelo", maquiagem: "Maquiagem", unhas: "Unhas", biju: "Acessórios", corpo: "Corpo", perfume: "Perfumes", natal: "Natal", outros: "Outros" };
 const ICONES = {
   todos: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   skincare: '<path d="M10 2.5h4v4h-4z"/><path d="M9 6.5h6l-.6 3H9.6z"/><path d="M11 9.5h2v7a1 1 0 0 1-2 0z"/><path d="M12 19.5v2"/>',
@@ -2041,13 +2042,13 @@ const CHAMADAS = {
   make: ["💄 Make com desconto!", "💋 Achadinho de maquiagem!", "🎨 Preço baixo pra arrasar na make!"],
   cabelo: ["💇‍♀️ Cabelo de salão gastando pouco!", "✨ Achadinho pro cabelo!", "🧖‍♀️ Tratamento capilar em promoção!"],
   unhas: ["💅 Unhas lindas gastando pouco!", "💅 Esmalte com desconto!", "✨ Achadinho pras unhas!"],
-  biju: ["💍 Bijuteria linda gastando pouco!", "✨ Achadinho de acessórios!", "💎 Brilho com preço de achadinho!"],
+  biju: ["✨ Acessório lindo gastando pouco!", "✨ Achadinho de acessórios!", "💎 Brilho com preço de achadinho!"],
   corpo: ["🛁 Autocuidado com desconto!", "✨ Pele macia gastando pouco!", "💖 Achadinho pro corpo!"],
   geral: ["🔥 Achadinho de beleza!", "🛍️ Oferta boa demais pra deixar passar!", "💖 Achadinho do dia!"],
 };
 const TERMOS = {   /* a ordem importa: unhas primeiro ("base para unhas"); cabelo e make antes de skincare */
   unhas: ["esmalte", "unha", "cutícula", "cuticula", "acetona", "removedor de esmalte", "top coat", "alicate de cut", "lixa de unha", "cabine led", "cabine uv", "risqué", "risque ", "colorama", "impala "],
-  biju: [" colar ", " colares", " colar,", "choker", "gargantilha", "pulseira", "bracelete", " anel ", " anéis", " aneis", "brinco", "argola", "ear cuff", "piercing", "tornozeleira", "bijuteria", "bijou", "semijoia", "semi joia", "semi-joia", "folheado a ouro", "banhado a ouro", "prata 925", "pingente"],
+  biju: [" colar ", " colares", " colar,", "choker", "gargantilha", "pulseira", "bracelete", " anel ", " anéis", " aneis", "brinco", "argola", "ear cuff", "piercing", "tornozeleira", "bijuteria", "bijou", "semijoia", "semi joia", "semi-joia", "folheado a ouro", "banhado a ouro", "prata 925", "pingente", "relógio feminino", "relogio feminino", "óculos de sol", "oculos de sol", "bolsa feminina", "bolsa transversal", "carteira feminina", "presilha", "piranha de cabelo", "tiara", "scrunchie", "xuxinha", "laço de cabelo"],
   perfume: ["perfume", "parfum", "eau de", "body splash", "colonia", "colônia", "fragr"],
   cabelo: ["shampoo", "condicionador", "capilar", "cabelo", "secador", "chapinha", "prancha", "leave-in", "finalizador", "elseve", "antifrizz", "antiporosidade", "térmico", "termico"],
   make: ["pó solto", "po solto", "pó facial", "po facial", "pó translúcido", "po translucido", "pó matificante", "pó compacto", "po compacto", " pó ", "pó banana", "pó iluminador", "bruma", "fixador de maquiagem", "paleta de sombra", "máscara de cílios", "mascara de cilios", "rímel", "pincel", "esponja de maquiagem", "base ", "corretivo", "batom", "labial", "lip oil", "óleo labial", "oleo labial", "lip tint", "primer", "pó compacto", "po compacto", "iluminador", "bronzer", "lip ", "cílios", "cilios", "rimel", "rímel", "paleta", "sombra", "blush", "gloss", "delineador", "maquiagem"],
@@ -2073,7 +2074,7 @@ const FRASES_CAT = {
   make: ["💄 Make com desconto!", "💋 Achadinho de maquiagem!", "🎨 Preço baixo pra arrasar na make!"],
   cabelo: ["💇‍♀️ Cabelo de salão gastando pouco!", "✨ Achadinho pro cabelo!", "🧖‍♀️ Tratamento capilar em promoção!"],
   unhas: ["💅 Unhas lindas gastando pouco!", "💅 Esmalte com desconto!", "✨ Achadinho pras unhas!"],
-  biju: ["💍 Bijuteria linda gastando pouco!", "✨ Achadinho de acessórios!", "💎 Brilho com preço de achadinho!"],
+  biju: ["✨ Acessório lindo gastando pouco!", "✨ Achadinho de acessórios!", "💎 Brilho com preço de achadinho!"],
   corpo: ["🛁 Autocuidado com desconto!", "✨ Pele macia gastando pouco!", "💖 Achadinho pro corpo!"],
 };
 /* Só frases que são VERDADE pra este produto, a partir dos dados dele */
@@ -2763,7 +2764,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-07-0600";
+const VERSAO_CODIGO = "2026-12-07-0700";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
