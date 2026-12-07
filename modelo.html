@@ -125,6 +125,30 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); ou
 .story-top strong { font-family: var(--f-display); font-size: 1.1rem; }
 #st-canvas, #st-img { display: block; margin: 0 auto; width: auto; max-width: 100%; height: min(58vh, 640px); border-radius: 12px; border: 1px solid var(--line); aspect-ratio: 9 / 16; }
 .st-grande { font-size: 1.05rem; padding: 15px 14px; }
+.fila-bt { width: 100%; margin: 4px 0 10px; }
+.fila { position: fixed; inset: 0; z-index: 35; background: var(--bg); overflow-y: auto; padding: max(14px, env(safe-area-inset-top)) 16px 24px; }
+.fila-box { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.fila-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--f-display); font-size: 1.05rem; }
+.fila-barra { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.fila-barra span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.fila-prod { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.fila-prod img { width: 110px; height: 110px; object-fit: contain; background: #fff; border-radius: 10px; flex: none; }
+.fila-nome { margin: 0 0 6px; font-weight: 600; line-height: 1.3; }
+.fila-preco { margin: 0; font-family: var(--f-display); font-size: 1.3rem; color: var(--accent); }
+.fila-acao { width: 100%; }
+.postar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 4px; }
+.postar .btn { padding: 16px 6px; font-size: 1rem; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.postar .btn.feito { background: var(--ok-soft); color: var(--ok-fg); border-color: var(--ok-soft); }
+.mais-redes { margin-top: 6px; } .mais-redes > summary { color: var(--muted); font-size: 0.85rem; padding: 6px 0; cursor: pointer; }
+.fila-acao.agora { box-shadow: 0 0 0 3px var(--accent); font-size: 1.15rem; padding: 20px 14px; }
+.fila-acao.fora { display: none; }
+.fila-redes { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+.fila-redes label { display: flex; gap: 6px; align-items: center; color: var(--fg); font-weight: 600; }
+.fila-redes input { width: 20px; height: 20px; accent-color: var(--accent); }
+#fila-de .de-box { margin: 0; }
+.fila-acao.feito { background: var(--ok-soft); color: var(--ok-fg); border-color: var(--ok-soft); }
+.fila-rodape { display: flex; gap: 8px; } .fila-rodape .btn { flex: 1; padding: 11px 6px; white-space: nowrap; font-size: 0.85rem; }
+.fila-dica { margin: 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
 .st-quadro { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
 #st-grab { position: absolute; left: 10%; top: 20.104%; width: 80%; height: 30.729%; touch-action: none; cursor: grab; border-radius: 3%; }
 .st-ajustes summary { font-size: 0.85rem; }
@@ -393,6 +417,10 @@ details.mais[open] summary { margin-bottom: 10px; }
   padding: 14px 12px; font: 500 1rem Inter, system-ui, sans-serif; color: #2e1219; border-bottom: 1px solid #f1e3de; }
 .folha-lista button[aria-selected="true"] { color: #b8456a; font-weight: 700; }
 .folha-lista button[aria-selected="true"]::after { content: "✓"; }
+.sem-share{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff4f7;border:1px solid #f3c6d4;color:#5a2a3a;display:grid;gap:6px;font-size:14px;line-height:1.4}
+.sem-share .ss-bts{display:flex;gap:8px;flex-wrap:wrap}.sem-share .btn{text-decoration:none}
+@media (prefers-color-scheme: dark){.sem-share{background:#3a2028;border-color:#6b3445;color:#f6dbe3}}
+.postar.um{display:grid;gap:4px}.postar-status{margin:0;text-align:center;font-size:.85rem;color:var(--muted)}
 </style>
 
 <div id="app">
@@ -476,6 +504,11 @@ details.mais[open] summary { margin-bottom: 10px; }
     <h1>Painel Lella Beauty</h1>
     <p>Aprove as ofertas que vão pro grupo. As enviadas entram na vitrine.</p>
   </header>
+  <div id="sem-share" class="sem-share" hidden>
+    <b>📲 Postar com 1 toque</b>
+    <span>Aqui dentro do app do Claude o iPhone abre aquela tela do arquivo .jpg. No <b>Safari</b> o botão já abre direto o WhatsApp e o Instagram.</span>
+    <div class="ss-bts"><a id="ss-abrir" class="btn" target="_blank" rel="noopener" href="https://claude.ai/artifact/TKgZzWBiDDEf2TLZgZYSV8">Abrir no Safari</a><button type="button" class="btn" id="ss-copiar">Copiar link</button><button type="button" class="btn" id="ss-fechar">Agora não</button></div>
+  </div>
 
   <section class="vbar" id="vbar">
     <div><strong>Vitrine pública</strong><span id="v-info">Carregando…</span><span id="v-feed" class="v-feed">Canal do robô: verificando…</span></div>
@@ -579,6 +612,23 @@ details.mais[open] summary { margin-bottom: 10px; }
     <label id="amarcas">Marca<select id="sel-marca"></select></label>
   </div>
 
+  <button type="button" class="btn zap st-grande fila-bt" id="fila-bt" hidden>🚀 Modo Postar: um produto por vez</button>
+  <div class="fila" id="fila" hidden role="dialog" aria-modal="true" aria-label="Modo Postar">
+    <div class="fila-box">
+      <div class="fila-top"><strong id="fila-pos">Produto 1 de 1</strong><button type="button" class="link-btn" id="fila-fechar">Fechar ✕</button></div>
+      <div class="fila-barra"><span id="fila-prog"></span></div>
+      <div class="fila-redes"><span>Postar em:</span>
+        <label><input type="checkbox" id="fila-usa-zap" checked> 💬 WhatsApp</label>
+        <label><input type="checkbox" id="fila-usa-story" checked> 📸 Story</label></div>
+      <div class="fila-prod"><img id="fila-img" alt=""><div><p class="fila-nome" id="fila-nome"></p><p class="fila-preco" id="fila-preco"></p></div></div>
+      <div id="fila-de"></div>
+      <button type="button" class="btn zap st-grande fila-acao" id="fila-zap">💬 1 · WhatsApp com foto</button>
+      <button type="button" class="btn zap st-grande fila-acao" id="fila-story">📸 2 · Story do Instagram</button>
+      <div class="fila-rodape"><button type="button" class="btn quiet" id="fila-descartar">🗑 Descartar</button><button type="button" class="btn quiet" id="fila-pular">⏭ Pular</button><button type="button" class="btn" id="fila-prox">Próximo →</button></div>
+      <p class="fila-dica" id="fila-dica">O texto e o link já ficam copiados. Depois de postar, é só voltar pra cá: o próximo produto já vem pronto.</p>
+    </div>
+  </div>
+
   <main class="list" id="lista">
     <div class="vazio"><strong>Carregando ofertas…</strong>As ofertas que o robô escolher aparecem aqui.</div>
   </main>
@@ -677,6 +727,8 @@ const TIPOS = {
              ["olhos", "Área dos olhos", /olhos|olheira|eye/]],
   unhas: [["kits", "Kits", /\bkit\b|combo|\d ?(un|unid|cores)\b/], ["acessorios", "Alicate, lixa e cabine", /alicate|lixa|cabine|removedor|acetona|pincel|adesiv|tips|postiç|unha (de )?gel|kit manicure/],
           ["tratamento", "Base, fortalecedor e cutícula", /base|fortalec|cut[ií]cula|oleo|óleo|tratamento|top coat|extra brilho|secante/], ["esmalte", "Esmalte", /esmalte/]],
+  biju: [["kits", "Kits e conjuntos", /\bkit\b|conjunto|combo|\d ?(pares|pe[cç]as)\b/], ["brincos", "Brincos", /brinco|argola|ear cuff|piercing/],
+         ["colares", "Colares", /colar|choker|gargantilha|pingente/], ["pulseiras", "Pulseiras", /pulseira|bracelete|tornozeleira/], ["aneis", "Anéis", /\banel\b|an[eé]is/]],
   corpo: [["kits", "Kits", /\bkit\b|combo/], ["hidratante", "Hidratante corporal", /hidratante|loção|locao|creme|manteiga|óleo|oleo/],
           ["banho", "Sabonete e banho", /sabonete|banho|gel de banho/], ["desodorante", "Desodorante", /desodorante|antitranspirante/]],
 };
@@ -749,8 +801,8 @@ const dataBR = s => s ? s.slice(8, 10) + "/" + s.slice(5, 7) : "";
 const brl = v => "R$ " + Number(v).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const mil = n => n >= 1000 ? `${Math.floor(n / 1000)} mil vendidos` : `${n} vendidos`;
 const LOJAS = { shopee: "Shopee", mercadolivre: "Mercado Livre", amazon: "Amazon", tiktok: "TikTok Shop" };
-const CAT = { perfume: "Perfume", skin: "Skin", make: "Make", cabelo: "Cabelo", corpo: "Corpo", unhas: "Unhas", geral: "Beleza" };
-const VCATS = { skincare: "Skincare", cabelo: "Cabelo", maquiagem: "Maquiagem", unhas: "Unhas", corpo: "Corpo", perfume: "Perfumes", natal: "Natal", outros: "Outros" };
+const CAT = { perfume: "Perfume", skin: "Skin", make: "Make", cabelo: "Cabelo", corpo: "Corpo", unhas: "Unhas", biju: "Bijuteria", geral: "Beleza" };
+const VCATS = { skincare: "Skincare", cabelo: "Cabelo", maquiagem: "Maquiagem", unhas: "Unhas", biju: "Bijuterias", corpo: "Corpo", perfume: "Perfumes", natal: "Natal", outros: "Outros" };
 const ICONES = {
   todos: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   skincare: '<path d="M10 2.5h4v4h-4z"/><path d="M9 6.5h6l-.6 3H9.6z"/><path d="M11 9.5h2v7a1 1 0 0 1-2 0z"/><path d="M12 19.5v2"/>',
@@ -761,6 +813,7 @@ const ICONES = {
   cupons: '<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2.2a2 2 0 0 0 0 3.6V16a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2.2a2 2 0 0 0 0-3.6z"/><path d="M9.5 14.5l5-5"/><circle cx="9.8" cy="9.8" r=".6"/><circle cx="14.2" cy="14.2" r=".6"/>',
   maisvendidos: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.6 2.6-5.4 3.6-8.8 1.8 1.5 2.4 3.4 2.4 5 1.1-.6 1.9-1.8 2.1-3.4 2.2 2 3.9 4.6 3.9 7.4 0 3.5-2.6 6-5.5 6z"/>',
   unhas: '<path d="M10 2.5h4v5h-4z"/><path d="M8.5 7.5h7l1 3H7.5z"/><path d="M7.5 10.5h9V19a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 7.5 19z"/><path d="M10 14.5h4"/>',
+  biju: '<path d="M5 4c0 5 3.1 8.5 7 8.5S19 9 19 4"/><path d="M12 12.5v2"/><path d="M12 14.5l2.6 2.8L12 21l-2.6-3.7z"/>',
   natal: '<path d="M12 2.5 6.5 10h3L5 16h5v4.5h4V16h5l-4.5-6h3z"/>',
   outros: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5v4M16.5 17.5h4"/>',
 };
@@ -771,7 +824,7 @@ function icone(k, tam) {
   s.innerHTML = ICONES[k] || ICONES.outros;
   return s;
 }
-const CAT_P_VITRINE = { natal: "natal", skin: "skincare", make: "maquiagem", cabelo: "cabelo", corpo: "corpo", unhas: "unhas", perfume: "perfume", geral: "outros" };
+const CAT_P_VITRINE = { natal: "natal", skin: "skincare", make: "maquiagem", cabelo: "cabelo", corpo: "corpo", unhas: "unhas", biju: "biju", perfume: "perfume", geral: "outros" };
 
 function toast(msg) {
   const t = document.getElementById("toast");
@@ -786,8 +839,19 @@ function el(tag, cls, text) {
   return e;
 }
 
+/* mostra a mudança NA HORA no card (a nuvem salva por trás) */
+function aplicarLocal(o, campos) {
+  const atual = ofertas.find(x => x.id === o.id) || o;
+  for (const [k, v] of Object.entries(campos)) atual[k] = (k === "postado" && v && typeof v === "object") ? { ...(atual.postado || {}), ...v } : v;
+  if (fila && !$("fila").hidden && fila.ids[fila.i] === o.id && ("preco_original" in campos || "texto" in campos)) { prepFila.id = null; setTimeout(mostrarFila, 0); }
+  const c = lista.querySelector(`article.card[data-id="${CSS.escape(o.id)}"]`);
+  if (!c) return;
+  if (campos.status && campos.status !== filtro && !postandoAgora.has(o.id)) { c.style.transition = "opacity .18s"; c.style.opacity = "0"; setTimeout(() => c.remove(), 180); cardCache.delete(o.id); }
+  else { const novo = card(atual); cardCache.set(o.id, { sig: assinaturaCard(atual), el: novo }); c.replaceWith(novo); }
+}
 async function mudarStatus(o, status) {
   if (!db) return;
+  aplicarLocal(o, { status, atualizado_em: new Date().toISOString() });
   try {
     await db.doc("ofertas/" + o.id).update({ status, atualizado_em: new Date().toISOString() });
   } catch (e) {
@@ -871,7 +935,8 @@ const REDES = [["whatsapp", "WhatsApp"], ["telegram", "Telegram"], ["instagram",
 const HASHTAGS = {
   skincare: "#skincare #cuidadoscomapele #skincareroutine", cabelo: "#cabelo #cronogramacapilar #cabelosaudavel",
   maquiagem: "#maquiagem #make #makeup", corpo: "#autocuidado #corpo #hidratacao",
-  perfume: "#perfume #perfumes #perfumaria", unhas: "#unhas #esmalte #unhasdecoradas #nails", outros: "#beleza #autocuidado",
+  perfume: "#perfume #perfumes #perfumaria", unhas: "#unhas #esmalte #unhasdecoradas #nails",
+  biju: "#bijuterias #semijoias #acessorios #brincos #colares", outros: "#beleza #autocuidado",
 };
 /* todo post leva o link da vitrine no fim (os antigos não tinham) */
 const LINK_VITRINE = "https://lellabeauty.github.io";
@@ -1036,6 +1101,190 @@ function linhaRedes(o) {
   return box;
 }
 
+/* ---------- Postar direto do card: 💬 WhatsApp e 📸 Story, um toque cada ----------
+   A foto quadrada e o story ficam prontos quando o card aparece na tela (o iPhone só abre o menu de
+   compartilhar logo depois do toque). O texto do WhatsApp e o link do Story já vão copiados. */
+const postandoAgora = new Set();
+const visivelRevisar = o => o.status !== "pendente" || (!!o.preco && (!!o.foto_id || o.origem === "manual")) || o.origem === "compartilhado";
+const STORY_PRONTO = new Map();
+let filaStory = Promise.resolve();
+const assinaturaStory = o => [o.nome, o.preco, o.preco_original, o.foto_id, o.cupom, temporada()].join("|");
+function prepararStoryDe(o) {
+  const sig = assinaturaStory(o), ja = STORY_PRONTO.get(o.id);
+  if (ja && ja.sig === sig) return ja.p;
+  const reg = { sig }; STORY_PRONTO.set(o.id, reg);
+  if (STORY_PRONTO.size > 20) STORY_PRONTO.delete(STORY_PRONTO.keys().next().value);
+  /* um story por vez (o desenho usa a mesma tela); espera o editor de story fechar */
+  reg.p = filaStory = filaStory.then(async () => {
+    while (!$("story").hidden) await new Promise(r => setTimeout(r, 800));
+    storyOferta = o; modoPost = "story"; fotoZoom = 1; fotoX = 0; fotoY = 0; $("st-canvas").height = 1920;
+    $("st-titulo").value = { black: "Oferta de Black", natal: "Achadinho de Natal", reveillon: "Achadinho de Réveillon" }[temporada()] || "Achadinho do dia";
+    storyFoto = o.foto_id ? await new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = urlFoto(o.foto_id); }) : null;
+    await desenhar(); reg.blob = storyBlob; return storyBlob;
+  }).catch(() => { STORY_PRONTO.delete(o.id); return null; });
+  return reg.p;
+}
+const obsStory = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; obsStory.unobserve(e.target); const o = ofertas.find(x => x.id === e.target.dataset.id); if (o) prepararStoryDe(o);
+}), { rootMargin: "200px" }) : null;
+function postadoNoCard(o, rede) {
+  const agora = new Date().toISOString();
+  postandoAgora.add(o.id);
+  aplicarLocal(o, { postado: { [rede]: agora }, ...(o.status !== "enviado" ? { status: "enviado", atualizado_em: agora } : {}) });
+  postarEm(o, rede);
+}
+function botoesPostar(o) {
+  const box = el("div", "postar um");
+  const zapFeito = !!(o.postado && o.postado.whatsapp), stFeito = !!(o.postado && (o.postado.story || o.postado.instagram));
+  const b = el("button", "btn zap st-grande", "🚀 Modo Postar"); b.type = "button";
+  prepararFoto(o.foto_id, b);
+  b.addEventListener("click", () => abrirPostarDe(o));
+  box.append(b);
+  if (zapFeito || stFeito) box.append(el("p", "postar-status", [zapFeito ? "✓ WhatsApp" : "", stFeito ? "✓ Story" : ""].filter(Boolean).join("  ·  ")));
+  return box;
+}
+function maisRedes(o) {
+  const d = el("details", "mais-redes"); d.append(el("summary", null, "Mais opções (Telegram, editar story, Reels…)"));
+  d.addEventListener("toggle", () => { if (d.open && d.children.length === 1) d.append(linhaRedes(o)); });
+  return d;
+}
+
+/* ---------- Modo Postar: um produto por vez, WhatsApp e Story com um toque cada ----------
+   A foto quadrada do WhatsApp e o story ficam prontos ANTES do toque (o iPhone só abre o menu de
+   compartilhar logo depois do toque). Quando os dois estão feitos, passa sozinho pro próximo.
+   A fila fica guardada: se o iPhone recarregar o painel na volta do Instagram, ela reabre no mesmo produto. */
+let fila = null, prepFila = { id: null, zap: null, story: null };
+const feitoZap = o => !!(o.postado && o.postado.whatsapp);
+const feitoStory = o => !!(o.postado && (o.postado.story || o.postado.instagram));
+const ofertaDaFila = () => fila && ofertas.find(o => o.id === fila.ids[fila.i]);
+/* onde postar nesta fila (fica guardado): só WhatsApp, só Story ou os dois */
+let usaRedes = { zap: true, story: true };
+try { const u = JSON.parse(localStorage.getItem("lella_fila_redes") || "null"); if (u && (u.zap || u.story)) usaRedes = u; } catch {}
+const umSo = () => !!(fila && fila.unico);
+const filaFeito = o => (!usaRedes.zap || feitoZap(o)) && (!usaRedes.story || feitoStory(o));
+function salvarFila() { try { fila ? localStorage.setItem("lella_fila", JSON.stringify({ ...fila, em: Date.now() })) : localStorage.removeItem("lella_fila"); } catch {} }
+function abrirFila() {
+  const base = ultimaVis.filter(o => o.preco && o.link && !o.exemplo && !o.aviso && !filaFeito(o));
+  if (!base.length) { toast("Tudo já postado com esses filtros 🎉"); return; }
+  fila = { ids: base.map(o => o.id), i: 0 }; salvarFila(); mostrarFila();
+}
+function abrirPostarDe(o) {
+  fila = { ids: [o.id], i: 0, unico: true }; prepFila = { id: null, zap: null, story: null }; salvarFila(); mostrarFila();
+}
+function fecharFila() { fila = null; salvarFila(); $("fila").hidden = true; document.body.style.overflow = ""; agendarRender(); }
+function restaurarFila() {
+  if (fila) return;
+  try { const f = JSON.parse(localStorage.getItem("lella_fila") || "null"); if (f && Date.now() - f.em < 3 * 3600e3 && f.ids && f.ids.length) { fila = { ids: f.ids, i: f.i || 0 }; mostrarFila(); } } catch {}
+}
+function mostrarFila() {
+  if (!fila) return;
+  /* pula o que já foi postado nos dois ou saiu do painel */
+  if (umSo()) { if (!ofertaDaFila()) { fecharFila(); return; } }
+  else while (fila.i < fila.ids.length) { const o = ofertaDaFila(); if (o && o.status !== "descartado" && !filaFeito(o)) break; fila.i++; }
+  if (fila.i >= fila.ids.length) { fecharFila(); toast("🎉 Tudo postado! Arrasou"); return; }
+  salvarFila();
+  const o = ofertaDaFila();
+  $("fila").hidden = false; document.body.style.overflow = "hidden";
+  $("fila-pos").textContent = umSo() ? "🚀 Modo Postar" : `Produto ${fila.i + 1} de ${fila.ids.length}`;
+  for (const q of [".fila-barra", ".fila-redes", ".fila-rodape"]) $("fila").querySelector(q).hidden = umSo();
+  $("fila-dica").textContent = umSo() ? "O texto e o link já ficam copiados. Poste no WhatsApp e no Instagram e, quando terminar, toque em Fechar." : "O texto e o link já ficam copiados. Depois de postar, é só voltar pra cá: o próximo produto já vem pronto.";
+  $("fila-prog").style.width = Math.round(fila.i / fila.ids.length * 100) + "%";
+  $("fila-img").src = o.foto_id ? urlFoto(o.foto_id) : ""; $("fila-img").hidden = !o.foto_id;
+  $("fila-nome").textContent = limparNome(o.nome || "");
+  $("fila-preco").textContent = (o.preco_original ? `De ${brl(o.preco_original)} por ` : "") + brl(o.preco) + (o.desconto ? ` (-${o.desconto}%)` : "");
+  const de = blocoDe(o); $("fila-de").replaceChildren(...(de ? [de] : []));
+  $("fila-usa-zap").checked = usaRedes.zap; $("fila-usa-story").checked = usaRedes.story;
+  if (prepFila.id !== o.id) prepararFila(o);
+  botoesFila();
+}
+function botoesFila() {
+  const o = ofertaDaFila(); if (!o) return;
+  const pronto = prepFila.id === o.id;
+  const z = $("fila-zap"), st = $("fila-story");
+  z.classList.toggle("feito", feitoZap(o)); st.classList.toggle("feito", feitoStory(o));
+  z.classList.toggle("fora", !umSo() && !usaRedes.zap); st.classList.toggle("fora", !umSo() && !usaRedes.story);
+  /* o próximo passo fica em destaque */
+  const zz = umSo() || usaRedes.zap, ss = umSo() || usaRedes.story;
+  const proximo = zz && !feitoZap(o) ? z : ss && !feitoStory(o) ? st : null;
+  z.classList.toggle("agora", proximo === z); st.classList.toggle("agora", proximo === st);
+  z.textContent = feitoZap(o) ? "✓ Postado no WhatsApp (tocar posta de novo)" : (o.foto_id && !(pronto && prepFila.zap)) ? "⏳ Preparando a foto…" : "💬 1 · WhatsApp com foto";
+  st.textContent = feitoStory(o) ? "✓ Story feito (tocar faz de novo)" : !(pronto && prepFila.story) ? "⏳ Preparando o story…" : "📸 2 · Story do Instagram";
+  if (umSo()) { z.textContent = z.textContent.replace("1 · ", ""); st.textContent = st.textContent.replace("2 · ", ""); }
+}
+async function prepararFila(o) {
+  const id = o.id; prepFila = { id, zap: null, story: null }; botoesFila();
+  if (o.foto_id) {
+    try { const r = FOTO_PRONTA.get(o.foto_id); const b = r && r.blob ? r.blob : await fotoQuadrada(await (await fetch(urlFoto(o.foto_id))).blob()); if (prepFila.id === id) prepFila.zap = b; } catch {}
+  }
+  if (prepFila.id !== id) return; botoesFila();
+  if (!usaRedes.story && !umSo()) return;
+  try {
+    storyOferta = o; modoPost = "story"; fotoZoom = 1; fotoX = 0; fotoY = 0;
+    $("st-canvas").height = 1920;
+    $("st-titulo").value = { black: "Oferta de Black", natal: "Achadinho de Natal", reveillon: "Achadinho de Réveillon" }[temporada()] || "Achadinho do dia";
+    storyFoto = o.foto_id ? await new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = urlFoto(o.foto_id); }) : null;
+    if (prepFila.id !== id) return;
+    await desenhar();
+    if (prepFila.id === id) prepFila.story = storyBlob;
+  } catch {}
+  if (prepFila.id === id) botoesFila();
+}
+/* abre o menu de compartilhar do iPhone com o arquivo (precisa ser logo depois do toque) */
+(function avisoShare() {
+  let pode = false;
+  try { pode = !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(["x"], { type: "image/jpeg" })], "t.jpg", { type: "image/jpeg" })] })); } catch {}
+  let fechado = false; try { fechado = sessionStorage.getItem("lella_ss") === "1"; } catch {}
+  if (pode || fechado) return;
+  $("sem-share").hidden = false;
+  $("ss-copiar").addEventListener("click", () => { copiarJa("https://claude.ai/artifact/TKgZzWBiDDEf2TLZgZYSV8"); toast("Link copiado: cole no Safari"); });
+  $("ss-fechar").addEventListener("click", () => { $("sem-share").hidden = true; try { sessionStorage.setItem("lella_ss", "1"); } catch {} });
+})();
+function compartilharArquivo(blob, nome, texto) {
+  const arq = new File([blob], nome, { type: blob.type || "image/jpeg" });
+  let pode = false; try { pode = !!(navigator.canShare && navigator.canShare({ files: [arq] })); } catch {}
+  if (pode) return navigator.share(texto ? { files: [arq], text: texto } : { files: [arq] });
+  if (downloads) return downloads.save({ filename: nome, data: blob });
+  return Promise.reject(new Error("sem compartilhar"));
+}
+function depoisDePostar(o, rede) {
+  const agora = new Date().toISOString();
+  aplicarLocal(o, { postado: { [rede]: agora }, ...(o.status !== "enviado" ? { status: "enviado", atualizado_em: agora } : {}) });
+  postarEm(o, rede);
+  botoesFila();
+  if (!umSo() && filaFeito(o)) setTimeout(() => { if (fila && ofertaDaFila() === o) { fila.i++; mostrarFila(); } }, 700);
+}
+$("fila-bt").addEventListener("click", abrirFila);
+$("fila-fechar").addEventListener("click", fecharFila);
+$("fila-pular").addEventListener("click", () => { if (!fila) return; fila.ids.splice(fila.i, 1); mostrarFila(); });
+$("fila-descartar").addEventListener("click", () => { const o = ofertaDaFila(); if (!o) return; mudarStatus(o, "descartado"); toast("Descartado"); fila.ids.splice(fila.i, 1); mostrarFila(); });
+for (const [k, idc] of [["zap", "fila-usa-zap"], ["story", "fila-usa-story"]]) $(idc).addEventListener("change", () => {
+  usaRedes[k] = $(idc).checked;
+  if (!usaRedes.zap && !usaRedes.story) { usaRedes[k] = true; $(idc).checked = true; toast("Escolha pelo menos um"); }
+  try { localStorage.setItem("lella_fila_redes", JSON.stringify(usaRedes)); } catch {}
+  const o = ofertaDaFila(); if (o && usaRedes.story && !prepFila.story) { prepFila.id = null; }
+  mostrarFila();
+});
+$("fila-prox").addEventListener("click", () => { if (!fila) return; fila.i++; mostrarFila(); });
+$("fila-zap").addEventListener("click", () => {
+  const o = ofertaDaFila(); if (!o) return;
+  const t = textosRedes(o).whatsapp;
+  copiarJa(t);
+  if (!o.foto_id) { window.open(linkRede(o, "whatsapp", textosRedes(o)), "_blank"); depoisDePostar(o, "whatsapp"); return; }
+  if (prepFila.id !== o.id || !prepFila.zap) { toast("A foto ainda está ficando pronta… toque de novo"); return; }
+  compartilharArquivo(prepFila.zap, "achadinho-lella.jpg", t)
+    .then(() => { copiarJa(t); depoisDePostar(o, "whatsapp"); toast("Texto copiado: escolha o grupo e cole na legenda"); })
+    .catch(e => { if (!(e && (e.code === "declined" || e.name === "AbortError"))) toast("Não abriu. Toque de novo."); });
+});
+$("fila-story").addEventListener("click", () => {
+  const o = ofertaDaFila(); if (!o) return;
+  copiarJa(o.link);
+  if (prepFila.id !== o.id || !prepFila.story) { toast("O story ainda está ficando pronto… toque de novo"); return; }
+  compartilharArquivo(prepFila.story, "story-lella-beauty.jpg")
+    .then(() => { copiarJa(o.link); depoisDePostar(o, "story"); toast("Link copiado: Instagram → Stories → adesivo Link → colar"); })
+    .catch(e => { if (!(e && (e.code === "declined" || e.name === "AbortError"))) toast("Não abriu. Toque de novo."); });
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden && fila) botoesFila(); });
+
 /* ---------- Gerador de story (1080 × 1920) ---------- */
 let storyOferta = null, storyFoto = null, downloads = null;
 const VINHO = "#8e2140", CREME = "#fbeee8", OURO = "#c9a05c";
@@ -1154,7 +1403,10 @@ async function desenharStory() {
     ctx.globalCompositeOperation = "source-over";
   } else {
     ctx.fillStyle = C.fundoFoto; ctx.fillRect(px, py, pW, pH); ctx.fillStyle = ROSA_ESC; ctx.font = '700 36px "Nunito Sans"';
-    ctx.textAlign = "center"; ctx.fillText("Toque aqui pra escolher a foto", 540, py + pH / 2 + 12); ctx.textAlign = "left";
+    ctx.textAlign = "center";
+    if (!$("story").hidden) ctx.fillText("Toque aqui pra escolher a foto", 540, py + pH / 2 + 12);
+    else { ctx.font = '96px "Great Vibes"'; ctx.fillText("Lella Beauty", 540, py + pH / 2 + 30); }
+    ctx.textAlign = "left";
   }
   ctx.restore();
   ctx.fillStyle = C.ink; ctx.font = '700 54px "Cormorant Garamond"';
@@ -1521,6 +1773,7 @@ function blocoMeli(o) {
 }
 async function atualizarOferta(o, campos) {
   if (!db) return;
+  aplicarLocal(o, campos);
   try { await db.doc("ofertas/" + o.id).update({ ...campos, atualizado_vitrine: new Date().toISOString() }); }
   catch { toast("Não deu pra salvar. Tente de novo."); }
 }
@@ -1601,6 +1854,7 @@ function card(o) {
     c.append(vl);
   }
 
+  if (!o.exemplo && o.status !== "descartado") c.append(botoesPostar(o));
   const d = el("details");
   d.append(el("summary", null, "Ver texto do post"), el("pre", null, comVitrine(convite(semMallEstrela(o.texto)))));
   c.append(d);
@@ -1617,7 +1871,7 @@ function card(o) {
     ds.addEventListener("click", () => { mudarStatus(o, "descartado"); toast("Descartado"); });
     a.append(ap, cp, ds);
     c.append(a);
-    if (!o.exemplo) c.append(linhaRedes(o));
+    if (!o.exemplo) c.append(maisRedes(o));
   } else {
     const e = el("div", "estado");
     e.append(el("span", null, o.status === "enviado" ? "Aprovado" : "Descartado"));
@@ -1638,7 +1892,7 @@ function card(o) {
       sel.addEventListener("change", () => atualizarOferta(o, { cat_vitrine: sel.value }));
       ctl.append(lb, sel);
       c.append(ctl);
-      c.append(linhaRedes(o));
+      c.append(maisRedes(o));
     }
   }
   return c;
@@ -1650,8 +1904,17 @@ let limiteLista = 30, renderAgendado = 0;
    debaixo do dedo e o toque se perdia (era preciso tocar várias vezes pra encaminhar) */
 let dedoAte = 0, dedoNaTela = false;
 window.addEventListener("touchstart", () => { dedoNaTela = true; }, { passive: true, capture: true });
-window.addEventListener("touchend", () => { dedoNaTela = false; dedoAte = Date.now() + 2500; }, { passive: true, capture: true });
+window.addEventListener("touchend", () => { dedoNaTela = false; dedoAte = Date.now() + 900; }, { passive: true, capture: true });
 window.addEventListener("touchcancel", () => { dedoNaTela = false; dedoAte = Date.now() + 1500; }, { passive: true, capture: true });
+/* cada card só é refeito quando a oferta mudou (o resto fica igual, sem piscar e sem perder o toque) */
+const cardCache = new Map();
+let versaoCards = 0;   /* muda quando algo de fora do card muda (cupons) */
+const assinaturaCard = o => versaoCards + "|" + JSON.stringify(o);
+function cardRapido(o) {
+  const sig = assinaturaCard(o), c = cardCache.get(o.id);
+  if (c && c.sig === sig) return c.el;
+  const el2 = card(o); cardCache.set(o.id, { sig, el: el2 }); return el2;
+}
 function agendarRender(ms = 150) {
   clearTimeout(renderAgendado);
   renderAgendado = setTimeout(() => { if (dedoNaTela || Date.now() < dedoAte || document.querySelector(".folha-fundo")) agendarRender(700); else render(); }, ms);
@@ -1660,7 +1923,7 @@ let ultimaVis = [];
 function mostrarMais() {
   const ini = limiteLista; limiteLista += 30;
   const bt = lista.querySelector(".mais-lista"); if (bt) bt.remove();
-  ultimaVis.slice(ini, limiteLista).forEach(o => lista.append(card(o)));   /* acrescenta, sem redesenhar o que já está na tela */
+  ultimaVis.slice(ini, limiteLista).forEach(o => lista.append(cardRapido(o)));   /* acrescenta, sem redesenhar o que já está na tela */
   botaoMais();
 }
 function botaoMais() {
@@ -1674,7 +1937,7 @@ const obsMais = "IntersectionObserver" in window ? new IntersectionObserver(es =
 function render() {
   if (listaPronta) salvarUI();
   for (const s of ["pendente", "enviado", "descartado"]) {
-    const n = ofertas.filter(o => o.status === s && (o.preco || s !== "pendente")).length;
+    const n = ofertas.filter(o => o.status === s && visivelRevisar(o)).length;
     document.getElementById("n-" + s).textContent = n ? n : "";
   }
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.f === filtro)));
@@ -1689,7 +1952,8 @@ function render() {
   if (filtro === "cupons") { renderCupons(); return; }
   if (filtro === "alta") { renderAlta(); return; }
   /* filtros em lista suspensa: cada contador respeita os outros filtros */
-  const abaToda = ofertas.filter(o => o.status === filtro && (o.preco || o.status !== "pendente"));   /* oferta sem preço não aparece */
+  /* oferta sem preço ou sem foto não aparece em Revisar; a que você acabou de postar fica na tela até você sair da aba */
+  const abaToda = ofertas.filter(o => (o.status === filtro || (filtro === "pendente" && postandoAgora.has(o.id))) && visivelRevisar(o));
   const comRede = filtro === "enviado";
   if (!comRede && listaPronta) redeAdmin = "todas";
   $("aredes").hidden = !comRede;
@@ -1762,7 +2026,9 @@ function render() {
   const alvoId = !posicaoRestaurada ? (uiSalvo.ancora || uiSalvo.ultima) : null;
   if (alvoId) { const i = vis.findIndex(o => o.id === alvoId); if (i >= limiteLista) limiteLista = i + 10; }
   ultimaVis = vis;
-  vis.slice(0, limiteLista).forEach(o => lista.append(card(o)));
+  const usados = new Set();
+  vis.slice(0, limiteLista).forEach(o => { lista.append(cardRapido(o)); usados.add(o.id); });
+  for (const k of cardCache.keys()) if (!usados.has(k)) cardCache.delete(k);
   botaoMais();
   if (ancoraAntes) irPraAncora(ancoraAntes.id, ancoraAntes.top);   /* a lista se refez: o card que você via fica no mesmo lugar */
 }
@@ -1775,16 +2041,18 @@ const CHAMADAS = {
   make: ["💄 Make com desconto!", "💋 Achadinho de maquiagem!", "🎨 Preço baixo pra arrasar na make!"],
   cabelo: ["💇‍♀️ Cabelo de salão gastando pouco!", "✨ Achadinho pro cabelo!", "🧖‍♀️ Tratamento capilar em promoção!"],
   unhas: ["💅 Unhas lindas gastando pouco!", "💅 Esmalte com desconto!", "✨ Achadinho pras unhas!"],
+  biju: ["💍 Bijuteria linda gastando pouco!", "✨ Achadinho de acessórios!", "💎 Brilho com preço de achadinho!"],
   corpo: ["🛁 Autocuidado com desconto!", "✨ Pele macia gastando pouco!", "💖 Achadinho pro corpo!"],
   geral: ["🔥 Achadinho de beleza!", "🛍️ Oferta boa demais pra deixar passar!", "💖 Achadinho do dia!"],
 };
 const TERMOS = {   /* a ordem importa: unhas primeiro ("base para unhas"); cabelo e make antes de skincare */
   unhas: ["esmalte", "unha", "cutícula", "cuticula", "acetona", "removedor de esmalte", "top coat", "alicate de cut", "lixa de unha", "cabine led", "cabine uv", "risqué", "risque ", "colorama", "impala "],
+  biju: [" colar ", " colares", " colar,", "choker", "gargantilha", "pulseira", "bracelete", " anel ", " anéis", " aneis", "brinco", "argola", "ear cuff", "piercing", "tornozeleira", "bijuteria", "bijou", "semijoia", "semi joia", "semi-joia", "folheado a ouro", "banhado a ouro", "prata 925", "pingente"],
   perfume: ["perfume", "parfum", "eau de", "body splash", "colonia", "colônia", "fragr"],
   cabelo: ["shampoo", "condicionador", "capilar", "cabelo", "secador", "chapinha", "prancha", "leave-in", "finalizador", "elseve", "antifrizz", "antiporosidade", "térmico", "termico"],
   make: ["pó solto", "po solto", "pó facial", "po facial", "pó translúcido", "po translucido", "pó matificante", "pó compacto", "po compacto", " pó ", "pó banana", "pó iluminador", "bruma", "fixador de maquiagem", "paleta de sombra", "máscara de cílios", "mascara de cilios", "rímel", "pincel", "esponja de maquiagem", "base ", "corretivo", "batom", "labial", "lip oil", "óleo labial", "oleo labial", "lip tint", "primer", "pó compacto", "po compacto", "iluminador", "bronzer", "lip ", "cílios", "cilios", "rimel", "rímel", "paleta", "sombra", "blush", "gloss", "delineador", "maquiagem"],
   corpo: ["corporal", "corpo", "esfoliante", "desodorante", "loção", "locao", "manteiga", "creme para as mãos", "creme para os pés"],
-  skin: ["serum", "sérum", "hidratante", "protetor solar", "facial", "vitamina c", "acido", "ácido", "limpeza", "tonico", "tônico", "skincare"],
+  skin: ["serum", "sérum", "hidratante", "hidratação", "hidratacao", " fps", "niacinamida", "retinol", "protetor solar", "facial", "vitamina c", "acido", "ácido", "limpeza", "tonico", "tônico", "skincare"],
   natal: ["pisca pisca", "pisca-pisca", "papai noel", "árvore de natal", "arvore de natal", "guirlanda", "bola de natal", "bolas de natal", "presépio", "presepio", "enfeite de natal", "enfeites de natal", "decoração de natal", "decoracao de natal", "boneco de natal", "bonequinho", "rena", "boneco de neve", "festão", "festao", "cordão de luz", "fio de fada", "cortina de luz", "estrela de natal", "meia de natal", "mesa de natal", "natalino", "natalina"],
 };
 const PROIBIDAS = ["réplica", "replica", "inspiração", "inspirado", "contratipo", "similar", "1ª linha", "primeira linha", "decant", "tester", "amostra"];
@@ -1805,6 +2073,7 @@ const FRASES_CAT = {
   make: ["💄 Make com desconto!", "💋 Achadinho de maquiagem!", "🎨 Preço baixo pra arrasar na make!"],
   cabelo: ["💇‍♀️ Cabelo de salão gastando pouco!", "✨ Achadinho pro cabelo!", "🧖‍♀️ Tratamento capilar em promoção!"],
   unhas: ["💅 Unhas lindas gastando pouco!", "💅 Esmalte com desconto!", "✨ Achadinho pras unhas!"],
+  biju: ["💍 Bijuteria linda gastando pouco!", "✨ Achadinho de acessórios!", "💎 Brilho com preço de achadinho!"],
   corpo: ["🛁 Autocuidado com desconto!", "✨ Pele macia gastando pouco!", "💖 Achadinho pro corpo!"],
 };
 /* Só frases que são VERDADE pra este produto, a partir dos dados dele */
@@ -1815,11 +2084,12 @@ const NEUTRAS = {
   cabelo: ["✨ Achadinho pro cabelo!", "💇‍♀️ Cabelo de salão em casa"],
   corpo: ["💖 Achadinho pro corpo!", "🛁 Momento autocuidado"],
   unhas: ["💅 Achadinho pras unhas!", "💅 Unhas de salão em casa"],
+  biju: ["💍 Achadinho de acessórios!", "✨ Pra completar o look"],
   geral: ["💖 Achadinho que vale a pena", "🔥 Achadinho de beleza!"],
   natal: ["🎄 Deixe sua casa no clima do Natal ✨", "🎅 Decoração de Natal com preço de achadinho", "🎄✨ ACHADINHO DE NATAL ✨🎄"],
 };
 const COM_DESCONTO = { perfume: "💐 Esse perfume tá com desconto!", skin: "🧴 Skincare em promoção!", make: "💄 Make com desconto!",
-  cabelo: "🧖‍♀️ Tratamento capilar em promoção!", corpo: "🛁 Autocuidado com desconto!", unhas: "💅 Esmalte com desconto!", geral: "🛍️ Achadinho com desconto!" };
+  cabelo: "🧖‍♀️ Tratamento capilar em promoção!", corpo: "🛁 Autocuidado com desconto!", unhas: "💅 Esmalte com desconto!", biju: "💍 Acessório com desconto!", geral: "🛍️ Achadinho com desconto!" };
 const NATAL = ["🎄 Kit de Natal pra presentear 🎁", "🎁 Presente de Natal resolvido!", "🎄✨ ACHADINHO DE NATAL ✨🎄",
   "🎁 Ideia de presente pra quem você ama", "🎄 Presenteie com carinho neste Natal 💖"];
 const ehKitPresente = nome => /kit|presente|natal|estojo/i.test(nome || "")
@@ -2202,7 +2472,7 @@ form.addEventListener("submit", async e => {
 });
 atualizarPrevia();
 
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { filtro = t.dataset.f; limiteLista = 30; render(); }));
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { filtro = t.dataset.f; limiteLista = 30; postandoAgora.clear(); render(); }));
 
 /* ---------- Cupons nos próprios produtos ---------- */
 const jaTentouCupom = new Set();
@@ -2319,17 +2589,20 @@ async function versaoMaisNova() {
 function carregarScript(src) {
   return new Promise(ok => {
     const sc = document.createElement("script");
-    sc.src = src; sc.onload = () => ok(true); sc.onerror = () => ok(false);
+    const t = setTimeout(() => ok(false), 20000);
+    sc.src = src; sc.onload = () => { clearTimeout(t); ok(true); }; sc.onerror = () => { clearTimeout(t); ok(false); };
     document.head.append(sc);
   });
 }
 /* testa várias versões de uma vez (rápido); devolve a maior que existe */
-function sondar(pacote, arquivo, variavel, de, quantas) {
+function sondar(pacote, arquivo, variavel, de, quantas, cdn = "https://cdn.jsdelivr.net/npm/") {
   return Promise.all(Array.from({ length: quantas }, (_, i) => de + i).map(n => new Promise(ok => {
     const sc = document.createElement("script");
-    sc.src = `https://cdn.jsdelivr.net/npm/${pacote}${n}/${arquivo}`;
-    sc.onload = () => { const v = window[variavel]; const r = (v && (v.rodada ?? v)) === n ? n : 0; sc.remove(); ok(r); };
-    sc.onerror = () => { sc.remove(); ok(0); };
+    sc.src = `${cdn}${pacote}${n}/${arquivo}`;
+    /* no iPhone, se o app vai pro fundo no meio da busca, o endereço pode nunca responder: desiste em 12 s */
+    const t = setTimeout(() => { sc.remove(); ok(0); }, 12000);
+    sc.onload = () => { clearTimeout(t); const v = window[variavel]; const r = (v && (v.rodada ?? v)) === n ? n : 0; sc.remove(); ok(r); };
+    sc.onerror = () => { clearTimeout(t); sc.remove(); ok(0); };
     document.head.append(sc);
   }))).then(rs => Math.max(0, ...rs));
 }
@@ -2358,6 +2631,12 @@ async function recarregarFeed() {
   return true;
 }
 const RODADA_BASE = 44;   /* a busca mais antiga que o painel ainda procura (o feed traz 48h) */
+async function subirFoto(foto) {
+  for (let t = 0; ; t++) {
+    try { return await assets.upload(dataUriBlob(foto), { type: "image/jpeg" }); }
+    catch (e) { if (t >= 2) throw e; await new Promise(r => setTimeout(r, 1500 * (t + 1))); }
+  }
+}
 function dataUriBlob(u) {
   const [cab, b64] = String(u).split(",");
   const bin = atob(b64); const arr = new Uint8Array(bin.length);
@@ -2379,7 +2658,7 @@ async function importarFeed() {
       try { const jaNoBanco = await db.doc("ofertas/" + n.id).get(); if (jaNoBanco.exists) continue; } catch {}
       const { foto, ...resto } = n;
       let foto_id = null;
-      if (foto && assets) { try { foto_id = (await assets.upload(dataUriBlob(foto), { type: "image/jpeg" })).id; } catch {} }
+      if (foto && assets) { try { foto_id = (await subirFoto(foto)).id; } catch {} }
       /* um item com problema não pode travar o resto */
       const doc = Object.fromEntries(Object.entries({ ...resto, status: "pendente", ...(foto_id ? { foto_id } : {}) }).filter(([, v]) => v !== undefined));
       try { await db.collection("ofertas").doc(n.id).set(doc); novas++; } catch {}
@@ -2407,7 +2686,7 @@ async function importarFeed() {
       if (!assets) break;
       const o = ofertas.find(x => x.id === id);
       if (!o || o.foto_manual || o.foto_hd) continue;   /* foto trocada à mão fica; e não refaz a que já melhorou */
-      try { const fid = (await assets.upload(dataUriBlob(foto), { type: "image/jpeg" })).id; await db.doc("ofertas/" + id).update({ foto_id: fid, foto_hd: true }); fotosNovas++; } catch {}
+      try { const fid = (await subirFoto(foto)).id; await db.doc("ofertas/" + id).update({ foto_id: fid, foto_hd: true }); fotosNovas++; } catch {}
     }
     if (fotosNovas) toast(`Robô: ${fotosNovas} fotos ficaram mais nítidas`);
     await db.doc("config/feed").set({ gerado_em: f.gerado_em, importado_em: new Date().toISOString(), novas, mudou });
@@ -2431,7 +2710,9 @@ async function importarFeed() {
 }
 
 /* ---------- Vitrine ---------- */
-const catVitrine = o => { if (o.cat_vitrine) return o.cat_vitrine; const pn = categoriaDe(o.nome || ""); return CAT_P_VITRINE[pn !== "geral" ? pn : (o.categoria || "geral")] || "outros"; };
+const CAT_MEMO = new Map();
+const catVitrine = o => { if (o.cat_vitrine) return o.cat_vitrine; const k = (o.nome || "") + "|" + (o.categoria || ""); let r = CAT_MEMO.get(k);
+  if (!r) { const pn = categoriaDe(o.nome || ""); r = CAT_P_VITRINE[pn !== "geral" ? pn : (o.categoria || "geral")] || "outros"; CAT_MEMO.set(k, r); } return r; };
 const diasAtras = s => (Date.now() - Date.parse(s)) / 864e5;
 
 function montarVitrine() {
@@ -2482,7 +2763,7 @@ function agendarVitrine() {
 
 let artifact = null;
 /* Trava: um painel aberto numa versão velha do código não republica (senão desfaria as melhorias) */
-const VERSAO_CODIGO = "2026-12-06-1500";
+const VERSAO_CODIGO = "2026-12-07-0600";
 let codigoVelho = false;
 async function conferirVersaoCodigo() {
   if (!db) return;
@@ -2740,30 +3021,34 @@ if (!/lellabeauty\.github\.io$/.test(location.hostname)) $("mudou").hidden = fal
 /* ---------- produtos compartilhados pelo celular (Atalho "Lella Beauty" no Compartilhar das lojas) ---------- */
 let buscandoPedidos = false;
 async function buscarPedidos() {
-  if (buscandoPedidos || !db || !listaPronta) return;
-  buscandoPedidos = true;
+  /* se uma busca anterior ficou presa (app foi pro fundo), libera depois de 60 s */
+  if ((buscandoPedidos && Date.now() - buscandoPedidos < 60000) || !db || !listaPronta) return;
+  buscandoPedidos = Date.now();
   try {
-    let n = Number(localStorage.getItem("lella_pedido") || 0) || 0, achou = 0;
-    for (let de = n + 1; ; de += 20) { const m = await sondar("lella-pedidos@1.0.", "pedidos.js", "LELLA_PEDIDOS", de, 20); if (!m) break; achou = m; }
+    let n = Number(localStorage.getItem("lella_pedido") || 0) || 0, achou = 0, cdnOk = "";
+    /* tenta o jsDelivr e, se ele ainda não tiver o produto novo, o unpkg (um dos dois pega antes) */
+    for (const cdn of ["https://cdn.jsdelivr.net/npm/", "https://unpkg.com/"]) {
+      for (let de = Math.max(n, achou) + 1; ; de += 5) { const m = await sondar("lella-pedidos@1.0.", "pedidos.js", "LELLA_PEDIDOS", de, 5, cdn); if (!m) break; achou = m; cdnOk = cdn; }
+    }
     if (!achou) return;
     try { localStorage.setItem("lella_pedido", String(achou)); } catch {}
-    await carregarScript(`https://cdn.jsdelivr.net/npm/lella-pedidos@1.0.${achou}/pedidos.js`);
-    const lista = (window.LELLA_PEDIDOS && window.LELLA_PEDIDOS.pedidos) || [];
-    let novos = 0;
-    for (const pd of lista) {
+    await carregarScript(`${cdnOk}lella-pedidos@1.0.${achou}/pedidos.js`);
+    const pedidos = (window.LELLA_PEDIDOS && window.LELLA_PEDIDOS.pedidos) || [];
+    let novos = 0, ultimoNovo = "";
+    for (const pd of pedidos) {
       if (!pd.preco) continue;   /* sem preço não entra no painel */
       try { const ja = await db.doc("ofertas/" + pd.id).get(); if (ja.exists) continue; } catch { continue; }
       const { foto, ...resto } = pd;
       let foto_id = null;
-      if (foto && assets) { try { foto_id = (await assets.upload(dataUriBlob(foto), { type: "image/jpeg" })).id; } catch {} }
+      if (foto && assets) { try { foto_id = (await subirFoto(foto)).id; } catch {} }
       const doc = Object.fromEntries(Object.entries({ ...resto, status: "pendente", categoria: categoriaDe(resto.nome || ""), ...(foto_id ? { foto_id } : {}) }).filter(([, v]) => v !== undefined && v !== null));
-      try { await db.collection("ofertas").doc(pd.id).set(doc); novos++; } catch {}
+      try { await db.collection("ofertas").doc(pd.id).set(doc); novos++; ultimoNovo = pd.id; } catch {}
     }
     if (novos) {
       toast(`📲 ${novos === 1 ? "Chegou o produto que você compartilhou" : novos + " produtos compartilhados chegaram"}! Já está aqui em cima`);
       /* vai direto pro produto: aba Revisar, sem filtros, no topo da lista */
       filtro = "pendente"; catAdmin = "todos"; lojaAdmin = "todas"; tipoAdmin = "todos"; marcaAdmin = "todas"; redeAdmin = "todas"; origemAdmin = "todas";
-      setTimeout(() => { render(); const c = lista.querySelector("article.card"); if (c) { c.scrollIntoView({ block: "start", behavior: "smooth" }); c.classList.add("recem"); } }, 1200);
+      setTimeout(() => { render(); const c = (ultimoNovo && lista.querySelector(`article.card[data-id="${CSS.escape(ultimoNovo)}"]`)) || lista.querySelector("article.card"); if (c) { c.scrollIntoView({ block: "start", behavior: "smooth" }); c.classList.add("recem"); } }, 1200);
     }
   } finally { buscandoPedidos = false; }
 }
@@ -2780,6 +3065,7 @@ const GANCHOS = {
   skincare: ["Sua pele vai te agradecer por esse achadinho 🧴", "O skincare que as dermatos amam tá em promoção", "Esse preço não vai durar!"],
   cabelo: ["Cabelo de salão gastando pouco 💇‍♀️", "Achei o queridinho do cabelo com desconto", "Se seu cabelo é rebelde, você precisa disso"],
   corpo: ["Autocuidado sem gastar muito 🛁", "Esse hidratante tá com preço de achadinho", "Pele macia o dia todo com esse achadinho"],
+  biju: ["O acessório que completa qualquer look 💍", "Brinco lindo gastando pouco? Olha isso!", "Achei esse achadinho de bijuteria e precisava te mostrar"],
   unhas: ["Unha de salão gastando pouco 💅", "A cor de esmalte do momento tá em promoção!", "Achei o queridinho das unhas com desconto"],
   natal: ["Presente de Natal lindo gastando pouco 🎄", "Ainda não comprou o presente? Olha isso!", "Achadinho perfeito pra presentear"],
   outros: ["Olha o achadinho que eu encontrei hoje 😍", "Para tudo e olha esse preço!", "Achadinho do dia que vale a pena"],
@@ -2945,7 +3231,7 @@ document.addEventListener("click", e => { if (Date.now() < travaToque) { e.preve
   db.collection("ofertas").orderBy("criado_em", "desc").limit(1000).onSnapshot(snap => {
     if (!snap.metadata.fromCache) { clearTimeout(timer); aviso.hidden = true; }
     ofertas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (!snap.metadata.fromCache && ofertas.length) { ofertasCarregadas = true; if (!listaPronta) { listaPronta = true; setTimeout(buscarPedidos, 2500); } }
+    if (!snap.metadata.fromCache && ofertas.length) { ofertasCarregadas = true; if (!listaPronta) { listaPronta = true; setTimeout(buscarPedidos, 2500); setTimeout(restaurarFila, 600); } }
     agendarRender();
     if (!snap.metadata.fromCache) restaurarPosicao();
     atualizarBarra();
@@ -2959,7 +3245,7 @@ document.addEventListener("click", e => { if (Date.now() < travaToque) { e.preve
     }
   }, () => { clearTimeout(timer); aviso.textContent = "Não foi possível carregar as ofertas agora."; aviso.hidden = false; });
   db.collection("cupons").limit(300).onSnapshot(snap => {
-    cupons = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    cupons = snap.docs.map(d => ({ id: d.id, ...d.data() })); versaoCards++;
     agendarRender();
     atualizarPrevia();
     if (!snap.metadata.fromCache) setTimeout(aplicarCuponsNosProdutos, 1500);
