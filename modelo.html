@@ -748,7 +748,7 @@ const dataBR = s => s ? s.slice(8, 10) + "/" + s.slice(5, 7) : "";
 
 const brl = v => "R$ " + Number(v).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const mil = n => n >= 1000 ? `${Math.floor(n / 1000)} mil vendidos` : `${n} vendidos`;
-const LOJAS = { shopee: "Shopee", mercadolivre: "Mercado Livre", amazon: "Amazon" };
+const LOJAS = { shopee: "Shopee", mercadolivre: "Mercado Livre", amazon: "Amazon", tiktok: "TikTok Shop" };
 const CAT = { perfume: "Perfume", skin: "Skin", make: "Make", cabelo: "Cabelo", corpo: "Corpo", unhas: "Unhas", geral: "Beleza" };
 const VCATS = { skincare: "Skincare", cabelo: "Cabelo", maquiagem: "Maquiagem", unhas: "Unhas", corpo: "Corpo", perfume: "Perfumes", natal: "Natal", outros: "Outros" };
 const ICONES = {
