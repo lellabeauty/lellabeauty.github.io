@@ -3002,6 +3002,15 @@ renderLoja();
   setTimeout(() => { if (!$("loja").hidden) pop.hidden = false; }, 15000);
 })();
 { let tb; $("l-busca").addEventListener("input", () => { clearTimeout(tb); tb = setTimeout(() => { pagVit = 1; renderLoja(); }, 200); }); }
+/* link de um Pin do Pinterest (?p=<produto>): mostra esse produto direto */
+(function () {
+  let id = ""; try { id = new URLSearchParams(location.search).get("p") || ""; } catch {}
+  const p = id && (DADOS.produtos || []).find(x => x.id === id);
+  if (!p) return;
+  $("l-busca").value = String(p.nome || "").split(" ").slice(0, 6).join(" ");
+  pagVit = 1; renderLoja();
+  setTimeout(() => { const g = $("grade"); if (g) g.scrollIntoView({ behavior: "smooth", block: "start" }); }, 400);
+})();
 $("pag-qtd").addEventListener("change", () => { porPag = Number($("pag-qtd").value) || 30; try { localStorage.setItem("lella_porpag", String(porPag)); } catch {} irPagina(1); });
 /* quando o pacote do robô terminar de carregar, redesenha a vitrine com os preços dele */
 (function esperarFeed(n) {

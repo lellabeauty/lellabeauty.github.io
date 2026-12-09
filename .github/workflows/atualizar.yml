@@ -5,7 +5,7 @@ on:
     - cron: "50 1 * * *"
   workflow_dispatch:
   push:
-    paths: ["modelo.html", "atualizar.py"]
+    paths: ["modelo.html", "atualizar.py", "pinterest.py"]
 permissions:
   contents: write
 concurrency:
@@ -22,6 +22,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -q pillow
       - run: python atualizar.py
+      - run: python pinterest.py
       - name: Salvar
         run: |
           git config user.name "robo-lella"
