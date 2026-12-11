@@ -64,6 +64,22 @@ def main():
         if pr.get("conferido_em"):
             p["quando"] = pr["conferido_em"]; p["data"] = pr["conferido_em"][:10]
 
+    # 1a) conferência de preços feita antes de cada post do WhatsApp (10x por dia): vale a mais nova
+    try:
+        with urllib.request.urlopen("https://raw.githubusercontent.com/marcelaalbuquerquep-star/lella-postagens/main/precos_ml.json", timeout=60) as r:
+            extra = json.load(r).get("precos") or {}
+        n = 0
+        for pid, pr in extra.items():
+            p = prods.get(pid); preco = num(pr.get("preco"))
+            if not p or not preco or str(pr.get("conferido_em") or "") <= str(p.get("quando") or ""): continue
+            de = num(pr.get("preco_original")) or p.get("preco_original")
+            de = de if de and de > preco else None
+            p.update(preco=preco, preco_original=de, desconto=round((1 - preco / de) * 100) if de else 0)
+            p["quando"] = pr["conferido_em"]; p["data"] = pr["conferido_em"][:10]; n += 1
+        print("preços da conferência de antes dos posts:", n)
+    except Exception as e:
+        print("conferência de preços não abriu:", e)
+
     # 1b) fotos melhores pros produtos que já estão no site
     for pid, uri in (feed.get("fotos_hd") or {}).items():
         if pid in prods: salvar_foto(pid, uri)
