@@ -85,10 +85,11 @@ def main():
                 d = datetime.fromisoformat(str(x).replace("Z", "+00:00")); return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
             except Exception: return None
         em = dt(json.loads(urllib.request.urlopen("https://raw.githubusercontent.com/marcelaalbuquerquep-star/lella-postagens/main/precos_ml.json", timeout=60).read()).get("em"))
-        if em and agora - em < timedelta(hours=6):
-            fora = [pid for pid, p in prods.items() if p.get("loja") == "mercadolivre" and p.get("origem") not in ("manual", "compartilhado") and (not dt(p.get("quando")) or agora - dt(p.get("quando")) > timedelta(hours=24))]
+        busca = dt(feed.get("gerado_em"))
+        if em and agora - em < timedelta(hours=6) and busca and agora - busca < timedelta(hours=16):
+            fora = [pid for pid, p in prods.items() if p.get("origem") not in ("manual", "compartilhado") and (not dt(p.get("quando")) or agora - dt(p.get("quando")) > timedelta(hours=24))]
             for pid in fora: prods.pop(pid)
-            print("Mercado Livre sem preço conferido, saiu da vitrine:", len(fora))
+            print("Sem preço conferido há 24h (qualquer loja), saiu da vitrine:", len(fora))
     except Exception as e:
         print("conferência de preços não abriu:", e)
 
