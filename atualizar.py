@@ -77,6 +77,18 @@ def main():
             p.update(preco=preco, preco_original=de, desconto=round((1 - preco / de) * 100) if de else 0)
             p["quando"] = pr["conferido_em"]; p["data"] = pr["conferido_em"][:10]; n += 1
         print("preços da conferência de antes dos posts:", n)
+        # Mercado Livre sem preço conferido há 24h (e a conferência rodou agora há pouco) = sai da vitrine
+        from datetime import datetime, timedelta, timezone
+        agora = datetime.now(timezone.utc)
+        def dt(x):
+            try:
+                d = datetime.fromisoformat(str(x).replace("Z", "+00:00")); return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+            except Exception: return None
+        em = dt(json.loads(urllib.request.urlopen("https://raw.githubusercontent.com/marcelaalbuquerquep-star/lella-postagens/main/precos_ml.json", timeout=60).read()).get("em"))
+        if em and agora - em < timedelta(hours=6):
+            fora = [pid for pid, p in prods.items() if p.get("loja") == "mercadolivre" and p.get("origem") not in ("manual", "compartilhado") and (not dt(p.get("quando")) or agora - dt(p.get("quando")) > timedelta(hours=24))]
+            for pid in fora: prods.pop(pid)
+            print("Mercado Livre sem preço conferido, saiu da vitrine:", len(fora))
     except Exception as e:
         print("conferência de preços não abriu:", e)
 
