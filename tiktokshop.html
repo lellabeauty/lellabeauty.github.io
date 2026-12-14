@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conectar TikTok Shop · Lella Beauty</title><link rel="icon" href="icone.png"><meta name="robots" content="noindex">
+<style>:root{--v:#8e2140;--f:#2e1219;--c:#fbeee8}body{margin:0;background:var(--c);color:var(--f);font:17px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:32px 16px 64px}h1{color:var(--v);font-family:Georgia,serif}
+.bt{display:block;width:100%;box-sizing:border-box;text-align:center;border:0;border-radius:14px;padding:16px;font:700 1.05rem system-ui,sans-serif;background:var(--v);color:#fff;margin:12px 0;cursor:pointer}
+.cod{background:#fff;border:2px dashed var(--v);border-radius:12px;padding:12px;font:600 .95rem ui-monospace,monospace;word-break:break-all}</style></head>
+<body><main><h1>Conectar TikTok Shop</h1>
+<div id="sem"><p>Esta página recebe a autorização do TikTok Shop para o robô da Lella Beauty.</p></div>
+<div id="com" hidden><p><b>✅ Autorizado!</b> Copie o código abaixo e siga o passo que a Claude te passou.</p><p><small>O código vale só por alguns minutos.</small></p>
+<div class="cod" id="cod"></div><button class="bt" id="copiar">Copiar código</button></div>
+<p><small><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></small></p></main>
+<script>const c=new URLSearchParams(location.search).get("code");if(c){document.getElementById("sem").hidden=true;document.getElementById("com").hidden=false;document.getElementById("cod").textContent=c;
+document.getElementById("copiar").onclick=async()=>{try{await navigator.clipboard.writeText(c);document.getElementById("copiar").textContent="Copiado ✓"}catch(e){}}}</script>
+</body></html>
