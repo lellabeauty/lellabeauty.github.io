@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conectar TikTok · Lella Beauty</title><link rel="icon" href="icone.png"><meta name="robots" content="noindex">
+<style>:root{--v:#8e2140;--f:#2e1219;--c:#fbeee8}body{margin:0;background:var(--c);color:var(--f);font:17px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:32px 16px 64px}h1{color:var(--v);font-family:Georgia,serif;margin:0 0 8px}a{color:var(--v)}
+.bt{display:block;width:100%;box-sizing:border-box;text-align:center;border:0;border-radius:14px;padding:16px;font:700 1.05rem system-ui,sans-serif;background:var(--v);color:#fff;text-decoration:none;margin:12px 0;cursor:pointer}
+.bt.claro{background:#fff;color:var(--v);border:2px solid var(--v)}
+.cod{background:#fff;border:2px dashed var(--v);border-radius:12px;padding:12px;font:600 .95rem ui-monospace,monospace;word-break:break-all}
+ol{padding-left:22px}li{margin:6px 0}.ok{color:#1d7a3a;font-weight:700}.erro{color:#b00020;font-weight:700}</style></head>
+<body><main>
+<h1>Conectar TikTok</h1>
+<div id="inicio"><p>Isso deixa o robô da Lella Beauty mandar os vídeos de achadinhos para os <b>rascunhos</b> da sua conta do TikTok. Nada é publicado sozinho: você abre o TikTok, escolhe a música e publica.</p>
+<button class="bt" id="conectar">Conectar minha conta do TikTok</button></div>
+<div id="volta" hidden>
+<p class="ok">✅ Conta autorizada! Falta só 1 passo (1 minuto):</p>
+<ol><li>Toque em <b>Copiar código</b>.</li>
+<li>Toque em <b>Abrir GitHub</b>.</li>
+<li>Lá, toque em <b>Run workflow</b>, cole o código no campo <b>"Cole aqui o código..."</b> e toque no botão verde <b>Run workflow</b>.</li></ol>
+<p><small>Faça logo: o código vale só por alguns minutos.</small></p>
+<div class="cod" id="cod"></div>
+<button class="bt" id="copiar">Copiar código</button>
+<a class="bt claro" href="https://github.com/marcelaalbuquerquep-star/lella-postagens/actions/workflows/tiktok.yml" target="_blank" rel="noopener">Abrir GitHub</a></div>
+<p class="erro" id="erro" hidden></p>
+<p><small><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></small></p>
+</main>
+<script>
+const CK="sbawpff3sw9tv94eif", VOLTA="https://lellabeauty.github.io/tiktok.html";
+const q=new URLSearchParams(location.search), $=id=>document.getElementById(id);
+function guardar(k,v){try{sessionStorage.setItem(k,v)}catch(e){}} function ler(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+$("conectar").onclick=()=>{const st=Math.random().toString(36).slice(2);guardar("tt_state",st);
+ location.href="https://www.tiktok.com/v2/auth/authorize/?"+new URLSearchParams({client_key:CK,scope:"user.info.basic,video.upload",response_type:"code",redirect_uri:VOLTA,state:st});};
+if(q.get("error")){$("erro").hidden=false;$("erro").textContent="O TikTok não autorizou ("+q.get("error")+"). Tente de novo.";}
+else if(q.get("code")){const st=ler("tt_state");
+ if(st&&q.get("state")!==st){$("erro").hidden=false;$("erro").textContent="Algo deu errado na volta do TikTok. Toque em Conectar de novo.";}
+ else{$("inicio").hidden=true;$("volta").hidden=false;$("cod").textContent=q.get("code");
+  $("copiar").onclick=async()=>{try{await navigator.clipboard.writeText(q.get("code"));$("copiar").textContent="Copiado ✓"}catch(e){const r=document.createRange();r.selectNodeContents($("cod"));getSelection().removeAllRanges();getSelection().addRange(r);$("copiar").textContent="Toque e segure no código para copiar"}};}}
+</script></body></html>
