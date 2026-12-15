@@ -802,9 +802,11 @@ const dataBR = s => s ? s.slice(8, 10) + "/" + s.slice(5, 7) : "";
 const brl = v => "R$ " + Number(v).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const mil = n => n >= 1000 ? `${Math.floor(n / 1000)} mil vendidos` : `${n} vendidos`;
 const LOJAS = { shopee: "Shopee", mercadolivre: "Mercado Livre", amazon: "Amazon", tiktok: "TikTok Shop" };
-const CAT = { perfume: "Perfume", skin: "Skin", make: "Make", cabelo: "Cabelo", corpo: "Corpo", unhas: "Unhas", biju: "Acessórios", geral: "Beleza" };
-const VCATS = { skincare: "Skincare", cabelo: "Cabelo", maquiagem: "Maquiagem", unhas: "Unhas", biju: "Acessórios", corpo: "Corpo", perfume: "Perfumes", natal: "Natal", outros: "Outros" };
+const CAT = { cozinha: "Cozinha", casa: "Cama, mesa e banho", perfume: "Perfume", skin: "Skin", make: "Make", cabelo: "Cabelo", corpo: "Corpo", unhas: "Unhas", biju: "Acessórios", geral: "Beleza" };
+const VCATS = { skincare: "Skincare", cabelo: "Cabelo", maquiagem: "Maquiagem", unhas: "Unhas", biju: "Acessórios", corpo: "Corpo", perfume: "Perfumes", natal: "Natal", cozinha: "Cozinha", casa: "Cama, mesa e banho", outros: "Outros" };
 const ICONES = {
+  cozinha: '<path d="M3 11h14v4a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M17 12.5h4"/><path d="M8 11V9M12 11V9"/><path d="M7 4.5c0 1 1 1 1 2M11 4.5c0 1 1 1 1 2"/>',
+  casa: '<path d="M3 19V7"/><path d="M21 19v-5"/><path d="M3 14h18"/><path d="M3 14v-3h7a3 3 0 0 1 3 3"/><circle cx="7" cy="10.5" r="1.5"/>',
   todos: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   skincare: '<path d="M10 2.5h4v4h-4z"/><path d="M9 6.5h6l-.6 3H9.6z"/><path d="M11 9.5h2v7a1 1 0 0 1-2 0z"/><path d="M12 19.5v2"/>',
   cabelo: '<rect x="3" y="6" width="18" height="4.5" rx="1.5"/><path d="M5.5 10.5v7M8.5 10.5v7M11.5 10.5v7M14.5 10.5v7M17.5 10.5v7"/>',
@@ -825,7 +827,7 @@ function icone(k, tam) {
   s.innerHTML = ICONES[k] || ICONES.outros;
   return s;
 }
-const CAT_P_VITRINE = { natal: "natal", skin: "skincare", make: "maquiagem", cabelo: "cabelo", corpo: "corpo", unhas: "unhas", biju: "biju", perfume: "perfume", geral: "outros" };
+const CAT_P_VITRINE = { cozinha: "cozinha", casa: "casa", natal: "natal", skin: "skincare", make: "maquiagem", cabelo: "cabelo", corpo: "corpo", unhas: "unhas", biju: "biju", perfume: "perfume", geral: "outros" };
 
 function toast(msg) {
   const t = document.getElementById("toast");
@@ -937,7 +939,7 @@ const HASHTAGS = {
   skincare: "#skincare #cuidadoscomapele #skincareroutine", cabelo: "#cabelo #cronogramacapilar #cabelosaudavel",
   maquiagem: "#maquiagem #make #makeup", corpo: "#autocuidado #corpo #hidratacao",
   perfume: "#perfume #perfumes #perfumaria", unhas: "#unhas #esmalte #unhasdecoradas #nails",
-  biju: "#bijuterias #semijoias #acessorios #brincos #colares", outros: "#beleza #autocuidado",
+  biju: "#bijuterias #semijoias #acessorios #brincos #colares", cozinha: "#cozinha #utilidadesdomesticas #casa", casa: "#camamesaebanho #decoracao #casa", outros: "#beleza #autocuidado",
 };
 /* todo post leva o link da vitrine no fim (os antigos não tinham) */
 const LINK_VITRINE = "https://lellabeauty.github.io";
@@ -2044,9 +2046,14 @@ const CHAMADAS = {
   unhas: ["💅 Unhas lindas gastando pouco!", "💅 Esmalte com desconto!", "✨ Achadinho pras unhas!"],
   biju: ["✨ Acessório lindo gastando pouco!", "✨ Achadinho de acessórios!", "💎 Brilho com preço de achadinho!"],
   corpo: ["🛁 Autocuidado com desconto!", "✨ Pele macia gastando pouco!", "💖 Achadinho pro corpo!"],
+  cozinha: ["🍳 Achadinho pra cozinha!", "🍽️ Cozinha linda gastando pouco!"],
+  casa: ["🛏️ Achadinho pra casa!", "🛁 Cama, mesa e banho com preço bom!"],
   geral: ["🔥 Achadinho de beleza!", "🛍️ Oferta boa demais pra deixar passar!", "💖 Achadinho do dia!"],
 };
-const TERMOS = {   /* a ordem importa: unhas primeiro ("base para unhas"); cabelo e make antes de skincare */
+const TERMOS = {   /* casa primeiro (termos bem específicos) */
+  cozinha: ["panela", "frigideira", "air fryer", "airfryer", "fritadeira", "cafeteira", "liquidificador", "batedeira", "processador de alimentos", "sanduicheira", "chaleira", "jogo de facas", "faqueiro", "tábua de corte", "tabua de corte", "assadeira", "forma de bolo", "fôrma", "utensílios de cozinha", "utensilios de cozinha", "utensílio de cozinha", "kit cozinha", "escorredor", "pote hermético", "potes herméticos", "pote hermetico", "potes hermeticos", "garrafa térmica", "garrafa termica", "copo térmico", "copo termico", "jarra", "pano de prato", "porta tempero", "talheres", "jogo de pratos", "aparelho de jantar", "jogo de copos", "jogo de xícaras", "jogo de xicaras", "xícara", "organizador de geladeira", "tramontina", "brinox", "rochedo"],
+  casa: ["jogo de cama", "lençol", "lencol", "lençóis", "lencois", "edredom", "edredon", "cobre leito", "cobre-leito", "colcha", "fronha", "travesseiro", "protetor de colchão", "protetor de colchao", "cobertor", "manta de sofá", "manta para sofá", "manta casal", "manta queen", "jogo de toalha", "toalha de banho", "toalhas de banho", "toalha de rosto", "toalha banhão", "toalha banhao", "kit toalha", "roupão", "roupao", "tapete de banheiro", "tapete para banheiro", "jogo de banheiro", "toalha de mesa", "jogo americano", "trilho de mesa", "guardanapo", "cortina blackout", "buddemeyer", "santista", "altenburg", "karsten"],
+  /* a ordem importa: unhas primeiro ("base para unhas"); cabelo e make antes de skincare */
   unhas: ["esmalte", "unha", "cutícula", "cuticula", "acetona", "removedor de esmalte", "top coat", "alicate de cut", "lixa de unha", "cabine led", "cabine uv", "risqué", "risque ", "colorama", "impala "],
   biju: [" colar ", " colares", " colar,", "choker", "gargantilha", "pulseira", "bracelete", " anel ", " anéis", " aneis", "brinco", "argola", "ear cuff", "piercing", "tornozeleira", "bijuteria", "bijou", "semijoia", "semi joia", "semi-joia", "folheado a ouro", "banhado a ouro", "prata 925", "pingente", "relógio feminino", "relogio feminino", "óculos de sol", "oculos de sol", "bolsa feminina", "bolsa transversal", "carteira feminina", "presilha", "piranha de cabelo", "tiara", "scrunchie", "xuxinha", "laço de cabelo"],
   perfume: ["perfume", "parfum", "eau de", "body splash", "colonia", "colônia", "fragr"],
@@ -2086,16 +2093,18 @@ const NEUTRAS = {
   corpo: ["💖 Achadinho pro corpo!", "🛁 Momento autocuidado"],
   unhas: ["💅 Achadinho pras unhas!", "💅 Unhas de salão em casa"],
   biju: ["💍 Achadinho de acessórios!", "✨ Pra completar o look"],
+  cozinha: ["🍳 Achadinho pra cozinha", "🍽️ Pra deixar a cozinha mais prática"],
+  casa: ["🛏️ Achadinho pra casa", "🛁 Cama, mesa e banho com preço bom"],
   geral: ["💖 Achadinho que vale a pena", "🔥 Achadinho de beleza!"],
   natal: ["🎄 Deixe sua casa no clima do Natal ✨", "🎅 Decoração de Natal com preço de achadinho", "🎄✨ ACHADINHO DE NATAL ✨🎄"],
 };
 const COM_DESCONTO = { perfume: "💐 Esse perfume tá com desconto!", skin: "🧴 Skincare em promoção!", make: "💄 Make com desconto!",
-  cabelo: "🧖‍♀️ Tratamento capilar em promoção!", corpo: "🛁 Autocuidado com desconto!", unhas: "💅 Esmalte com desconto!", biju: "💍 Acessório com desconto!", geral: "🛍️ Achadinho com desconto!" };
+  cabelo: "🧖‍♀️ Tratamento capilar em promoção!", corpo: "🛁 Autocuidado com desconto!", unhas: "💅 Esmalte com desconto!", biju: "💍 Acessório com desconto!", cozinha: "🍳 Cozinha com desconto!", casa: "🛏️ Cama, mesa e banho com desconto!", geral: "🛍️ Achadinho com desconto!" };
 const NATAL = ["🎄 Kit de Natal pra presentear 🎁", "🎁 Presente de Natal resolvido!", "🎄✨ ACHADINHO DE NATAL ✨🎄",
   "🎁 Ideia de presente pra quem você ama", "🎄 Presenteie com carinho neste Natal 💖"];
 const ehKitPresente = nome => /kit|presente|natal|estojo/i.test(nome || "")
   && !/sacola|saco|fio|led|foto|cesta|j[oó]ia|brinco|colar|caneca|infantil|brinquedo|embalagem|papel|la[cç]o|fita|vela|decora|enfeite|sex|er[oó]tic|[ií]ntim|r[eé]plica|contratipo|inspirad/i.test(nome || "")
-  && (!["geral", "natal"].includes(categoriaDe(nome)) || /botic[aá]rio|natura|eudora|jequiti|avon|nivea|granado|occitane|o\.u\.i/i.test(nome || ""));
+  && (!["geral", "natal", "cozinha", "casa"].includes(categoriaDe(nome)) || /botic[aá]rio|natura|eudora|jequiti|avon|nivea|granado|occitane|o\.u\.i/i.test(nome || ""));
 function epocaNatal() { const d = new Date(), m = d.getMonth() + 1, dia = d.getDate(); return (m === 11 && dia >= 15) || (m === 12 && dia <= 25); }
 function frasesPara(o) {
   const hoje = new Date(), mes = hoje.getMonth() + 1, dia = hoje.getDate();
