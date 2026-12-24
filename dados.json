@@ -20,7 +20,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 59,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -44,7 +44,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 49,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -68,7 +68,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -92,7 +92,7 @@
 "vendas": 62,
 "cupom_produto": null,
 "desconto_api": 28,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -116,7 +116,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 52,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -140,31 +140,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 43,
-"quando": "2026-12-24T16:52:15.662902+00:00",
-"data": "2026-12-24",
-"origem": "robo"
-},
-{
-"id": "mercadolivre-MLB3293032091",
-"nome": "Gel de Limpeza Hidratante L'Oréal Paris Revitalift",
-"preco": 23.59,
-"preco_original": 40.6,
-"desconto": 42,
-"loja": "mercadolivre",
-"selo": "Loja Oficial",
-"oficial": true,
-"marca": "L'Oréal",
-"link": "https://produto.mercadolivre.com.br/MLB-3293032091?matt_word=lellabeauty&matt_tool=16443474",
-"foto_id": "mercadolivre-MLB3293032091",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": null,
-"categoria": "skin",
-"vendas": 0,
-"cupom_produto": "15% OFF",
-"desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -188,7 +164,7 @@
 "vendas": 809,
 "cupom_produto": null,
 "desconto_api": 48,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -212,7 +188,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 59,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -236,7 +212,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -260,7 +236,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -284,7 +260,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -308,7 +284,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 39,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -332,7 +308,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 39,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -356,7 +332,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 38,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -380,7 +356,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 38,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -404,7 +380,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 76,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -428,7 +404,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -452,7 +428,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 45,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -476,7 +452,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -500,7 +476,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 43,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -524,7 +500,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 49,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -548,7 +524,7 @@
 "vendas": 823,
 "cupom_produto": null,
 "desconto_api": 53,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -572,7 +548,7 @@
 "vendas": 1278,
 "cupom_produto": null,
 "desconto_api": 35,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -596,7 +572,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -620,7 +596,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 45,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -644,7 +620,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -668,7 +644,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -692,7 +668,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 41,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -716,7 +692,7 @@
 "vendas": 1065,
 "cupom_produto": null,
 "desconto_api": 49,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -740,7 +716,7 @@
 "vendas": 1204,
 "cupom_produto": null,
 "desconto_api": 30,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -764,7 +740,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 47,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -788,7 +764,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 45,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -812,7 +788,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -836,7 +812,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 43,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -860,7 +836,7 @@
 "vendas": 2608,
 "cupom_produto": null,
 "desconto_api": 27,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -884,7 +860,7 @@
 "vendas": 728,
 "cupom_produto": null,
 "desconto_api": 30,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -908,7 +884,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 55,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -932,7 +908,7 @@
 "vendas": 0,
 "cupom_produto": "5% OFF",
 "desconto_api": 51,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -956,7 +932,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 51,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -980,7 +956,7 @@
 "vendas": 12921,
 "cupom_produto": null,
 "desconto_api": 35,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1004,7 +980,7 @@
 "vendas": 1258,
 "cupom_produto": null,
 "desconto_api": 60,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1028,7 +1004,7 @@
 "vendas": 1193,
 "cupom_produto": null,
 "desconto_api": 41,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1052,7 +1028,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 56,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1076,7 +1052,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 53,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1100,7 +1076,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 49,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1124,7 +1100,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1148,16 +1124,16 @@
 "vendas": 1141,
 "cupom_produto": null,
 "desconto_api": 26,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
 {
 "id": "mercadolivre-MLB4325928398",
 "nome": "Corretivo para olheiras Maybelline Instant Age Rewind, 0,2 onças, tom de mel",
-"preco": 91.67,
+"preco": 107.79,
 "preco_original": 120.79,
-"desconto": 24,
+"desconto": 11,
 "loja": "mercadolivre",
 "selo": "Loja Oficial",
 "oficial": true,
@@ -1172,7 +1148,7 @@
 "vendas": 49209,
 "cupom_produto": null,
 "desconto_api": 29,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1196,7 +1172,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 60,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1220,7 +1196,7 @@
 "vendas": 0,
 "cupom_produto": "20% OFF",
 "desconto_api": 52,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1244,7 +1220,7 @@
 "vendas": 0,
 "cupom_produto": "5% OFF",
 "desconto_api": 51,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1268,7 +1244,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 49,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1292,7 +1268,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 49,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1316,7 +1292,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 46,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1340,7 +1316,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1364,7 +1340,7 @@
 "vendas": 580,
 "cupom_produto": null,
 "desconto_api": 15,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1388,7 +1364,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 59,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1412,7 +1388,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 58,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1436,7 +1412,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 55,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1460,7 +1436,7 @@
 "vendas": 621,
 "cupom_produto": null,
 "desconto_api": 25,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1484,7 +1460,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 56,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1508,7 +1484,7 @@
 "vendas": 1858,
 "cupom_produto": null,
 "desconto_api": 26,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1532,7 +1508,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 68,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1556,7 +1532,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 52,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1580,7 +1556,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1604,7 +1580,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1628,7 +1604,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 41,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1652,7 +1628,7 @@
 "vendas": 0,
 "cupom_produto": "20% OFF",
 "desconto_api": 47,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1676,7 +1652,7 @@
 "vendas": 0,
 "cupom_produto": "5% OFF",
 "desconto_api": 51,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1700,7 +1676,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1724,7 +1700,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1748,7 +1724,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1772,7 +1748,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 52,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1796,7 +1772,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 43,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1820,7 +1796,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1844,7 +1820,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 37,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1868,7 +1844,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 24,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1892,7 +1868,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1916,7 +1892,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 15,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1940,7 +1916,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 24,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1964,7 +1940,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 23,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -1988,7 +1964,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 38,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2012,7 +1988,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 34,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2036,7 +2012,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 33,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2060,7 +2036,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 33,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2084,7 +2060,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 29,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2108,7 +2084,7 @@
 "vendas": 0,
 "cupom_produto": "10% OFF",
 "desconto_api": 29,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2132,7 +2108,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 32,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2156,7 +2132,7 @@
 "vendas": 0,
 "cupom_produto": "10% OFF",
 "desconto_api": 29,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2180,7 +2156,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 15,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2204,7 +2180,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 15,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2228,16 +2204,16 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
 {
 "id": "mercadolivre-MLB7522943620",
 "nome": "Kit Protetor Solar FPS 70 200ml e FPS 60 25g Solar Expertise L'Oréal Paris",
-"preco": 93.69,
+"preco": 85.38,
 "preco_original": 118.78,
-"desconto": 21,
+"desconto": 28,
 "loja": "mercadolivre",
 "selo": "Loja Oficial",
 "oficial": true,
@@ -2252,7 +2228,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 38,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2276,7 +2252,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 37,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2300,7 +2276,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 38,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2324,7 +2300,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 46,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2348,7 +2324,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2372,7 +2348,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 35,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2396,7 +2372,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 22,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2420,7 +2396,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2444,7 +2420,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2468,7 +2444,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 38,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2492,7 +2468,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 33,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2516,7 +2492,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 32,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2540,7 +2516,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 31,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2564,7 +2540,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2588,14 +2564,14 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 34,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
 {
 "id": "mercadolivre-MLB4278550700",
 "nome": "Hidratante Facial Epidrat Calm B5 Para Pele Sensível 50ml Mantecorp",
-"preco": 78.25,
+"preco": 78.84,
 "preco_original": 104.9,
 "desconto": 25,
 "loja": "mercadolivre",
@@ -2612,7 +2588,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 27,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2636,7 +2612,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 22,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2660,7 +2636,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 79,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2684,7 +2660,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 33,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2708,7 +2684,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 31,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2732,7 +2708,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 34,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2756,7 +2732,7 @@
 "vendas": 128,
 "cupom_produto": null,
 "desconto_api": 17,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2780,7 +2756,7 @@
 "vendas": 0,
 "cupom_produto": "5% OFF",
 "desconto_api": 45,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2804,7 +2780,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 34,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2828,7 +2804,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 33,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2852,7 +2828,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 25,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2876,7 +2852,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 23,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2900,7 +2876,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 22,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2924,7 +2900,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2948,7 +2924,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 26,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2972,7 +2948,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 48,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -2996,7 +2972,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 28,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3020,7 +2996,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 21,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3044,7 +3020,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 41,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3068,7 +3044,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 26,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3092,7 +3068,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3116,7 +3092,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 21,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3140,7 +3116,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 27,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3164,7 +3140,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 22,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3188,16 +3164,16 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 29,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
 {
 "id": "mercadolivre-MLB3863809316",
 "nome": "Gel de Limpeza Facial Purificante Avène Cleanance Pele Oleosa, 150g",
-"preco": 55.99,
+"preco": 56.41,
 "preco_original": 81.99,
-"desconto": 32,
+"desconto": 31,
 "loja": "mercadolivre",
 "selo": "Loja Oficial",
 "oficial": true,
@@ -3212,7 +3188,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 22,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3236,7 +3212,7 @@
 "vendas": 14,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3260,7 +3236,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3284,7 +3260,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 21,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3308,7 +3284,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 36,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3332,7 +3308,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 27,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3356,7 +3332,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 26,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3380,7 +3356,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3404,7 +3380,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3428,7 +3404,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 32,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3452,7 +3428,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 31,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3476,7 +3452,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3500,7 +3476,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 33,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3524,7 +3500,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 29,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3548,7 +3524,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 28,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3572,7 +3548,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 22,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3596,7 +3572,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3620,7 +3596,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 41,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3644,7 +3620,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 36,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3668,7 +3644,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 23,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3692,7 +3668,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3716,7 +3692,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 51,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3740,7 +3716,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 39,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3764,7 +3740,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 35,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3788,7 +3764,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 30,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3812,7 +3788,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 28,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3836,7 +3812,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3860,7 +3836,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 33,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3884,7 +3860,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 30,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3908,7 +3884,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 27,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3932,7 +3908,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 45,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3956,7 +3932,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 35,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -3980,7 +3956,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 45,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4004,7 +3980,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 37,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4028,7 +4004,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 33,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4052,7 +4028,7 @@
 "vendas": 10359,
 "cupom_produto": null,
 "desconto_api": 27,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4076,7 +4052,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 53,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4100,7 +4076,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 36,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4124,7 +4100,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 34,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4148,7 +4124,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 33,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4172,7 +4148,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 32,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4196,7 +4172,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 24,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4220,7 +4196,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 54,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4244,7 +4220,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4268,7 +4244,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 31,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4292,7 +4268,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 30,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4316,7 +4292,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 38,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4340,7 +4316,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 25,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4364,7 +4340,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 58,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4388,7 +4364,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 49,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4412,7 +4388,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4436,7 +4412,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 64,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4460,7 +4436,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4484,7 +4460,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 32,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4508,7 +4484,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 69,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4532,7 +4508,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4556,7 +4532,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4580,7 +4556,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 24,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4604,7 +4580,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4628,7 +4604,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 54,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4652,7 +4628,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 43,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4676,7 +4652,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4700,7 +4676,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4724,7 +4700,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 37,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4748,7 +4724,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 28,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4772,7 +4748,7 @@
 "vendas": 13431,
 "cupom_produto": "15% OFF",
 "desconto_api": 35,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4796,7 +4772,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 46,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4820,7 +4796,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 28,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4844,7 +4820,7 @@
 "vendas": 2128,
 "cupom_produto": null,
 "desconto_api": 49,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4868,16 +4844,16 @@
 "vendas": 10,
 "cupom_produto": null,
 "desconto_api": 23,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
 {
 "id": "mercadolivre-MLB3729175809",
 "nome": "Água Micelar Solução de Limpeza 5 em 1 Limpa, Demaquila, Purifica, Suaviza e Reequilibra, Cuidado Diário para Todos os Tipos de Peles L'Oréal Paris 200ml",
-"preco": 54.98,
+"preco": 48.01,
 "preco_original": 72.29,
-"desconto": 24,
+"desconto": 34,
 "loja": "mercadolivre",
 "selo": "Loja Oficial",
 "oficial": true,
@@ -4892,7 +4868,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 55,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4916,7 +4892,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 52,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4940,7 +4916,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 43,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4964,7 +4940,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 49,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -4988,7 +4964,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5012,7 +4988,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 47,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5036,7 +5012,7 @@
 "vendas": 0,
 "cupom_produto": "5% OFF",
 "desconto_api": 41,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5060,16 +5036,16 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
 {
 "id": "mercadolivre-MLB2121789145",
 "nome": "Protetor Solar Facial Para Pele Oleosa Neutrogena Sun Fresh Derm Care sem cor FPS 70, 40g",
-"preco": 46.52,
+"preco": 47.28,
 "preco_original": 83.99,
-"desconto": 45,
+"desconto": 44,
 "loja": "mercadolivre",
 "selo": "Loja Oficial",
 "oficial": true,
@@ -5084,7 +5060,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 54,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5108,16 +5084,16 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 48,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
 {
 "id": "mercadolivre-MLB4571474871",
 "nome": "Perfume Feminino Refilável Gourmand Amadeirado com Praliné e Patchouli Eau de Parfum Angel Mugler 100ml",
-"preco": 890.43,
+"preco": 879.55,
 "preco_original": 1479.0,
-"desconto": 40,
+"desconto": 41,
 "loja": "mercadolivre",
 "selo": "Loja Oficial",
 "oficial": true,
@@ -5132,7 +5108,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 42,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5156,7 +5132,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 39,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5180,7 +5156,7 @@
 "vendas": 0,
 "cupom_produto": "20% OFF",
 "desconto_api": 37,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5204,7 +5180,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5228,7 +5204,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 35,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5252,7 +5228,7 @@
 "vendas": 2025,
 "cupom_produto": null,
 "desconto_api": 21,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5276,7 +5252,7 @@
 "vendas": 4527,
 "cupom_produto": null,
 "desconto_api": 63,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5300,7 +5276,7 @@
 "vendas": 4902,
 "cupom_produto": null,
 "desconto_api": 15,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5324,7 +5300,7 @@
 "vendas": 590,
 "cupom_produto": null,
 "desconto_api": 45,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5348,7 +5324,7 @@
 "vendas": 217,
 "cupom_produto": null,
 "desconto_api": 29,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5372,7 +5348,7 @@
 "vendas": 1108,
 "cupom_produto": null,
 "desconto_api": 19,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5396,7 +5372,7 @@
 "vendas": 865,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5420,7 +5396,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 53,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5444,7 +5420,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5468,7 +5444,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 48,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5492,7 +5468,7 @@
 "vendas": 160337,
 "cupom_produto": "15% OFF",
 "desconto_api": 37,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5516,7 +5492,7 @@
 "vendas": 1553,
 "cupom_produto": "15% OFF",
 "desconto_api": 32,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5540,7 +5516,7 @@
 "vendas": 10,
 "cupom_produto": null,
 "desconto_api": 23,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5564,7 +5540,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 54,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5588,7 +5564,7 @@
 "vendas": 0,
 "cupom_produto": "5% OFF",
 "desconto_api": 52,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5612,7 +5588,7 @@
 "vendas": 589,
 "cupom_produto": null,
 "desconto_api": 78,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5636,7 +5612,7 @@
 "vendas": 6256,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5660,7 +5636,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 48,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5684,7 +5660,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 48,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5708,7 +5684,7 @@
 "vendas": 10341,
 "cupom_produto": null,
 "desconto_api": 37,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5732,7 +5708,7 @@
 "vendas": 15668,
 "cupom_produto": null,
 "desconto_api": 31,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5756,7 +5732,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 53,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5780,7 +5756,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 53,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5804,14 +5780,14 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 46,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
 {
 "id": "shopee-15249939737",
 "nome": "Máscara Forever Liss Volume Zero 250g redução de Volume e Frizz",
-"preco": 48.9,
+"preco": 45.9,
 "preco_original": null,
 "desconto": 0,
 "loja": "shopee",
@@ -5828,7 +5804,7 @@
 "vendas": 580,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5852,7 +5828,7 @@
 "vendas": 183,
 "cupom_produto": null,
 "desconto_api": 27,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5876,7 +5852,7 @@
 "vendas": 2371,
 "cupom_produto": null,
 "desconto_api": 30,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5900,7 +5876,7 @@
 "vendas": 10624,
 "cupom_produto": null,
 "desconto_api": 31,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5924,7 +5900,7 @@
 "vendas": 1573,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5948,7 +5924,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5972,7 +5948,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -5996,7 +5972,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6020,7 +5996,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6044,7 +6020,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 51,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6068,7 +6044,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 20,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6092,7 +6068,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 36,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6116,7 +6092,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6140,7 +6116,7 @@
 "vendas": 0,
 "cupom_produto": "12% OFF",
 "desconto_api": 51,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6164,7 +6140,7 @@
 "vendas": 0,
 "cupom_produto": "12% OFF",
 "desconto_api": 50,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6188,31 +6164,7 @@
 "vendas": 828,
 "cupom_produto": null,
 "desconto_api": 48,
-"quando": "2026-12-24T16:52:15.662902+00:00",
-"data": "2026-12-24",
-"origem": "robo"
-},
-{
-"id": "mercadolivre-MLB5761903384",
-"nome": "Sérum Multy Hidratação Profunda 200ml",
-"preco": 27.93,
-"preco_original": 39.4,
-"desconto": 29,
-"loja": "mercadolivre",
-"selo": "Loja Oficial",
-"oficial": true,
-"marca": "Salon Line",
-"link": "https://produto.mercadolivre.com.br/MLB-5761903384?matt_word=lellabeauty&matt_tool=16443474",
-"foto_id": "mercadolivre-MLB5761903384",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": null,
-"categoria": "skin",
-"vendas": 0,
-"cupom_produto": "10% OFF",
-"desconto_api": 29,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6236,7 +6188,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 45,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6260,7 +6212,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6284,7 +6236,7 @@
 "vendas": 2188,
 "cupom_produto": null,
 "desconto_api": 39,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6308,7 +6260,319 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 53,
-"quando": "2026-12-24T16:52:15.662902+00:00",
+"quando": "2026-12-24T22:13:18.563497+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "shopee-22893969050",
+"nome": "Esponja Flat Blender Mini Mari Maria MM S01-1",
+"preco": 17.99,
+"preco_original": null,
+"desconto": 0,
+"loja": "shopee",
+"selo": "Shopee Mall",
+"oficial": true,
+"marca": "Mari Maria",
+"link": "https://s.shopee.com.br/6L6hWLMyGt",
+"foto_id": "shopee-22893969050",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "geral",
+"vendas": 537,
+"cupom_produto": null,
+"desconto_api": 31,
+"quando": "2026-12-24T22:13:18.563497+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB6896601044",
+"nome": "Keune Care Keratin Smooth Mask 50ml",
+"preco": 19.8,
+"preco_original": 73.8,
+"desconto": 73,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Keune",
+"link": "https://produto.mercadolivre.com.br/MLB-6896601044?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB6896601044",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "geral",
+"vendas": 0,
+"cupom_produto": "10% OFF",
+"desconto_api": 73,
+"quando": "2026-12-24T22:13:18.563497+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB5520279024",
+"nome": "Condicionador Capilar Bendito Loiro 500ml Haskell",
+"preco": 40.37,
+"preco_original": 84.9,
+"desconto": 52,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Haskell",
+"link": "https://produto.mercadolivre.com.br/MLB-5520279024?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB5520279024",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "cabelo",
+"vendas": 0,
+"cupom_produto": null,
+"desconto_api": 52,
+"quando": "2026-12-24T18:24:47.502972+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB7408687810",
+"nome": "Shakira Perfume Dance Midnight Glam Eau De Toilette 80 Ml",
+"preco": 95.85,
+"preco_original": 199.0,
+"desconto": 52,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Shakira",
+"link": "https://produto.mercadolivre.com.br/MLB-7408687810?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB7408687810",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "perfume",
+"vendas": 0,
+"cupom_produto": null,
+"desconto_api": 52,
+"quando": "2026-12-24T18:24:47.502972+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB4188809583",
+"nome": "Fritadeira Elétrica Airfryer Max Space 8l Preto",
+"preco": 666.6,
+"preco_original": 1299.0,
+"desconto": 49,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Polishop",
+"link": "https://produto.mercadolivre.com.br/MLB-4188809583?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB4188809583",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "cozinha",
+"vendas": 0,
+"cupom_produto": null,
+"desconto_api": 49,
+"quando": "2026-12-24T18:24:47.502972+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB7397303680",
+"nome": "Perfume Rabanne Million Gold Elixir Parfum Intense 200 ml Masculino",
+"preco": 713.91,
+"preco_original": 1248.0,
+"desconto": 43,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Rabanne",
+"link": "https://produto.mercadolivre.com.br/MLB-7397303680?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB7397303680",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "perfume",
+"vendas": 0,
+"cupom_produto": null,
+"desconto_api": 43,
+"quando": "2026-12-24T18:24:47.502972+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB3542344239",
+"nome": "Base de maquiagem líquida Maybelline Fit Me Matte+ Poreless Fit Me FPS tom nova 133 antiga b100 - 72mL 45g",
+"preco": 56.87,
+"preco_original": 98.89,
+"desconto": 42,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Maybelline",
+"link": "https://produto.mercadolivre.com.br/MLB-3542344239?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB3542344239",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "make",
+"vendas": 0,
+"cupom_produto": null,
+"desconto_api": 42,
+"quando": "2026-12-24T18:24:47.502972+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB7270695714",
+"nome": "Manta Karsten Apolo Casal em Microfibra Cinza Dupla Face",
+"preco": 398.66,
+"preco_original": 684.99,
+"desconto": 42,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Karsten",
+"link": "https://produto.mercadolivre.com.br/MLB-7270695714?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB7270695714",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "casa",
+"vendas": 0,
+"cupom_produto": null,
+"desconto_api": 42,
+"quando": "2026-12-24T18:24:47.502972+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB4696019723",
+"nome": "Avon Power Stay Batom Preciso Matte 10h 1,2g Cor Vinho Profundo",
+"preco": 28.79,
+"preco_original": 47.99,
+"desconto": 40,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Avon",
+"link": "https://produto.mercadolivre.com.br/MLB-4696019723?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB4696019723",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "make",
+"vendas": 0,
+"cupom_produto": "20% OFF",
+"desconto_api": 40,
+"quando": "2026-12-24T18:24:47.502972+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB7285329044",
+"nome": "Friends Berêstick Quem Disse, Berenice? Vermelho Mônica",
+"preco": 53.9,
+"preco_original": 89.9,
+"desconto": 40,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Quem Disse",
+"link": "https://produto.mercadolivre.com.br/MLB-7285329044?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB7285329044",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "geral",
+"vendas": 0,
+"cupom_produto": null,
+"desconto_api": 40,
+"quando": "2026-12-24T18:24:47.502972+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB5638394471",
+"nome": "Edredom Casal Altenburg Blend Elegance Metropolitan Bege Bege|estampado Estampado",
+"preco": 396.0,
+"preco_original": 660.0,
+"desconto": 40,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Altenburg",
+"link": "https://produto.mercadolivre.com.br/MLB-5638394471?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB5638394471",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "casa",
+"vendas": 0,
+"cupom_produto": null,
+"desconto_api": 40,
+"quando": "2026-12-24T18:24:47.502972+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB3293032091",
+"nome": "Gel de Limpeza Hidratante L'Oréal Paris Revitalift",
+"preco": 23.59,
+"preco_original": 40.6,
+"desconto": 42,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "L'Oréal",
+"link": "https://produto.mercadolivre.com.br/MLB-3293032091?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB3293032091",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "skin",
+"vendas": 0,
+"cupom_produto": "15% OFF",
+"desconto_api": 42,
+"quando": "2026-12-24T17:48:27.659926+00:00",
+"data": "2026-12-24",
+"origem": "robo"
+},
+{
+"id": "mercadolivre-MLB5761903384",
+"nome": "Sérum Multy Hidratação Profunda 200ml",
+"preco": 27.93,
+"preco_original": 39.4,
+"desconto": 29,
+"loja": "mercadolivre",
+"selo": "Loja Oficial",
+"oficial": true,
+"marca": "Salon Line",
+"link": "https://produto.mercadolivre.com.br/MLB-5761903384?matt_word=lellabeauty&matt_tool=16443474",
+"foto_id": "mercadolivre-MLB5761903384",
+"cupom": null,
+"cupom_desc": "",
+"cupom_link": "",
+"cat": null,
+"categoria": "skin",
+"vendas": 0,
+"cupom_produto": "10% OFF",
+"desconto_api": 29,
+"quando": "2026-12-24T17:48:27.659926+00:00",
 "data": "2026-12-24",
 "origem": "robo"
 },
@@ -6385,30 +6649,6 @@
 "origem": "robo"
 },
 {
-"id": "shopee-22893969050",
-"nome": "Esponja Flat Blender Mini Mari Maria MM S01-1",
-"preco": 17.99,
-"preco_original": null,
-"desconto": 0,
-"loja": "shopee",
-"selo": "Shopee Mall",
-"oficial": true,
-"marca": "Mari Maria",
-"link": "https://s.shopee.com.br/6L6hWLMyGt",
-"foto_id": "shopee-22893969050",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": null,
-"categoria": "geral",
-"vendas": 537,
-"cupom_produto": null,
-"desconto_api": 31,
-"quando": "2026-12-24T02:56:46.002199+00:00",
-"data": "2026-12-24",
-"origem": "robo"
-},
-{
 "id": "mercadolivre-MLB5316443025",
 "nome": "Perfume Folhas De Menta Phebo Eau de toilette 200ml",
 "preco": 108.29,
@@ -6428,30 +6668,6 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 53,
-"quando": "2026-12-24T02:56:46.002199+00:00",
-"data": "2026-12-24",
-"origem": "robo"
-},
-{
-"id": "mercadolivre-MLB6896601044",
-"nome": "Keune Care Keratin Smooth Mask 50ml",
-"preco": 19.8,
-"preco_original": 73.8,
-"desconto": 73,
-"loja": "mercadolivre",
-"selo": "Loja Oficial",
-"oficial": true,
-"marca": "Keune",
-"link": "https://produto.mercadolivre.com.br/MLB-6896601044?matt_word=lellabeauty&matt_tool=16443474",
-"foto_id": "mercadolivre-MLB6896601044",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": null,
-"categoria": "geral",
-"vendas": 0,
-"cupom_produto": "10% OFF",
-"desconto_api": 73,
 "quando": "2026-12-24T02:56:46.002199+00:00",
 "data": "2026-12-24",
 "origem": "robo"
@@ -6481,30 +6697,6 @@
 "origem": "robo"
 },
 {
-"id": "mercadolivre-MLB1142726737",
-"nome": "Lowell Kit Fluido Spray Efeito Liso + Óleo Sérum Liso Mágico",
-"preco": 144.33,
-"preco_original": 169.8,
-"desconto": 15,
-"loja": "mercadolivre",
-"selo": "Loja Oficial",
-"oficial": true,
-"marca": "Lowell",
-"link": "https://produto.mercadolivre.com.br/MLB-1142726737?matt_word=lellabeauty&matt_tool=16443474",
-"foto_id": "mercadolivre-MLB1142726737",
-"cupom": null,
-"cupom_desc": "",
-"cupom_link": "",
-"cat": null,
-"categoria": "skin",
-"vendas": 0,
-"cupom_produto": null,
-"desconto_api": 15,
-"quando": "2026-12-23T15:30:05.631703+00:00",
-"data": "2026-12-23",
-"origem": "robo"
-},
-{
 "id": "mercadolivre-MLB5124803588",
 "nome": "Kit Cadiveu Professionnel Hair Remedy - Sh E Cond E Máscara",
 "preco": 65.55,
@@ -6530,5 +6722,5 @@
 }
 ],
 "cupons": [],
-"atualizado": "2026-12-24T17:56:48.007984+00:00"
+"atualizado": "2026-12-24T23:47:57.916633+00:00"
 }
