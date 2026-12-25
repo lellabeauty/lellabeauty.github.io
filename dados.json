@@ -6452,7 +6452,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 44,
-"quando": "2026-12-25T00:46:47.279053+00:00",
+"quando": "2026-12-25T02:46:47.813645+00:00",
 "data": "2026-12-25",
 "origem": "robo"
 },
@@ -6476,7 +6476,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-25T00:46:47.279053+00:00",
+"quando": "2026-12-25T02:46:47.813645+00:00",
 "data": "2026-12-25",
 "origem": "robo"
 },
@@ -6500,7 +6500,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-25T00:46:47.279053+00:00",
+"quando": "2026-12-25T02:46:47.813645+00:00",
 "data": "2026-12-25",
 "origem": "robo"
 },
@@ -6524,7 +6524,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 39,
-"quando": "2026-12-25T00:46:47.279053+00:00",
+"quando": "2026-12-25T02:46:47.813645+00:00",
 "data": "2026-12-25",
 "origem": "robo"
 },
@@ -6548,7 +6548,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 38,
-"quando": "2026-12-25T00:46:47.279053+00:00",
+"quando": "2026-12-25T02:46:47.813645+00:00",
 "data": "2026-12-25",
 "origem": "robo"
 },
@@ -6572,7 +6572,7 @@
 "vendas": 0,
 "cupom_produto": "15% OFF",
 "desconto_api": 38,
-"quando": "2026-12-25T00:46:47.279053+00:00",
+"quando": "2026-12-25T02:46:47.813645+00:00",
 "data": "2026-12-25",
 "origem": "robo"
 },
@@ -6746,5 +6746,5 @@
 }
 ],
 "cupons": [],
-"atualizado": "2026-12-25T03:26:51.669725+00:00"
+"atualizado": "2026-12-25T08:08:54.243360+00:00"
 }
