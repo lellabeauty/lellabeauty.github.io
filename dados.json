@@ -6620,7 +6620,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 45,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6644,7 +6644,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6668,7 +6668,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 40,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6692,7 +6692,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 37,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6716,7 +6716,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 37,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6740,7 +6740,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 36,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6764,7 +6764,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 36,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6788,16 +6788,16 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 36,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
 {
 "id": "mercadolivre-MLB4593220957",
 "nome": "Densifique Masque Densité Máscara 200ml | Kérastase",
-"preco": 279.88,
+"preco": 329.27,
 "preco_original": 429.9,
-"desconto": 35,
+"desconto": 23,
 "loja": "mercadolivre",
 "selo": "Loja Oficial",
 "oficial": true,
@@ -6812,7 +6812,7 @@
 "vendas": 0,
 "cupom_produto": null,
 "desconto_api": 35,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6821,7 +6821,7 @@
 "nome": "Blender Zoop Contrast Cadence com 2 Jarras",
 "preco": 119.9,
 "preco_original": null,
-"desconto": 25,
+"desconto": 0,
 "loja": "shopee",
 "selo": "Shopee Mall",
 "oficial": true,
@@ -6836,7 +6836,7 @@
 "vendas": 6373,
 "cupom_produto": null,
 "desconto_api": 25,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6860,7 +6860,7 @@
 "vendas": 825,
 "cupom_produto": null,
 "desconto_api": 21,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -6884,7 +6884,7 @@
 "vendas": 41,
 "cupom_produto": null,
 "desconto_api": 30,
-"quando": "2026-12-26T00:32:56.708457+00:00",
+"quando": "2026-12-26T02:39:38.824128+00:00",
 "data": "2026-12-26",
 "origem": "robo"
 },
@@ -7010,5 +7010,5 @@
 }
 ],
 "cupons": [],
-"atualizado": "2026-12-26T03:25:33.719527+00:00"
+"atualizado": "2026-12-26T07:50:26.442118+00:00"
 }
